@@ -294,7 +294,7 @@ body.hyper[data-area="p"], .hyper [data-area="p"] { --a-ink: #111; }
 /* ---- CONFIG: paste the Apps Script web app URL between the quotes ---- */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzF5sjSS2iCKAw3-5DBWZ6AeXRYfwSa22M8j1Dpe3pt7ndfYZ85IDNA7eim4R48jRXlwA/exec';
 /* ---------------------------------------------------------------------- */
-const APP_VERSION = '2.3.2';
+const APP_VERSION = '2.4.0';
 const LOGO = `<span class="brand-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#242424"/><circle cx="32" cy="32" r="25" fill="none" stroke="#FF50BE" stroke-opacity=".3" stroke-width="1.5"/><circle cx="32" cy="32" r="18.5" fill="none" stroke="#FF50BE" stroke-opacity=".18" stroke-width="1.5"/><g transform="rotate(-24 32 32)"><path d="M7 32A25 8 0 0 1 57 32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="13" fill="#FF50BE"/><path d="M7 32A25 8 0 0 0 57 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="13" r="2" fill="#fff"/><circle cx="13" cy="49" r="1.4" fill="#fff" fill-opacity=".8"/><circle cx="54" cy="44" r="1.2" fill="#FF50BE"/></svg></span>`;
 const POLL_MS = 20000;
 const THRESH = { A: [30, 90], B: [60, 150], C: [120, 365] };
@@ -391,12 +391,28 @@ const tierTag = c => (tierOf(c) ? `<span class="tier">${tierOf(c)}</span>` : '<s
 const liLink = c => (c.LinkedIn && /^https?:\/\//i.test(c.LinkedIn) ? `<a class="li" href="${esc(c.LinkedIn)}" target="_blank" rel="noopener noreferrer" title="Open LinkedIn" data-stop>in</a>` : '');
 const PS_COL = { 'Meeting booked': '#242424', Hot: '#FF50BE', Warm: '#FFC2E7', Cold: '#5B6B8C', '': '#ECE9EA' };
 
-/* Today: Clients only, A and B tier, skips Leave For Now, top 4 */
+/* Not now: hides someone from Today for 30 days. Saved in this browser only, nothing in the sheet changes. */
+const SKIP_DAYS = 30;
+let skips = {};   /* contact ID: day number they can come back */
+try { skips = JSON.parse(store.get('cr2_skip') || '{}') || {}; } catch (e) {}
+const isSkipped = c => skips[c.ID] > dayNum(todayYmd());
+function saveSkips() {
+  const now = dayNum(todayYmd());
+  Object.keys(skips).forEach(id => { if (!(skips[id] > now)) delete skips[id]; });
+  store.set('cr2_skip', JSON.stringify(skips));
+}
+function setSkips(ids, on) {
+  ids.forEach(id => { if (on) skips[id] = dayNum(todayYmd()) + SKIP_DAYS; else delete skips[id]; });
+  saveSkips(); renderView();
+}
+
+/* Today: Clients only, A and B tier, skips Leave For Now and Not now, top 4 */
 function queue() {
   const out = [];
   clients().forEach(c => {
     const t = tierOf(c); if (t !== 'A' && t !== 'B') return;
     if (c.Reconnect === 'Leave For Now') return;
+    if (isSkipped(c)) return;
     const tp = temp(c), owe = owesReply(c), ch = chases(c);
     if (tp === 'Warm' && !owe) return;
     const n = daysSince(effective(c).date), quiet = n == null ? 3 : n / THRESH[t][0];
@@ -634,16 +650,23 @@ function vProspects() {
 /* ============ Clients area ============ */
 function clientBand(title, text) { return band('Clients', title, text); }
 function vToday() {
-  const q = queue();
-  let h = clientBand('Today', `Top ${q.length} A and B tier clients to get in touch with.`) + '<div class="pad"><div class="card">';
-  if (!q.length) h += '<div class="empty">Nobody needs a nudge. Nice.</div>';
+  const q = queue(), hidden = clients().filter(isSkipped).sort((a, b) => String(a.Name).localeCompare(String(b.Name)));
+  let h = clientBand('Today', `Top ${q.length} A and B tier clients to get in touch with.`) + '<div class="pad">';
+  if (q.length) h += '<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn btn-plain btn-sm" data-act="skipall" title="Swap everyone shown for the next in line">&#8635; Refresh all</button></div>';
+  h += '<div class="card">';
+  if (!q.length) h += `<div class="empty">${hidden.length ? 'Nobody else is due a nudge.' : 'Nobody needs a nudge. Nice.'}</div>`;
   q.forEach((c, i) => {
     h += `<div class="q-item"><div class="q-rank">${i + 1}</div><div><span class="name" data-open="${esc(c.ID)}">${esc(c.Name)}</span> ${tchip(temp(c))} ${av(c.Owner)}
       <div class="small muted">${esc([c['Job Title'], c.Company].filter(Boolean).join(', '))}</div>
       <div class="small">${esc(reason(c))}</div><div class="small q-move">${esc(suggest(c))}</div></div>
-      <div class="row acts"><button class="btn btn-soft btn-sm" data-touch="${esc(c.ID)}">Spoke today</button></div></div>`;
+      <div class="row acts"><button class="btn btn-soft btn-sm" data-touch="${esc(c.ID)}">Spoke today</button><button class="btn btn-plain btn-sm" data-skip="${esc(c.ID)}" title="Hide from Today for ${SKIP_DAYS} days">Not now</button></div></div>`;
   });
-  return h + '</div></div>';
+  h += '</div>';
+  if (hidden.length) {
+    h += `<div class="row" style="margin:24px 0 8px"><h3 class="grow" style="margin:0;font-size:14px">Not now (${hidden.length})</h3><button class="btn btn-plain btn-sm" data-act="unskipall">Bring all back</button></div>
+      <p class="small muted" style="margin:0 0 8px">Hidden from Today for ${SKIP_DAYS} days, in this browser only.</p><div class="card small">${hidden.map(c => `<div class="row" style="padding:3px 0"><span class="grow"><span class="name" data-open="${esc(c.ID)}">${esc(c.Name)}</span> <span class="muted">${esc(c.Company)}${c.Company ? ', ' : ''}back ${uk(new Date(skips[c.ID] * 864e5).toISOString())}</span></span><button class="btn btn-plain btn-sm" data-unskip="${esc(c.ID)}">Bring back</button></div>`).join('')}</div>`;
+  }
+  return h + '</div>';
 }
 function tempCounts() {
   const g = {}; ['A', 'B', 'C'].forEach(t => { g[t] = { Warm: 0, Cooling: 0, Cold: 0, 'No date': 0 }; });
@@ -1016,13 +1039,15 @@ function askTier(c) {
 const ACT = {};
 document.addEventListener('click', e => {
   const stop = e.target.closest('[data-stop]');
-  const t = e.target.closest('[data-go],[data-act],[data-open],[data-touch],[data-archive],[data-restore],[data-testi],[data-sortone],[data-sortall],[data-gt],[data-madd],[data-mign],[data-unign],[data-mscope],[data-coq],[data-type]');
+  const t = e.target.closest('[data-go],[data-act],[data-open],[data-touch],[data-skip],[data-unskip],[data-archive],[data-restore],[data-testi],[data-sortone],[data-sortall],[data-gt],[data-madd],[data-mign],[data-unign],[data-mscope],[data-coq],[data-type]');
   if (!t || (stop && t.contains(stop) && t !== stop)) return;
   const ds = t.dataset;
   if (ds.go) { if (S.open) closeDrawer(true); go(ds.go); return; }
   if (ds.act && ACT[ds.act]) { ACT[ds.act](t, e); return; }
   if (ds.open) { openDrawer(ds.open); return; }
   if (ds.touch) { e.stopPropagation(); spoke(ds.touch); return; }
+  if (ds.skip) { if (e.detail < 2) setSkips([ds.skip], true); return; }   /* a double click only skips one person */
+  if (ds.unskip) { setSkips([ds.unskip], false); return; }
   if (ds.archive) { archive(ds.archive); return; }
   if (ds.restore) { restore(t, ds.restore); return; }
   if (ds.testi) { saveFields(ds.id, { Testimonial: ds.testi }, 'Testimonial: ' + ds.testi); return; }
@@ -1073,6 +1098,8 @@ ACT.mclose = () => closeModal();
 ACT.dclose = () => requestClose();
 ACT.dsave = () => saveDrawer();
 ACT.cfclear = () => { S.cf = {}; renderView(); };
+ACT.skipall = (t, e) => { if (e.detail < 2) setSkips(queue().map(c => c.ID), true); };
+ACT.unskipall = () => setSkips(Object.keys(skips), false);
 ACT.mrefresh = () => { loadMeetings(); renderView(); };
 ACT.makeclient = async () => {
   const c = byId(S.open); if (!c) return;
