@@ -186,6 +186,58 @@ details.co .tbl-wrap { border: 0; border-radius: 0; }
 .seg button { border: 0; background: transparent; border-radius: var(--r-pill); padding: 5px 14px; font-size: 12.5px; font-weight: 600; color: var(--muted); font-family: Poppins, system-ui, sans-serif; }
 .seg button.on { background: var(--white); color: var(--black); box-shadow: 0 0 0 1px var(--line); }
 
+/* ---------- Recent Meetings (three week grid) ---------- */
+.wk-bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 16px; }
+.wk-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); margin-left: auto; }
+.wk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.wk-sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.wk { margin-bottom: 22px; }
+.wk-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 8px; }
+.wk-h h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.wk-tally { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.wk-c-prospect { background: var(--pink); color: #111; }
+.wk-c-project { box-shadow: inset 0 0 0 1.5px var(--pink); }
+.wk-c-client { background: var(--green-soft); color: #156b3f; box-shadow: inset 0 0 0 1px var(--green-mid); }
+.wk-c-other { background: var(--grey); color: var(--muted); }
+.wk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.wk-day { background: var(--grey); border-radius: var(--r-lg); padding: 8px; min-height: 140px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wk-day.today { background: var(--pink-soft); box-shadow: inset 0 0 0 2px var(--pink); }
+.wk-dh { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 0 4px 2px; font-family: Poppins, system-ui, sans-serif; font-size: 12px; font-weight: 700; }
+.wk-dh small { font-family: Nunito, system-ui, sans-serif; font-size: 11px; font-weight: 600; color: var(--muted); }
+.wk-day.today .wk-dh small { color: var(--black); }
+.wk-none { font-size: 11.5px; color: var(--muted); padding: 4px; }
+.wk-ev { border: 0; text-align: left; border-radius: var(--r-md); padding: 7px 8px 8px; background: var(--white); display: flex; flex-direction: column; gap: 2px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; transition: transform .1s; }
+.wk-ev:hover { transform: translateY(-1px); }
+.wk-t { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.wk-ti { font-family: Poppins, system-ui, sans-serif; font-size: 12.5px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.wk-co { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.wk-tag { align-self: flex-start; margin-top: 3px; font-family: Poppins, system-ui, sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; }
+.wk-who { display: inline-flex; gap: 2px; }
+.av.av-xs { --s: 17px; font-size: 8px; }
+.k-prospect { background: var(--pink); box-shadow: none; color: #111; }
+.wk-ev.k-prospect .wk-t, .wk-ev.k-prospect .wk-co { color: rgba(17,17,17,.72); }
+.wk-ev.k-prospect .wk-tag { background: #242424; color: #fff; }
+.k-project { background: var(--white); box-shadow: inset 0 0 0 2px var(--pink); }
+.wk-ev.k-project .wk-tag { background: var(--pink-soft); }
+.k-client { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green-mid); }
+.k-other { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.wk-ev.k-internal { background: transparent; box-shadow: none; border: 1px dashed var(--line); padding: 5px 8px; }
+.wk-ev.k-internal .wk-ti { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.wk-ev.k-lp { background: #242424; color: #fff; box-shadow: none; }
+.wk-ev.k-lp .wk-t { color: rgba(255,255,255,.7); }
+.wk-mh { margin: -20px -20px 0; padding: 18px 20px 16px; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.wk-mh.k-other, .wk-mh.k-internal { background: var(--grey); box-shadow: none; }
+.wk-mh.k-project { background: var(--pink-soft); box-shadow: none; }
+.wk-mh h3 { margin: 2px 0; font-size: 18px; }
+.wk-k { font-family: Poppins, system-ui, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; opacity: .75; }
+.wk-g { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.hyper .wk-ev.k-lp { background: #F2EEF8; color: #111; }
+.hyper .wk-ev.k-lp .wk-t { color: rgba(17,17,17,.6); }
+.hyper .wk-c-client { color: #8BE6B1; }
+.hyper .wk-mh.k-prospect h3, .hyper .wk-mh.k-prospect .wk-k { color: #111; }
+@media (max-width: 1000px) { .wk-legend { margin-left: 0; } }
+@media (max-width: 700px) { .wk-grid { grid-template-columns: minmax(0, 1fr); } .wk-day { min-height: 0; } .wk-tally { margin-left: 0; } }
+
 /* ---------- drawer, modal, toast ---------- */
 .scrim { position: fixed; inset: 0; background: rgba(36,36,36,.4); z-index: 50; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--white); z-index: 51; display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(36,36,36,.12); }
@@ -294,7 +346,7 @@ body.hyper[data-area="p"], .hyper [data-area="p"] { --a-ink: #111; }
 /* ---- CONFIG: paste the Apps Script web app URL between the quotes ---- */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzF5sjSS2iCKAw3-5DBWZ6AeXRYfwSa22M8j1Dpe3pt7ndfYZ85IDNA7eim4R48jRXlwA/exec';
 /* ---------------------------------------------------------------------- */
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.5.0';
 const LOGO = `<span class="brand-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#242424"/><circle cx="32" cy="32" r="25" fill="none" stroke="#FF50BE" stroke-opacity=".3" stroke-width="1.5"/><circle cx="32" cy="32" r="18.5" fill="none" stroke="#FF50BE" stroke-opacity=".18" stroke-width="1.5"/><g transform="rotate(-24 32 32)"><path d="M7 32A25 8 0 0 1 57 32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="13" fill="#FF50BE"/><path d="M7 32A25 8 0 0 0 57 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="13" r="2" fill="#fff"/><circle cx="13" cy="49" r="1.4" fill="#fff" fill-opacity=".8"/><circle cx="54" cy="44" r="1.2" fill="#FF50BE"/></svg></span>`;
 const POLL_MS = 20000;
 const THRESH = { A: [30, 90], B: [60, 150], C: [120, 365] };
@@ -306,7 +358,8 @@ const ADD_AS = [['P|Hot', 'Hot prospect'], ['P|Warm', 'Warm prospect'], ['P|Meet
 const S = {
   api: '', token: '', me: null, people: [], contacts: [], archive: [], today: '', lists: {}, codes: [], codesErr: '', lastSync: '', v: 0,
   view: 'prospects', pf: {}, cf: {}, open: null, dirty: false, sync: 'saved', inflight: 0, stale: false,
-  meet: { list: [], ignored: { emails: [], domains: [] }, days: 14, problems: [], loaded: false, loading: false, err: '', scope: 'mine' }
+  meet: { list: [], ignored: { emails: [], domains: [] }, days: 14, problems: [], loaded: false, loading: false, err: '', scope: 'mine' },
+  week: { events: [], weeks: [], today: '', problems: [], loaded: false, loading: false, err: '', who: 'all', internal: false }
 };
 
 /* ============ small helpers ============ */
@@ -565,8 +618,8 @@ const VIEWS = {
   everyone: { t: 'All clients', a: 'c', fn: () => vEveryone() },
   companies: { t: 'By company', a: 'c', fn: () => vCompanies() },
   testimonials: { t: 'Testimonials', a: 'c', fn: () => vTesti() },
-  sort: { t: 'To sort', a: 'n', fn: () => vSort() },
-  meetings: { t: 'Recent meetings', a: 'n', fn: () => vMeetings() },
+  meetings: { t: 'To sort', a: 'n', fn: () => vMeetings() },
+  week: { t: 'Recent Meetings', a: 'n', fn: () => vWeek() },
   add: { t: 'Add people', a: 'n', fn: () => vAdd() },
   archive: { t: 'Archive', a: 'n', fn: () => vArchive() }
 };
@@ -578,7 +631,7 @@ function renderShell() {
       <div class="brand">${LOGO}<span>Client Radar<span class="beta">BETA</span><small>Sunday Treat</small></span></div>
       <div class="nav-group p"><i></i>Prospects</div>${item('prospects', 0)}
       <div class="nav-group c"><i></i>Clients</div>${item('today', 0)}${item('everyone', 0)}${item('companies')}${item('testimonials')}
-      <div class="nav-group n"><i></i>Tools</div>${item('sort', 0)}${item('meetings', 0)}${item('add')}${item('archive')}
+      <div class="nav-group n"><i></i>Tools</div>${item('meetings', 0)}${item('week')}${item('add')}${item('archive')}
       <div class="side-foot">
         <div class="userchip">${av(S.me.id, 'av-lg')}<div><div class="nm">${esc(S.me.name)}</div><div class="small muted">Signed in</div></div></div>
         <button class="nav-item n hf-btn" data-act="hyper" title="Shortcut: press H"><span class="hf-ico">&#10022;</span>Hyperfocus<span class="hf-sw"></span></button>
@@ -595,7 +648,7 @@ function renderShell() {
   hyper(store.get('cr2_hyper') === '1', true);
 }
 function updateCounts() {
-  const c = { prospects: prospects().length, today: queue().length, everyone: clients().length, sort: unsorted().length, meetings: S.meet.list.length };
+  const c = { prospects: prospects().length, today: queue().length, everyone: clients().length, meetings: S.meet.list.length + unsorted().length };
   Object.keys(c).forEach(k => { const el = $(`[data-count="${k}"]`); if (el) el.textContent = c[k]; });
   const dl = $('#coList'); if (dl && dl.children.length !== S.codes.length) dl.outerHTML = codeList();
 }
@@ -603,9 +656,11 @@ function go(v) { if (location.hash !== '#/' + v) location.hash = '#/' + v; else 
 function route() {
   if (!S.me) return;
   let v = location.hash.replace(/^#\/?/, '').split('/')[0];
+  if (v === 'sort') v = 'meetings';   /* the old To sort page now lives inside To sort */
   if (!VIEWS[v]) v = 'prospects';
   S.view = v;
   if (v === 'meetings') loadMeetings();   /* read the calendar afresh every time the page is opened */
+  if (v === 'week') loadWeek();
   renderView();
   const c = $('#content'); if (c) c.scrollTop = 0;
 }
@@ -734,12 +789,12 @@ function vTesti() {
   }).join('') + '</div></div>';
 }
 
-/* ============ To sort ============ */
-function vSort() {
+/* ============ To sort: people on the radar with no type yet (shown at the top of the To sort page) ============ */
+function sortBlock() {
   const list = unsorted(), groups = {};
+  if (!list.length) return '';
   list.forEach(c => { const g = c['Old group'] || 'No group'; (groups[g] = groups[g] || []).push(c); });
-  let h = band('Tools', 'To sort', `${list.length} ${list.length === 1 ? 'person is' : 'people are'} not marked as a prospect or a client yet. Pick one for each, or do a whole group at once. Their old group from 1.x is shown as a hint.`) + '<div class="pad">';
-  if (!list.length) return h + '<div class="empty">Everyone is sorted. Lovely.</div></div>';
+  let h = `<h3 style="margin:0 0 4px">On the radar with no type (${list.length})</h3><p class="small muted" style="margin:0 0 10px">Not marked as a prospect or a client yet. Pick one for each, or do a whole group at once. Their old group from 1.x is shown as a hint.</p>`;
   Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length).forEach(g => {
     const ppl = groups[g].sort((a, b) => String(a.Name).localeCompare(String(b.Name)));
     h += `<div class="card sort-grp" data-sgrp="${esc(g)}"><div class="sort-grp-h"><b class="grow">${esc(g)} <span class="muted small">${ppl.length}</span></b>
@@ -748,7 +803,7 @@ function vSort() {
         ${av(c.Owner)}<button class="btn btn-pink btn-sm" data-sortone="Prospect" data-id="${esc(c.ID)}">Prospect</button><button class="btn btn-green btn-sm" data-sortone="Client" data-id="${esc(c.ID)}">Client</button>
         <button class="btn btn-plain btn-sm" data-archive="${esc(c.ID)}">Archive</button></div>`).join('') + '</div>';
   });
-  return h + '</div>';
+  return h + '<h3 style="margin:24px 0 8px">From recent meetings</h3>';
 }
 function setType(ids, type) {
   const cs = ids.map(byId).filter(Boolean); if (!cs.length) return;
@@ -766,7 +821,7 @@ function leaveRows(rows, done) {
   setTimeout(() => { rows.forEach(r => r.remove()); updateCounts(); if (done) done(); }, rows.length ? 300 : 0);
 }
 
-/* ============ Recent meetings ============ */
+/* ============ To sort: people met who are not on the radar ============ */
 async function loadMeetings() {
   if (S.meet.loading) { S.meet.again = true; return; }
   S.meet.loading = true; S.meet.again = false; S.meet.err = '';
@@ -803,7 +858,7 @@ function ignHtml() {
 }
 function vMeetings() {
   const m = S.meet, many = S.people.filter(p => p.calendar).length > 1;
-  let h = band('Tools', 'Recent meetings', `External people from ${m.scope === 'all' ? 'everyone\'s calendars' : 'your calendar'} in the last ${m.days} days who are not on the radar or in the Archive. Nothing is saved until you press Add.`) + '<div class="pad">';
+  let h = band('Tools', 'To sort', `Checks that everyone we meet makes it onto the radar. External people from ${m.scope === 'all' ? 'everyone\'s calendars' : 'your calendar'} in the last ${m.days} days who are not on the radar or in the Archive. Nothing is saved until you press Add.`) + '<div class="pad">' + sortBlock();
   h += `<div class="row" style="margin-bottom:14px">${many ? `<div class="seg"><button class="${m.scope === 'mine' ? 'on' : ''}" data-mscope="mine">My meetings</button><button class="${m.scope === 'all' ? 'on' : ''}" data-mscope="all">Everyone's meetings</button></div>` : ''}<span class="grow"></span><button class="btn btn-plain btn-sm" data-act="mrefresh"${m.loading ? ' disabled' : ''}>Refresh</button></div>`;
   m.problems.forEach(p => { h += `<div class="notice warn">${esc(p)}</div>`; });
   if (m.err) h += `<div class="notice warn"><div><b>Could not read the calendar.</b><br>${esc(m.err)}<div class="small" style="margin-top:6px">If this is the first time, open Apps Script, run <b>authorize</b>, then Deploy, Manage deployments, pencil, New version, Deploy.</div></div></div>`;
@@ -832,6 +887,130 @@ function vMeetings() {
 }
 const meetBy = email => S.meet.list.find(y => y.email === email);
 const sortMeet = () => S.meet.list.sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
+
+/* ============ Recent Meetings: last week, this week and next week, for Leads & Proposals ============ */
+const WK_LABEL = { prospect: 'New prospect', project: 'Client, new project', client: 'Client', other: 'Other outside meeting', internal: 'Internal', lp: 'Leads & Proposals' };
+const WK_TAG = { prospect: 'New prospect', project: 'New project' };
+const WK_GUEST = { client: 'Client', prospect: 'Prospect', tosort: 'On the radar, no type yet', archived: 'In the Archive', ignored: 'Ignored in To sort', free: 'Not on the radar (personal email)', new: 'Not on the radar', clientco: 'Not on the radar, works at a client', prospectco: 'Not on the radar, their company is a prospect' };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+function addDays(ymd, n) { const d = new Date(dayNum(ymd) * 864e5 + n * 864e5); return d.toISOString().slice(0, 10); }
+const shortDate = ymd => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || ''); return m ? (+m[3]) + ' ' + MON[+m[2] - 1] : ''; };
+async function loadWeek() {
+  const w = S.week;
+  if (w.loading) return;
+  w.loading = true; w.err = '';
+  try {
+    await chain;   /* let marks finish saving first */
+    const d = await api('week');
+    Object.assign(w, { events: d.events || [], weeks: d.weeks || [], today: d.today || todayYmd(), problems: d.problems || [], loaded: true });
+  } catch (e) { w.err = e.message; w.loaded = true; }
+  w.loading = false;
+  if (S.view === 'week' && !$('#modal')) renderView();
+}
+/* Same rule as the backend: a mark always wins over the automatic guess */
+function wkKind(e) {
+  if (e.auto === 'lp' || e.auto === 'internal' || !e.mark) return e.auto;
+  if (e.mark === 'project') return 'project';
+  if (e.mark === 'lead') return 'prospect';
+  if (e.mark === 'notlead') return e.guests.some(g => g.status === 'client' || g.status === 'clientco') ? 'client' : 'other';
+  return e.auto;
+}
+const wkShown = e => (S.week.who === 'all' || e.who.includes(S.week.who)) && (e.kind !== 'internal' || S.week.internal);
+const wkWho = e => `<span class="wk-who">${e.who.map(id => av(id, 'av-xs')).join('')}</span>`;
+function wkCard(e) {
+  const co = e.kind === 'internal' || e.kind === 'lp' ? '' : `<span class="wk-co">${esc(e.company || (e.guests[0] || {}).name || '')}</span>`;
+  return `<button class="wk-ev k-${e.kind}" data-wev="${esc(e.key)}"><span class="wk-t"><span>${esc(e.start)}</span>${wkWho(e)}</span><span class="wk-ti">${esc(e.title)}</span>${co}${WK_TAG[e.kind] ? `<span class="wk-tag">${WK_TAG[e.kind]}</span>` : ''}</button>`;
+}
+function wkTally(list) {
+  const n = k => list.filter(e => e.kind === k).length, pl = (x, one, many) => x + ' ' + (x === 1 ? one : many);
+  return `<span class="wk-tally">${n('prospect') ? `<span class="chip wk-c-prospect">${pl(n('prospect'), 'new prospect', 'new prospects')}</span>` : ''}${n('project') ? `<span class="chip wk-c-project">${pl(n('project'), 'new project', 'new projects')}</span>` : ''}<span class="chip wk-c-client">${n('client')} client</span><span class="chip wk-c-other">${n('other')} other</span></span>`;
+}
+function vWeek() {
+  const w = S.week, cals = S.people.filter(p => p.calendar);
+  const names = cals.map(p => p.name.split(' ')[0]);
+  const from = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : (names[0] || 'our');
+  let h = band('Tools', 'Recent Meetings', `Last week, this week and next week from ${esc(from)}'s calendars, ready for the weekly Leads & Proposals meeting. New prospects and new project chats are in pink.`) + '<div class="pad">';
+  h += `<div class="wk-bar">${cals.length > 1 ? `<div class="seg"><button class="${w.who === 'all' ? 'on' : ''}" data-wwho="all">${cals.length === 2 ? 'Both of us' : 'Everyone'}</button>${cals.map(p => `<button class="${w.who === p.id ? 'on' : ''}" data-wwho="${esc(p.id)}">${esc(p.name.split(' ')[0])}</button>`).join('')}</div>` : ''}
+    <div class="seg"><button class="${!w.internal ? 'on' : ''}" data-wint="0">Outside meetings</button><button class="${w.internal ? 'on' : ''}" data-wint="1">Show internal too</button></div>
+    <button class="btn btn-plain btn-sm" data-act="wrefresh"${w.loading ? ' disabled' : ''}>Refresh</button>
+    <div class="wk-legend"><span><i class="wk-sw k-prospect"></i>New prospect</span><span><i class="wk-sw k-project"></i>Client, new project</span><span><i class="wk-sw k-client"></i>Client</span><span><i class="wk-sw k-other"></i>Other</span></div></div>`;
+  w.problems.forEach(p => { h += `<div class="notice warn">${esc(p)}</div>`; });
+  if (w.err) return h + `<div class="notice warn"><div><b>Could not read the calendars.</b><br>${esc(w.err)}<div class="small" style="margin-top:6px">If the page says "Unknown action: week", the backend needs its new version: open Apps Script, paste Code.gs, then Deploy, Manage deployments, pencil, New version, Deploy.</div></div></div></div>`;
+  if (!w.loaded) return h + '<div class="empty">Reading the calendars</div></div>';
+  ['Last week', 'This week', 'Next week'].forEach((name, i) => {
+    const mon = w.weeks[i]; if (!mon) return;
+    const list = w.events.filter(e => e.date >= mon && e.date <= addDays(mon, 4) && wkShown(e));
+    h += `<section class="wk"><div class="wk-h"><h3>${name}</h3><span class="muted">${shortDate(mon)} to ${shortDate(addDays(mon, 4))}</span>${wkTally(list)}</div><div class="wk-grid">`;
+    DAYS.forEach((dn, j) => {
+      const day = addDays(mon, j), evs = list.filter(e => e.date === day), isT = day === w.today;
+      h += `<div class="wk-day${isT ? ' today' : ''}"><div class="wk-dh"><span>${dn}</span><small>${isT ? 'Today, ' : ''}${shortDate(day)}</small></div>${evs.map(wkCard).join('') || '<div class="wk-none">No outside meetings</div>'}</div>`;
+    });
+    h += '</div></section>';
+  });
+  return h + '<p class="small muted">Wrong colour? Click the meeting to mark it as a new project, a new prospect or not a lead, or to mark a company as a supplier. Marks are shared, and a repeating meeting keeps its mark.</p></div>';
+}
+function wkWhy(e) {
+  if (e.mark) return `Marked by ${esc(e.markBy || 'someone')}.`;
+  if (e.auto === 'prospect') { const g = e.guests.find(x => ['new', 'prospect', 'prospectco'].includes(x.status)); return g ? `${esc(g.name)} is ${g.status === 'prospect' ? 'a prospect' : 'not on the radar yet'}.` : ''; }
+  if (e.auto === 'project') return 'The title sounds like new work.';
+  return '';
+}
+function openWeekEvent(key) {
+  const e = S.week.events.find(x => x.key === key); if (!e) return;
+  const past = e.date <= S.week.today;
+  const guest = g => {
+    let act = '';
+    if (g.id && ['client', 'prospect', 'tosort'].includes(g.status)) act = `<button class="btn btn-plain btn-sm" data-open="${esc(g.id)}">Open</button>`;
+    else if (['new', 'clientco', 'prospectco', 'free'].includes(g.status)) act = past ? `<button class="btn btn-plain btn-sm" data-go="meetings">Add in To sort</button>` : '<span class="small muted">Add after the meeting</span>';
+    return `<div class="wk-g"><div class="grow"><div class="strong">${esc(g.name)}</div><div class="small muted">${esc(WK_GUEST[g.status] || '')}${g.tier ? ', ' + esc(g.tier) + ' tier' : ''}${g.company ? ', ' + esc(g.company) : ''}</div></div>${act}</div>`;
+  };
+  const mk = (m, label) => `<button class="btn btn-sm ${e.mark === m ? 'btn-pink' : 'btn-plain'}" data-wmark="${m}" data-k="${esc(e.key)}">${label}</button>`;
+  const canMark = e.auto !== 'internal' && e.auto !== 'lp';
+  const sup = [], seen = {};
+  e.guests.filter(g => !['ignored', 'client', 'clientco'].includes(g.status)).forEach(g => { const t = wkTarget(g); if (!seen[t[1]]) { seen[t[1]] = 1; sup.push(t); } });
+  openModal(`<div class="wk-mh k-${e.kind}"><div class="wk-k">${WK_LABEL[e.kind]}</div><h3>${esc(e.title)}</h3><div class="small">${DAYS[(dayNum(e.date) - dayNum(S.week.weeks[0])) % 7] || ''} ${shortDate(e.date)}, ${esc(e.start)} to ${esc(e.end)} ${wkWho(e)}</div></div>
+    ${e.guests.length ? e.guests.map(guest).join('') : '<div class="small muted">Nobody from outside Sunday Treat.</div>'}
+    ${canMark ? `<div><div class="small muted" style="margin-bottom:6px">${wkWhy(e)} Wrong colour? Mark it as:</div><div class="row">${mk('project', 'New project')}${mk('lead', 'New prospect')}${mk('notlead', 'Not a lead')}${e.mark ? `<button class="btn btn-sm btn-plain" data-wmark="" data-k="${esc(e.key)}">Clear mark</button>` : ''}</div>
+      ${sup.length ? `<div class="small muted" style="margin:12px 0 6px">A supplier, not a lead? This turns every meeting with them grey and keeps them out of To sort.</div><div class="row">${sup.map(t => `<button class="btn btn-sm btn-plain" data-wsup="${t[0]}" data-v="${esc(t[1])}" data-l="${esc(t[2])}">${esc(t[2])} is a supplier</button>`).join('')}</div>` : ''}</div>` : ''}
+    <div class="acts"><button class="btn btn-plain" data-act="mclose">Close</button></div>`).classList.add('wk-modal');
+}
+/* Same rule as the backend, used to recolour straight away after marking a supplier */
+const WK_PROJECT = /\b(brief|briefs|briefing|pitch|proposal|rfp|tender|kick ?off|scoping|new project|quote|estimate|concept)\b/i;
+function wkAuto(e) {
+  if (e.auto === 'lp' || e.auto === 'internal') return e.auto;
+  const has = l => e.guests.some(g => l.includes(g.status));
+  if (has(['prospect', 'prospectco'])) return 'prospect';
+  if (has(['client', 'clientco'])) return WK_PROJECT.test(e.title) ? 'project' : 'client';
+  if (has(['new'])) return 'prospect';
+  return 'other';
+}
+const wkTarget = g => { const d = String(g.email).split('@')[1] || '', free = FREE_MAIL.includes(d); return free ? ['email', g.email, g.name] : ['domain', d, g.company || d]; };
+function setSupplier(kind, value, label) {
+  const hit = g => (kind === 'email' ? g.email === value : String(g.email).split('@')[1] === value);
+  const before = S.week.events.map(e => [e, e.auto, e.kind, e.guests.map(g => g.status)]);
+  S.week.events.forEach(e => { if (!e.guests.some(hit)) return; e.guests.forEach(g => { if (hit(g)) g.status = 'ignored'; }); e.auto = wkAuto(e); e.kind = wkKind(e); });
+  const key = kind === 'email' ? 'emails' : 'domains';
+  if (!S.meet.ignored[key].includes(value)) S.meet.ignored[key].push(value);
+  S.meet.list = S.meet.list.filter(y => !(kind === 'email' ? y.email === value : y.domain === value));
+  closeModal(); renderView();
+  toast(`${label} marked as a supplier. Undo it in To sort, under Ignored.`);
+  write('ignore', { kind, value }).catch(err => {
+    before.forEach(([e, a, k, st]) => { e.auto = a; e.kind = k; e.guests.forEach((g, i) => { g.status = st[i]; }); });
+    S.meet.ignored[key] = S.meet.ignored[key].filter(v => v !== value); S.meet.stale = true; renderView(); toast('Not saved: ' + err.message, true);
+  });
+}
+function setWeekMark(key, mark) {
+  const e = S.week.events.find(x => x.key === key); if (!e) return;
+  if (e.mark === mark) mark = '';   /* pressing the same mark again clears it */
+  const same = S.week.events.filter(x => x.id === e.id), before = same.map(x => [x, x.mark, x.markBy, x.kind]);
+  same.forEach(x => { x.mark = mark; x.markBy = S.me.name; x.kind = wkKind(x); });
+  closeModal(); renderView();
+  toast(mark ? `${e.title}: ${{ project: 'new project', lead: 'new prospect', notlead: 'not a lead' }[mark]}` : 'Mark cleared');
+  write('mark', { event: e.id, mark, title: e.title }).catch(err => {
+    before.forEach(([x, m, b, k]) => { x.mark = m; x.markBy = b; x.kind = k; }); renderView(); toast('Not saved: ' + err.message, true);
+  });
+}
 
 /* ============ Add people ============ */
 function vAdd() {
@@ -1098,6 +1277,18 @@ ACT.mclose = () => closeModal();
 ACT.dclose = () => requestClose();
 ACT.dsave = () => saveDrawer();
 ACT.cfclear = () => { S.cf = {}; renderView(); };
+/* Recent Meetings */
+ACT.wrefresh = () => { S.week.loaded = false; renderView(); loadWeek(); };
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-wev],[data-wwho],[data-wint],[data-wmark],[data-wsup]');
+  if (!t) { if (e.target.closest('.wk-modal [data-open],.wk-modal [data-go]')) closeModal(); return; }
+  const ds = t.dataset;
+  if (ds.wev) openWeekEvent(ds.wev);
+  else if (ds.wwho) { S.week.who = ds.wwho; renderView(); }
+  else if (ds.wint) { S.week.internal = ds.wint === '1'; renderView(); }
+  else if (ds.wmark != null && ds.k) setWeekMark(ds.k, ds.wmark);
+  else if (ds.wsup) setSupplier(ds.wsup, ds.v, ds.l);
+});
 ACT.skipall = (t, e) => { if (e.detail < 2) setSkips(queue().map(c => c.ID), true); };
 ACT.unskipall = () => setSkips(Object.keys(skips), false);
 ACT.mrefresh = () => { loadMeetings(); renderView(); };
@@ -1167,7 +1358,7 @@ function sortAll(g, type) {
   });
 }
 
-/* Recent meetings: the row slides away the moment you click, and the save runs in the background. If it fails, the person comes back. */
+/* To sort: the row slides away the moment you click, and the save runs in the background. If it fails, the person comes back. */
 function meetAdd(btn, email) {
   const x = meetBy(email), row = btn.closest('[data-mrow]'); if (!x || !row || row.classList.contains('leaving')) return;
   const name = $('[data-mname]', row).value.trim(), as = $('[data-mas]', row), f = addAsFields(as.value);
