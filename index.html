@@ -350,7 +350,7 @@ body.hyper[data-area="p"], .hyper [data-area="p"] { --a-ink: #111; }
 /* ---- CONFIG: paste the Apps Script web app URL between the quotes ---- */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzF5sjSS2iCKAw3-5DBWZ6AeXRYfwSa22M8j1Dpe3pt7ndfYZ85IDNA7eim4R48jRXlwA/exec';
 /* ---------------------------------------------------------------------- */
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.7.0';
 /* Google sign-in (2.6.0). Public client ID: the "ST Hub" OAuth client. The sheet needs Code.gs 2.3.0 or later. */
 const GOOGLE_CLIENT_ID = '584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com';
 const GOOGLE_DOMAIN = 'sundaytreat.com';
@@ -575,32 +575,16 @@ function showLogin(msg) {
       <div class="lg-keys"><span style="background:var(--pink);color:var(--black)">Prospects</span><span style="background:var(--green);color:#fff">Clients</span></div></div>
     <div class="lg-right"><form class="lg-form" id="lgForm" autocomplete="on">
       <h2>Sign in</h2>
-      <div class="muted">Use your Sunday Treat Google account, or your full name and your own passcode.</div>
-      ${API_URL && GOOGLE_CLIENT_ID ? '<div class="lg-google"><div id="lgGoogle" class="gbtn"></div><div class="lg-or">or use your passcode</div></div>' : ''}
-      ${API_URL ? '' : `<div class="field"><span class="lbl">Web app address</span><input class="inp" id="lgApi" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(store.get('cr_url'))}"></div>`}
-      <div class="field"><span class="lbl">Full name</span><input class="inp" id="lgName" name="username" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
-      <div class="field"><span class="lbl">Passcode</span><input class="inp" id="lgPass" name="password" type="password" autocomplete="current-password"></div>
+      <div class="muted">Use your Sunday Treat Google account. No account yet? Ask Gully to add your email in the People tab.</div>
+      <div class="lg-google"><div id="lgGoogle" class="gbtn"></div></div>
       <label class="check"><input type="checkbox" id="lgRem" checked>Remember me on this device (not on shared computers)</label>
       <div class="err" id="lgErr">${esc(msg || '')}</div>
-      <button class="btn btn-pink" type="submit" id="lgBtn">Sign in</button>
     </form></div></div>`;
   document.body.removeAttribute('data-area');
   hyper(false, true, true);
-  $('#lgForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const err = $('#lgErr'), btn = $('#lgBtn'), name = $('#lgName').value.trim(), pass = $('#lgPass').value;
-    if (!API_URL) { S.api = $('#lgApi').value.trim(); if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(S.api)) { err.textContent = 'Paste the web app address from Apps Script first.'; return; } }
-    if (!name || !pass) { err.textContent = 'Enter your full name and passcode.'; return; }
-    btn.disabled = true; btn.textContent = 'Signing in'; err.textContent = '';
-    try {
-      const d = await api('login', { name, pass, remember: $('#lgRem').checked });
-      S.token = d.token; store.set('cr2_token', d.token, $('#lgRem').checked);
-      if (!API_URL) store.set('cr_url', S.api);
-      await start();
-    } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = 'Sign in'; }
-  });
+  /* 2.7.0: Google only. Passcodes are switched off in the sheet too. */
+  $('#lgForm').addEventListener('submit', e => e.preventDefault());
   if ($('#lgGoogle')) googleButton();
-  const f = API_URL || store.get('cr_url') ? $('#lgName') : $('#lgApi'); if (f && !$('#lgGoogle')) f.focus();
 }
 let gsiLoad = null;
 function loadGsi() {
@@ -622,7 +606,7 @@ async function googleDone(resp) {
     /* Straight to the sheet rather than api(), so an older sheet (before 2.3.0) gives a clear message instead of "sign-in has ended". */
     const res = await fetch(S.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'google', credential: resp.credential, remember: rem, cv: APP_VERSION }) });
     const j = await res.json();
-    if (!j.ok) throw new Error(j.error === 'AUTH' ? 'Google sign-in is not switched on in the sheet yet. Use your passcode for now.' : String(j.error || 'Something went wrong'));
+    if (!j.ok) throw new Error(j.error === 'AUTH' ? 'Google sign-in is not switched on in the sheet yet. Ask Gully or Oli.' : String(j.error || 'Something went wrong'));
     S.token = j.data.token; store.set('cr2_token', j.data.token, rem);
     err.textContent = '';
     await start();
@@ -670,7 +654,6 @@ function renderShell() {
       <div class="side-foot">
         <div class="userchip">${av(S.me.id, 'av-lg')}<div><div class="nm">${esc(S.me.name)}</div><div class="small muted">Signed in</div></div></div>
         <button class="nav-item n hf-btn" data-act="hyper" title="Shortcut: press H"><span class="hf-ico">&#10022;</span>Hyperfocus<span class="hf-sw"></span></button>
-        <button class="nav-item n" data-act="mypass">Change my passcode</button>
         <button class="nav-item n" data-act="signout">Sign out</button>
         <div class="ver">Client Radar ${APP_VERSION}</div>
       </div>
