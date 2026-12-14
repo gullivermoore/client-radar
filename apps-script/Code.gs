@@ -1,10 +1,11 @@
 /**
- * Client Radar 2.3.0: Apps Script backend for Sunday Treat.
+ * Client Radar 2.4.0: Apps Script backend for Sunday Treat.
  * Attached to the "Client Radar" Google Sheet.
  *
  * What it does:
  *  - Signs people in with their own name and passcode (People tab). Passcodes are stored
  *    scrambled in Script Properties, never in the sheet.
+ *  - 2.4.0: passcodes switched off (PASSCODES_OFF), Google sign-in only.
  *  - 2.3.0: or with Google. A verified @sundaytreat.com Google account signs in as the People row
  *    with the same Email (Login = Yes, not inactive). Google checks the token; nothing new is stored.
  *  - Reads and writes the Contacts and Archive tabs for the web page (doPost).
@@ -21,7 +22,7 @@
  * Moving from 1.x: paste this whole file, Save, then run upgradeToV2() once. See the handover doc.
  */
 
-var VERSION = '2.3.0';
+var VERSION = '2.4.0';
 var CONTACTS = 'Contacts';
 var OLD_CONTACTS = 'Clients';   // the 1.x name of the Contacts tab
 var ARCHIVE = 'Archive';
@@ -42,6 +43,7 @@ var FREE_MAIL = ['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.co.uk', 
 var CODE_SHEET_ID = '1HUmi5xJO3sFPkiaPvR7QWMH54rE_ztv7-9qnIf1qmWc'; // BOARD's Project Code Generator sheet (read only)
 var CODE_TAB = 'Codes';
 var MIN_PASS = 12;
+var PASSCODES_OFF = true;   // 2.4.0: Google only. Set to false to bring passcode sign-in back.
 var LONG_SESSION_DAYS = 30;   // "Remember me"
 var SHORT_SESSION_DAYS = 1;
 var GOOGLE_CLIENT_ID = '584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com'; // public: the "ST Hub" OAuth client (Google Cloud project st-hub-516518)
@@ -206,7 +208,7 @@ function handle_(a, req, me) {
     else if (a === 'restore') out = move_(req.id, ARCHIVE, CONTACTS, me, 'Restored');
     else if (a === 'ignore') out = setIgnore_(req.kind, req.value, true);
     else if (a === 'unignore') out = setIgnore_(req.kind, req.value, false);
-    else if (a === 'passcode') out = changePass_(me, req.current, req.next, req.token);
+    else if (a === 'passcode') { if (PASSCODES_OFF) throw new Error('Passcodes are switched off. Client Radar uses Sign in with Google only.'); out = changePass_(me, req.current, req.next, req.token); }
     else if (a === 'mark') out = setMark_(req.event, req.mark, req.title, me);
     else throw new Error('Unknown action: ' + a);
     if (a !== 'passcode' && a !== 'mark') bump_();
@@ -306,6 +308,8 @@ function applyPasscodes_() {
 }
 
 function login_(req) {
+  /* 2.4.0: Sign in with Google only (Oli, 14 Dec 2026). Old passcode sign-ins are refused. */
+  if (PASSCODES_OFF) return { ok: false, error: 'Client Radar now uses Sign in with Google only. Refresh the page.' };
   var name = String(req.name || '').trim(), pass = String(req.pass || '');
   if (!name || !pass) return { ok: false, error: 'Enter your name and passcode.' };
   var cache = CacheService.getScriptCache(), key = 'fail_' + normName_(name).replace(/ /g, '_').slice(0, 60);
