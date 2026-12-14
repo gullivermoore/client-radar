@@ -282,6 +282,10 @@ details.co .tbl-wrap { border: 0; border-radius: 0; }
 .lg-form .btn { min-height: 48px; font-size: 14px; }
 .check { display: flex; align-items: center; gap: 9px; font-size: 13px; cursor: pointer; }
 .check input { accent-color: var(--pink); width: 16px; height: 16px; }
+.lg-google { display: flex; flex-direction: column; gap: 14px; }
+.lg-google .gbtn { min-height: 44px; display: flex; justify-content: center; }
+.lg-or { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; opacity: .55; }
+.lg-or::before, .lg-or::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .25; }
 
 /* ---------- Hyperfocus mode: deep space, a warp jump on entry, then a slow star drift ---------- */
 #hfSky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .7s ease; background: radial-gradient(ellipse at 50% 42%, #1d1236 0%, #0a0918 55%, #05050c 100%); }
@@ -346,7 +350,10 @@ body.hyper[data-area="p"], .hyper [data-area="p"] { --a-ink: #111; }
 /* ---- CONFIG: paste the Apps Script web app URL between the quotes ---- */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzF5sjSS2iCKAw3-5DBWZ6AeXRYfwSa22M8j1Dpe3pt7ndfYZ85IDNA7eim4R48jRXlwA/exec';
 /* ---------------------------------------------------------------------- */
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
+/* Google sign-in (2.6.0). Public client ID: the "ST Hub" OAuth client. The sheet needs Code.gs 2.3.0 or later. */
+const GOOGLE_CLIENT_ID = '584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com';
+const GOOGLE_DOMAIN = 'sundaytreat.com';
 const LOGO = `<span class="brand-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#242424"/><circle cx="32" cy="32" r="25" fill="none" stroke="#FF50BE" stroke-opacity=".3" stroke-width="1.5"/><circle cx="32" cy="32" r="18.5" fill="none" stroke="#FF50BE" stroke-opacity=".18" stroke-width="1.5"/><g transform="rotate(-24 32 32)"><path d="M7 32A25 8 0 0 1 57 32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="13" fill="#FF50BE"/><path d="M7 32A25 8 0 0 0 57 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="13" r="2" fill="#fff"/><circle cx="13" cy="49" r="1.4" fill="#fff" fill-opacity=".8"/><circle cx="54" cy="44" r="1.2" fill="#FF50BE"/></svg></span>`;
 const POLL_MS = 20000;
 const THRESH = { A: [30, 90], B: [60, 150], C: [120, 365] };
@@ -568,7 +575,8 @@ function showLogin(msg) {
       <div class="lg-keys"><span style="background:var(--pink);color:var(--black)">Prospects</span><span style="background:var(--green);color:#fff">Clients</span></div></div>
     <div class="lg-right"><form class="lg-form" id="lgForm" autocomplete="on">
       <h2>Sign in</h2>
-      <div class="muted">Use your full name and your own passcode.</div>
+      <div class="muted">Use your Sunday Treat Google account, or your full name and your own passcode.</div>
+      ${API_URL && GOOGLE_CLIENT_ID ? '<div class="lg-google"><div id="lgGoogle" class="gbtn"></div><div class="lg-or">or use your passcode</div></div>' : ''}
       ${API_URL ? '' : `<div class="field"><span class="lbl">Web app address</span><input class="inp" id="lgApi" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(store.get('cr_url'))}"></div>`}
       <div class="field"><span class="lbl">Full name</span><input class="inp" id="lgName" name="username" autocomplete="username" autocapitalize="words" spellcheck="false"></div>
       <div class="field"><span class="lbl">Passcode</span><input class="inp" id="lgPass" name="password" type="password" autocomplete="current-password"></div>
@@ -591,7 +599,34 @@ function showLogin(msg) {
       await start();
     } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = 'Sign in'; }
   });
-  const f = API_URL || store.get('cr_url') ? $('#lgName') : $('#lgApi'); if (f) f.focus();
+  if ($('#lgGoogle')) googleButton();
+  const f = API_URL || store.get('cr_url') ? $('#lgName') : $('#lgApi'); if (f && !$('#lgGoogle')) f.focus();
+}
+let gsiLoad = null;
+function loadGsi() {
+  if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+  if (!gsiLoad) gsiLoad = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = ok; sc.onerror = () => { gsiLoad = null; no(new Error('Google sign-in could not load.')); }; document.head.appendChild(sc); });
+  return gsiLoad;
+}
+function googleButton() {
+  loadGsi().then(() => {
+    const b = $('#lgGoogle'); if (!b) return;
+    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, hd: GOOGLE_DOMAIN, ux_mode: 'popup', auto_select: false, context: 'signin', callback: googleDone });
+    google.accounts.id.renderButton(b, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', width: Math.min(320, b.clientWidth || 320) });
+  }).catch(() => { const g = $('.lg-google'); if (g) g.remove(); });
+}
+async function googleDone(resp) {
+  const err = $('#lgErr'), rem = $('#lgRem') ? $('#lgRem').checked : true;
+  err.textContent = 'Signing you in';
+  try {
+    /* Straight to the sheet rather than api(), so an older sheet (before 2.3.0) gives a clear message instead of "sign-in has ended". */
+    const res = await fetch(S.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'google', credential: resp.credential, remember: rem, cv: APP_VERSION }) });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error === 'AUTH' ? 'Google sign-in is not switched on in the sheet yet. Use your passcode for now.' : String(j.error || 'Something went wrong'));
+    S.token = j.data.token; store.set('cr2_token', j.data.token, rem);
+    err.textContent = '';
+    await start();
+  } catch (x) { err.textContent = /fetch|network/i.test(x.message) ? 'Cannot reach the sheet. Check your connection.' : x.message; }
 }
 async function start() {
   $('#app').innerHTML = '<div class="empty" style="margin:auto">Loading Client Radar</div>';
