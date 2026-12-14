@@ -1,10 +1,12 @@
 /**
- * Client Radar 2.2.0: Apps Script backend for Sunday Treat.
+ * Client Radar 2.3.0: Apps Script backend for Sunday Treat.
  * Attached to the "Client Radar" Google Sheet.
  *
  * What it does:
  *  - Signs people in with their own name and passcode (People tab). Passcodes are stored
  *    scrambled in Script Properties, never in the sheet.
+ *  - 2.3.0: or with Google. A verified @sundaytreat.com Google account signs in as the People row
+ *    with the same Email (Login = Yes, not inactive). Google checks the token; nothing new is stored.
  *  - Reads and writes the Contacts and Archive tabs for the web page (doPost).
  *    Only the fields that changed are written, so two people can never overwrite each other.
  *  - Writes every change to the Log tab: when, who, what, old value and new value.
@@ -19,7 +21,7 @@
  * Moving from 1.x: paste this whole file, Save, then run upgradeToV2() once. See the handover doc.
  */
 
-var VERSION = '2.2.0';
+var VERSION = '2.3.0';
 var CONTACTS = 'Contacts';
 var OLD_CONTACTS = 'Clients';   // the 1.x name of the Contacts tab
 var ARCHIVE = 'Archive';
@@ -42,6 +44,8 @@ var CODE_TAB = 'Codes';
 var MIN_PASS = 12;
 var LONG_SESSION_DAYS = 30;   // "Remember me"
 var SHORT_SESSION_DAYS = 1;
+var GOOGLE_CLIENT_ID = '584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com'; // public: the "ST Hub" OAuth client (Google Cloud project st-hub-516518)
+var GOOGLE_DOMAIN = 'sundaytreat.com';
 
 /* Every column the Contacts and Archive tabs should have. Order only matters for new sheets: the code finds columns by name. */
 var CONTACT_COLS = ['Name', 'Company', 'Job Title', 'Type', 'Tier', 'Prospect status', 'Lead source', 'Owner', 'Client code',
@@ -152,6 +156,7 @@ function upgradeToV2() {
 function authorize() {
   CalendarApp.getDefaultCalendar().getName();
   SpreadsheetApp.openById(CODE_SHEET_ID).getName();
+  UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=x', { muteHttpExceptions: true }); // Google sign-in check (2.3.0)
   Logger.log('Access granted. Now go to Deploy > Manage deployments > pencil > New version > Deploy.');
 }
 
@@ -174,8 +179,9 @@ function doPost(e) {
 
 function route_(req) {
   var a = String(req.action || '');
-  if (a === 'ping') return { ok: true, data: { server: VERSION } };
+  if (a === 'ping') return { ok: true, data: { server: VERSION, google: true } };
   if (a === 'login') return login_(req);
+  if (a === 'google') return googleLogin_(req);
   var me = session_(req.token);
   if (!me) { Utilities.sleep(300); return { ok: false, error: 'AUTH' }; }
   var data = handle_(a, req, me);
@@ -314,12 +320,37 @@ function login_(req) {
     return { ok: false, error: 'That name and passcode do not match.' };
   }
   cache.remove(key);
+  return newSession_(p, req.remember);
+}
+
+function newSession_(p, remember) {
   var token = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
-  var days = req.remember ? LONG_SESSION_DAYS : SHORT_SESSION_DAYS;
+  var days = remember ? LONG_SESSION_DAYS : SHORT_SESSION_DAYS;
   var props = PropertiesService.getScriptProperties();
   props.setProperty('S_' + token, JSON.stringify({ id: p.id, exp: Date.now() + days * 864e5 }));
   cleanSessions_();
   return { ok: true, data: { token: token, me: publicPerson_(p) } };
+}
+
+/**
+ * Google sign-in (2.3.0). The page gets a signed ID token from Google; Google's tokeninfo endpoint checks
+ * the signature and expiry. We then check it was made for our client ID, is a verified Sunday Treat
+ * account, and matches a People row's Email that has Login = Yes and is not inactive.
+ */
+function googleLogin_(req) {
+  var tok = String(req.credential || '');
+  if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(tok)) return { ok: false, error: 'That Google sign-in did not work. Please try again.' };
+  var res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(tok), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return { ok: false, error: 'That Google sign-in did not work. Please try again.' };
+  var c = JSON.parse(res.getContentText());
+  var email = String(c.email || '').trim().toLowerCase();
+  if (c.aud !== GOOGLE_CLIENT_ID || ['accounts.google.com', 'https://accounts.google.com'].indexOf(c.iss) < 0) return { ok: false, error: 'That Google sign-in did not work. Please try again.' };
+  if (!c.exp || Number(c.exp) * 1000 < Date.now() - 60000) return { ok: false, error: 'That Google sign-in has expired. Please try again.' };
+  if (String(c.email_verified) !== 'true') return { ok: false, error: 'Your Google account email is not verified.' };
+  if (c.hd !== GOOGLE_DOMAIN || email.slice(-GOOGLE_DOMAIN.length - 1) !== '@' + GOOGLE_DOMAIN) return { ok: false, error: 'Google sign-in is for @' + GOOGLE_DOMAIN + ' accounts only.' };
+  var p = readPeople_().filter(function (x) { return x.email && x.email === email; })[0];
+  if (!p || !p.login || !p.active) return { ok: false, error: 'There is no Client Radar login for ' + email + '. Ask Gully to add your email in the People tab.' };
+  return newSession_(p, req.remember);
 }
 
 function session_(token) {
