@@ -19,7 +19,7 @@ A Worker with its own D1 database, the same page, Google sign-in. Built like Arc
 ## Set up (once)
 
 1. Cloudflare: create D1 `clientradar` (Western Europe) (done 17 Dec: 978ddcdc-704b-4ece-ade5-f3faff574213).
-2. Workers & Pages > Create > Import a repository: this repo, root directory `worker`, deploy command `npx wrangler deploy --env next`, Worker name `clientradar-next`.
+2. Workers & Pages > Create > Import a repository: this repo, root directory `worker`, deploy command `npx wrangler deploy --env next`, Worker name `clientradar-next`. (Done 17 Dec; builds from branch `claude/project-thread-ukeise` until this merges, then switch it to `main`.)
 3. Add the Worker's workers.dev address as an Authorised JavaScript origin on the Google OAuth client.
 4. Sheet: paste `apps-script/Code.gs` 3.0.0, run `authorize()`, Deploy > Manage deployments > edit > New version (same URL).
 5. Sign in on the rehearsal Worker as a super admin, Admin > Connect the Sheet, paste the key into the Sheet's Script Properties as `HELPER_KEY`.
