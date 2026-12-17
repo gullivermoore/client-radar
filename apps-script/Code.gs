@@ -1,5 +1,18 @@
 /**
- * Client Radar 2.4.0: Apps Script backend for Sunday Treat.
+ * Client Radar 3.0.0: Apps Script for Sunday Treat.
+ *
+ * 3.0.0: Client Radar moves to Cloudflare (a Worker and its own database at clientradar.sundaytreat.com).
+ *  This script stays, as a helper for what only Google can do, and keeps everything below working
+ *  until the switch-over evening:
+ *  - action 'export' (with the key): the whole Sheet as data, for the copy tool in Client Radar's Admin page.
+ *  - action 'calendar' (with the key): raw calendar events for To sort and Recent Meetings. Read only.
+ *  - clientRadarHasMoved() (run once on the evening): the Sheet's page stops working and says where to go.
+ *    After that the daily Gmail check and the nightly backup work against Cloudflare, not the Sheet.
+ *    clientRadarMovedUndo() turns it back.
+ *  - The key: Script Property HELPER_KEY, made in Client Radar > Admin > Connect the Sheet.
+ *    WORKER_URL (Script Property) overrides the address of Client Radar, if ever needed.
+ *
+ * 2.4.0 and before:
  * Attached to the "Client Radar" Google Sheet.
  *
  * What it does:
@@ -22,7 +35,7 @@
  * Moving from 1.x: paste this whole file, Save, then run upgradeToV2() once. See the handover doc.
  */
 
-var VERSION = '2.4.0';
+var VERSION = '3.0.0';
 var CONTACTS = 'Contacts';
 var OLD_CONTACTS = 'Clients';   // the 1.x name of the Contacts tab
 var ARCHIVE = 'Archive';
@@ -43,6 +56,8 @@ var FREE_MAIL = ['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.co.uk', 
 var CODE_SHEET_ID = '1HUmi5xJO3sFPkiaPvR7QWMH54rE_ztv7-9qnIf1qmWc'; // BOARD's Project Code Generator sheet (read only)
 var CODE_TAB = 'Codes';
 var MIN_PASS = 12;
+var WORKER_URL = 'https://clientradar.sundaytreat.com'; // 3.0.0: Client Radar on Cloudflare
+var MOVED_MSG = 'Client Radar has moved to https://clientradar.sundaytreat.com. Reload the page to carry on.';
 var PASSCODES_OFF = true;   // 2.4.0: Google only. Set to false to bring passcode sign-in back.
 var LONG_SESSION_DAYS = 30;   // "Remember me"
 var SHORT_SESSION_DAYS = 1;
@@ -181,7 +196,9 @@ function doPost(e) {
 
 function route_(req) {
   var a = String(req.action || '');
-  if (a === 'ping') return { ok: true, data: { server: VERSION, google: true } };
+  if (a === 'ping') return { ok: true, data: { server: VERSION, google: true, moved: movedOn_() } };
+  if (a === 'export' || a === 'calendar') return helper_(a, req);
+  if (movedOn_()) return { ok: false, error: MOVED_MSG };
   if (a === 'login') return login_(req);
   if (a === 'google') return googleLogin_(req);
   var me = session_(req.token);
@@ -681,6 +698,7 @@ function dailyGmailSync() {
 }
 
 function continueGmailSync() {
+  if (movedOn_()) return continueGmailSyncCloudflare_();
   var started = Date.now();
   var props = PropertiesService.getScriptProperties();
   var pos = +(props.getProperty('SYNC_POS') || 0);
@@ -778,6 +796,7 @@ function backupFolder_() {
 
 /** Saves a plain copy of every tab (values only, no script attached). Keeps the newest 30. */
 function nightlyBackup() {
+  if (movedOn_()) return nightlyBackupCloudflare_();
   var src = SpreadsheetApp.getActive();
   var name = 'Client Radar backup ' + today_();
   var copy = SpreadsheetApp.create(name);
@@ -1107,4 +1126,157 @@ function weekMeetings_() {
   out.events = Object.keys(found).map(function (k) { return found[k]; });
   out.events.sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start) || a.title.localeCompare(b.title); });
   return out;
+}
+
+
+/* ---------------- 3.0.0: helper for Client Radar on Cloudflare ---------------- */
+
+function movedOn_() { return PropertiesService.getScriptProperties().getProperty('MOVED') === 'yes'; }
+function workerUrl_() { return String(PropertiesService.getScriptProperties().getProperty('WORKER_URL') || WORKER_URL).replace(/\/+$/, ''); }
+function helperKey_() { return String(PropertiesService.getScriptProperties().getProperty('HELPER_KEY') || ''); }
+
+/** Run once on the switch-over evening: the Sheet's page stops working and points people to Cloudflare. */
+function clientRadarHasMoved() {
+  PropertiesService.getScriptProperties().setProperty('MOVED', 'yes');
+  bump_();   // open pages reload, and are then told where to go
+  Logger.log('Done. The Sheet is now read only for Client Radar, and the daily Gmail check and nightly backup work against ' + workerUrl_() + '.');
+}
+
+/** Turns the move back: the Sheet's page works again. Anything changed on Cloudflare since is NOT copied back. */
+function clientRadarMovedUndo() {
+  PropertiesService.getScriptProperties().deleteProperty('MOVED');
+  bump_();
+  Logger.log('Undone. The Sheet\'s page works again.');
+}
+
+/** The Worker asks for something only Google can do. It must send the shared key. */
+function helper_(a, req) {
+  var want = helperKey_();
+  if (want.length < 20 || String(req.key || '') !== want) { Utilities.sleep(300); return { ok: false, error: 'AUTH' }; }
+  if (a === 'export') return { ok: true, data: export_() };
+  return { ok: true, data: calendarEvents_(req.people || [], req.from, req.to) };
+}
+
+/** The whole Sheet as data, for the copy tool. */
+function export_() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) throw new Error('BUSY: Someone is saving in the Sheet right now. Try again in a moment.');
+  try {
+    if (!movedOn_()) ensureIds_();
+    var ss = SpreadsheetApp.getActive();
+    return {
+      server: VERSION,
+      contacts: readTab_(CONTACTS),
+      archive: readTab_(ARCHIVE),
+      people: readPeople_(),
+      log: ss.getSheetByName(LOG) ? readTab_(LOG) : [],
+      marks: ss.getSheetByName(MARKS) ? readTab_(MARKS) : [],
+      ignore: getIgnore_(),
+      lastSync: PropertiesService.getScriptProperties().getProperty('LAST_SYNC') || ''
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Raw calendar events for each person between from and to (ISO times). Read only.
+ * All-day events, events the person said no to, and big events (webinars, parties) are left out,
+ * as Client Radar skips them anyway.
+ */
+function calendarEvents_(people, from, to) {
+  var start = new Date(from), end = new Date(to);
+  if (isNaN(start) || isNaN(end) || end - start > 40 * 864e5) throw new Error('Bad calendar window');
+  var NO = CalendarApp.GuestStatus.NO;
+  var owner = String(Session.getEffectiveUser().getEmail() || '').toLowerCase();
+  var out = [];
+  people.slice(0, 30).forEach(function (p) {
+    var email = String(p.email || '').toLowerCase().trim(), id = String(p.id || '');
+    var name = String(p.name || id);
+    var cal = null;
+    try { cal = email === owner ? CalendarApp.getDefaultCalendar() : CalendarApp.getCalendarById(email); } catch (e) {}
+    if (!cal) { out.push({ id: id, problem: 'Cannot see ' + name + '\'s calendar. Ask them to share it with ' + owner + ' with "See all event details".' }); return; }
+    var events = [];
+    cal.getEvents(start, end).forEach(function (ev) {
+      if (ev.isAllDayEvent()) return;
+      var declined = false;
+      if (email === owner) declined = ev.getMyStatus() === NO;
+      else { var self = ev.getGuestByEmail(email); declined = !!(self && self.getGuestStatus() === NO); }
+      if (declined) return;
+      var guests = ev.getGuestList(true);
+      if (guests.length > MAX_GUESTS_PER_EVENT) return;
+      events.push({
+        id: ev.getId(), title: String(ev.getTitle() || ''), start: ev.getStartTime().toISOString(), end: ev.getEndTime().toISOString(),
+        allDay: false, declined: false,
+        guests: guests.map(function (g) { return { email: String(g.getEmail() || ''), name: String(g.getName() || ''), no: g.getGuestStatus() === NO }; })
+      });
+    });
+    out.push({ id: id, events: events });
+  });
+  return { owner: owner, people: out };
+}
+
+/** Calls Client Radar on Cloudflare: POST /api/helper with the shared key. */
+function worker_(action, params) {
+  var key = helperKey_();
+  if (!key) throw new Error('HELPER_KEY is not set in Script Properties (Client Radar > Admin > Connect the Sheet).');
+  var res = UrlFetchApp.fetch(workerUrl_() + '/api/helper', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + key },
+    payload: JSON.stringify(Object.assign({ action: action }, params || {}))
+  });
+  var j = {};
+  try { j = JSON.parse(res.getContentText()); } catch (e) { throw new Error('Client Radar answered ' + res.getResponseCode() + ' with something that is not JSON.'); }
+  if (!j.ok) throw new Error('Client Radar said: ' + (j.error === 'AUTH' ? 'the key does not match (HELPER_KEY)' : j.error));
+  return j.data;
+}
+
+/** The daily Gmail check, after the move: the list comes from Cloudflare and the answers go back there. */
+function continueGmailSyncCloudflare_() {
+  var started = Date.now();
+  var props = PropertiesService.getScriptProperties();
+  var pos = +(props.getProperty('SYNC_POS') || 0);
+  var list = worker_('gmailList').contacts || [];
+  var me = myAddresses_(), results = [];
+  var flush = function (done) { if (results.length || done) worker_('gmailSave', { results: results, done: !!done }); results = []; };
+  for (var i = pos; i < list.length; i++) {
+    if (Date.now() - started > RUN_LIMIT_MS) {
+      flush(false);
+      props.setProperty('SYNC_POS', String(i));
+      ScriptApp.newTrigger('continueGmailSync').timeBased().after(60 * 1000).create();
+      return;
+    }
+    var res = scanEmail_(list[i].email, me);
+    if (res) results.push({ id: list[i].id, last: res.last, from: res.from, chases: res.chases });
+    if (results.length >= 100) flush(false);
+  }
+  flush(true);
+  props.setProperty('SYNC_POS', '0');
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'continueGmailSync') ScriptApp.deleteTrigger(t);
+  });
+  props.setProperty('LAST_SYNC', new Date().toISOString());
+}
+
+/** The nightly backup, after the move: a plain Sheet copy of Client Radar's database. Keeps the newest 30. */
+function nightlyBackupCloudflare_() {
+  var d = worker_('backup');
+  var copy = SpreadsheetApp.create('Client Radar backup ' + today_() + ' (Cloudflare)');
+  var tabs = [[CONTACTS, d.contacts], [ARCHIVE, d.archive], [PEOPLE, d.people], [LOG, d.log], [MARKS, d.marks]];
+  tabs.forEach(function (x) {
+    var rows = x[1] || [], cols = [];
+    rows.forEach(function (r) { Object.keys(r).forEach(function (k) { if (cols.indexOf(k) < 0) cols.push(k); }); });
+    var t = copy.insertSheet(x[0]);
+    if (!cols.length) return;
+    var vals = [cols].concat(rows.map(function (r) { return cols.map(function (k) { var v = r[k]; return safeText_(v === null || v === undefined ? '' : String(v)); }); }));
+    if (t.getMaxColumns() < cols.length) t.insertColumnsAfter(t.getMaxColumns(), cols.length - t.getMaxColumns());
+    if (t.getMaxRows() < vals.length) t.insertRowsAfter(t.getMaxRows(), vals.length - t.getMaxRows());
+    t.getRange(1, 1, vals.length, cols.length).setNumberFormat('@').setValues(vals);
+  });
+  copy.getSheets().forEach(function (s) { if (tabs.every(function (x) { return x[0] !== s.getName(); })) copy.deleteSheet(s); });
+  DriveApp.getFileById(copy.getId()).moveTo(backupFolder_());
+  var files = [], it = backupFolder_().getFiles();
+  while (it.hasNext()) files.push(it.next());
+  files.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); });
+  files.slice(BACKUPS_TO_KEEP).forEach(function (f) { f.setTrashed(true); });
 }

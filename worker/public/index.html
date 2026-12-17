@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Client Radar</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%23242424%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22none%22%20stroke%3D%22%23FF50BE%22%20stroke-opacity%3D%22.3%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2218.5%22%20fill%3D%22none%22%20stroke%3D%22%23FF50BE%22%20stroke-opacity%3D%22.18%22%20stroke-width%3D%221.5%22/%3E%3Cg%20transform%3D%22rotate%28-24%2032%2032%29%22%3E%3Cpath%20d%3D%22M7%2032A25%208%200%200%201%2057%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22%23FF50BE%22/%3E%3Cpath%20d%3D%22M7%2032A25%208%200%200%200%2057%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2213%22%20r%3D%222%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2249%22%20r%3D%221.4%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2244%22%20r%3D%221.2%22%20fill%3D%22%23FF50BE%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* Client Radar 2.0. Sunday Treat brand: Hot Pink #FF50BE (never darker), Black #242424, White, Light grey #F6F4F5. Poppins for titles, Nunito for everything else.
+   Layout cues from BOARD: sidebar, flat 0.5px cards, pill buttons. Prospects are pink, Clients are green. */
+:root {
+  --pink: #FF50BE; --pink-soft: #FFE6F5; --pink-mid: #FFC2E7;
+  --green: #1F9D5C; --green-soft: #E3F4EA; --green-mid: #B9E3CB;
+  --black: #242424; --grey: #F6F4F5; --grey-2: #ECE9EA; --white: #FFFFFF;
+  --line: rgba(36,36,36,.14); --muted: #6E6A6C;
+  --amber: #D98A12; --slate: #5B6B8C; --red: #D33A3A;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  --a: var(--black); --a-soft: var(--grey); --a-mid: var(--grey-2); --a-ink: #fff;
+}
+[data-area="p"] { --a: var(--pink); --a-soft: var(--pink-soft); --a-mid: var(--pink-mid); --a-ink: var(--black); }
+[data-area="c"] { --a: var(--green); --a-soft: var(--green-soft); --a-mid: var(--green-mid); --a-ink: #fff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: Nunito, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.45; color: var(--black); background: var(--white); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .brand, .btn, .nav-item, .lbl, .k-col-h, .tab { font-family: Poppins, system-ui, sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+[hidden], .hide { display: none !important; }
+:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+
+/* ---------- buttons, inputs, chips ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: var(--r-pill); padding: 7px 15px; min-height: 34px; font-size: 12.5px; font-weight: 600; border: 1px solid transparent; background: transparent; white-space: nowrap; text-decoration: none; transition: background .12s, transform .08s; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--a); color: var(--a-ink); }
+.btn-primary:hover { filter: saturate(1.1); box-shadow: 0 0 0 3px var(--a-mid); }
+.btn-plain { background: var(--white); border-color: var(--line); }
+.btn-plain:hover { background: var(--grey); }
+.btn-soft { background: var(--a-soft); color: var(--black); }
+.btn-soft:hover { background: var(--a-mid); }
+.btn-pink { background: var(--pink); color: var(--black); }
+.btn-pink:hover { box-shadow: 0 0 0 3px var(--pink-mid); }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { box-shadow: 0 0 0 3px var(--green-mid); }
+.btn-danger { border-color: var(--red); color: var(--red); background: var(--white); }
+.btn-sm { padding: 4px 11px; min-height: 28px; font-size: 11.5px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.inp, .sel, .txt { width: 100%; border: 1px solid var(--line); background: var(--white); border-radius: var(--r-md); padding: 8px 11px; min-height: 38px; font-size: 14px; }
+.txt { min-height: 90px; resize: vertical; }
+.inp:focus, .sel:focus, .txt:focus { outline: 2px solid var(--a); outline-offset: 0; border-color: transparent; }
+.sel { appearance: none; -webkit-appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%236E6A6C' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; }
+.sel-sm, .inp-sm { min-height: 32px; padding: 4px 28px 4px 12px; font-size: 13px; border-radius: var(--r-pill); width: auto; }
+.inp-sm { padding-right: 12px; }
+.lbl { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 0 4px 2px; }
+.field { display: flex; flex-direction: column; min-width: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.strong { font-weight: 700; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.chip { display: inline-flex; align-items: center; gap: 4px; border-radius: var(--r-pill); padding: 2px 9px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.chip-src { background: var(--grey); color: var(--black); font-weight: 600; }
+.t-Warm { background: var(--green); color: #fff; } .t-Cooling { background: var(--amber); color: #fff; } .t-Cold { background: var(--slate); color: #fff; } .t-Nodate { background: var(--grey-2); color: var(--muted); }
+.ps-Meetingbooked { background: var(--black); color: #fff; } .ps-Hot { background: var(--pink); color: var(--black); } .ps-Warm { background: var(--pink-soft); color: var(--black); box-shadow: inset 0 0 0 1px var(--pink-mid); } .ps-Cold { background: var(--slate); color: #fff; } .ps-None { background: var(--grey); color: var(--muted); }
+.type-Prospect { background: var(--pink-soft); color: var(--black); box-shadow: inset 0 0 0 1px var(--pink-mid); } .type-Client { background: var(--green-soft); color: #156b3f; box-shadow: inset 0 0 0 1px var(--green-mid); }
+.tier { display: inline-grid; place-items: center; width: 24px; height: 22px; border-radius: 6px; font-family: Poppins, system-ui, sans-serif; font-weight: 700; font-size: 12px; background: var(--green-soft); color: #156b3f; box-shadow: inset 0 0 0 1px var(--green-mid); }
+.tier.none { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.av { --s: 26px; width: var(--s); height: var(--s); border-radius: 50%; display: inline-grid; place-items: center; flex: none; font-family: Poppins, system-ui, sans-serif; font-size: calc(var(--s) * .38); font-weight: 700; color: #fff; letter-spacing: .3px; }
+.av-lg { --s: 34px; }
+.av-none { background: transparent !important; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
+.li { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: #0A66C2; color: #fff; font-family: Poppins, system-ui, sans-serif; font-weight: 700; font-size: 11px; text-decoration: none; flex: none; }
+.li:hover { box-shadow: 0 0 0 3px rgba(10,102,194,.2); }
+
+/* ---------- layout ---------- */
+#app { position: fixed; inset: 0; display: flex; }
+.side { width: 240px; flex: none; background: var(--grey); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 18px 12px 12px; gap: 2px; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; font-weight: 800; font-size: 19px; letter-spacing: -.2px; }
+.brand-logo { display: inline-flex; flex: none; width: 30px; height: 30px; }
+.side .brand { gap: 9px; font-size: 18px; white-space: nowrap; padding-left: 6px; }
+.brand-logo svg { width: 100%; height: 100%; display: block; }
+.lg-left .brand-logo { width: 44px; height: 44px; }
+.topbar .brand-logo { width: 26px; height: 26px; }
+.beta { display: inline-block; vertical-align: middle; margin-left: 6px; background: var(--pink); color: var(--black); font-family: Poppins, system-ui, sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: 1.4px; line-height: 1; padding: 4px 7px 3px; border-radius: var(--r-pill); }
+.brand small { display: block; font-family: Nunito, system-ui, sans-serif; font-weight: 600; font-size: 11px; color: var(--muted); letter-spacing: 0; }
+.nav-group { display: flex; align-items: center; gap: 8px; margin: 14px 0 4px 10px; font-family: Poppins, system-ui, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.nav-group i { width: 8px; height: 8px; border-radius: 50%; }
+.nav-group.p i { background: var(--pink); } .nav-group.c i { background: var(--green); } .nav-group.n i { background: var(--black); }
+a.nav-item { text-decoration: none; }
+.nav-item { display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 12px; border: 0; background: transparent; border-radius: var(--r-md); font-size: 13px; font-weight: 600; text-align: left; color: var(--black); }
+.nav-item:hover { background: var(--grey-2); }
+.nav-item .n { margin-left: auto; font-family: Nunito, system-ui, sans-serif; font-size: 11px; font-weight: 700; background: var(--white); border-radius: var(--r-pill); padding: 1px 8px; color: var(--muted); }
+.nav-item.on.p { background: var(--pink); color: var(--black); } .nav-item.on.c { background: var(--green); color: #fff; } .nav-item.on.n { background: var(--black); color: #fff; }
+.nav-item.on .n { background: rgba(255,255,255,.75); color: var(--black); }
+.side-foot { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 2px; }
+.userchip { display: flex; align-items: center; gap: 10px; padding: 8px 10px; }
+.userchip .nm { font-weight: 700; font-size: 13px; line-height: 1.2; }
+.ver { font-size: 10.5px; color: var(--muted); padding: 2px 12px; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar { height: 54px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 22px; border-bottom: 1px solid var(--line); }
+.topbar h1 { margin: 0; font-size: 15px; font-weight: 700; }
+.topbar .mob-brand { display: none; }
+.sync { font-size: 11.5px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; margin-left: auto; white-space: nowrap; }
+.sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.sync.saving i { background: var(--amber); } .sync.error i, .sync.offline i { background: var(--red); } .sync.error, .sync.offline { color: var(--red); }
+.content { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; }
+.pad { padding: 18px 24px 60px; }
+
+/* ---------- area band ---------- */
+.band { background: var(--a); color: var(--a-ink); padding: 22px 24px 20px; position: relative; overflow: hidden; }
+.band::after { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.16); pointer-events: none; }
+.band .k { font-family: Poppins, system-ui, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; opacity: .85; }
+.band h2 { margin: 2px 0 2px; font-size: 26px; font-weight: 800; letter-spacing: -.3px; }
+.band p { margin: 0; font-size: 14px; opacity: .9; max-width: 720px; }
+.band-note { position: relative; z-index: 1; display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; background: var(--white); color: var(--black); border-radius: var(--r-md); padding: 11px 14px; max-width: 760px; font-size: 13.5px; }
+.band-note b { font-family: Poppins, system-ui, sans-serif; font-weight: 700; }
+.band-note .ic { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--black); color: #fff; display: grid; place-items: center; font-family: Poppins, system-ui, sans-serif; font-weight: 800; font-size: 13px; }
+.toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 4; }
+.search { position: relative; flex: 0 1 260px; min-width: 160px; }
+.search .inp { border-radius: var(--r-pill); min-height: 34px; padding-left: 34px; font-size: 13px; }
+.search::before { content: ''; position: absolute; left: 13px; top: 50%; width: 11px; height: 11px; border: 2px solid var(--muted); border-radius: 50%; transform: translateY(-62%); }
+.search::after { content: ''; position: absolute; left: 24px; top: 58%; width: 6px; height: 2px; background: var(--muted); transform: rotate(45deg); }
+
+/* ---------- prospects board ---------- */
+.kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 14px; padding: 18px 24px 60px; overflow-x: auto; align-items: start; }
+.k-col { background: var(--grey); border-radius: var(--r-lg); padding: 10px; min-height: 140px; }
+.k-col-h { display: flex; align-items: center; gap: 8px; padding: 4px 4px 10px; font-size: 13px; font-weight: 700; }
+.k-col-h .n { margin-left: auto; font-family: Nunito, system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+.k-card { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--s, var(--grey-2)); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; transition: box-shadow .12s, transform .12s; }
+.k-card:hover { box-shadow: 0 6px 18px rgba(36,36,36,.08); transform: translateY(-1px); }
+.k-name { font-weight: 800; font-size: 14.5px; line-height: 1.25; }
+.k-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
+.k-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+.k-acts { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); }
+.k-acts .sel { min-height: 28px; font-size: 12px; padding: 2px 26px 2px 10px; border-radius: var(--r-pill); width: auto; flex: 1; }
+.k-empty { color: var(--muted); font-size: 12.5px; padding: 10px 6px; }
+
+/* ---------- tables, lists, cards ---------- */
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+table.tbl { width: 100%; border-collapse: collapse; min-width: 760px; }
+.tbl th { text-align: left; font-family: Poppins, system-ui, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--white); white-space: nowrap; }
+.tbl td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl tr.click { cursor: pointer; }
+.tbl tr.click:hover td { background: var(--a-soft); }
+.grid-t { display: grid; grid-template-columns: 76px repeat(4, minmax(64px, 1fr)); gap: 6px; max-width: 620px; margin-bottom: 18px; }
+.grid-t .hd { font-family: Poppins, system-ui, sans-serif; font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; padding: 4px; }
+.grid-t .hd.l { text-align: left; align-self: center; }
+.grid-t .cell { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); text-align: center; padding: 10px 4px; font-family: Poppins, system-ui, sans-serif; font-weight: 700; font-size: 18px; cursor: pointer; }
+.grid-t .cell:hover { background: var(--a-soft); }
+.grid-t .cell.sel { outline: 2px solid var(--a); }
+.q-item { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.q-item:last-child { border-bottom: 0; }
+.q-rank { font-family: Poppins, system-ui, sans-serif; font-weight: 800; color: var(--green); font-size: 19px; }
+.q-move { font-weight: 800; margin-top: 3px; }
+.name { font-weight: 800; cursor: pointer; }
+.name:hover { text-decoration: underline; text-decoration-color: var(--a); text-underline-offset: 3px; }
+.cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+details.co { margin-bottom: 10px; padding: 0; overflow: hidden; }
+details.co summary { cursor: pointer; padding: 12px 16px; display: flex; gap: 10px; align-items: center; list-style: none; }
+details.co summary::-webkit-details-marker { display: none; }
+details.co[open] summary { border-bottom: 1px solid var(--line); }
+details.co .tbl-wrap { border: 0; border-radius: 0; }
+.sort-grp { margin-bottom: 18px; overflow: hidden; padding: 0; }
+.sort-grp-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: var(--grey); border-bottom: 1px solid var(--line); }
+.sort-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.sort-row:last-child { border-bottom: 0; }
+.m-row { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.m-row:last-child { border-bottom: 0; }
+.m-row .inp, .m-row .sel { min-height: 34px; font-size: 13px; }
+.conote { font-size: 12.5px; color: var(--muted); cursor: pointer; margin-top: 3px; }
+.conote:hover { color: var(--black); text-decoration: underline; }
+.notice { display: flex; gap: 10px; align-items: flex-start; background: var(--pink-soft); border: 1px solid var(--pink-mid); border-radius: var(--r-md); padding: 11px 14px; margin-bottom: 14px; font-size: 13.5px; }
+.notice.warn { background: #FFF6E5; border-color: #F3D49B; }
+.empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+.leaving { pointer-events: none; overflow: hidden; animation: leave .3s ease forwards; }
+@keyframes leave { 0% { opacity: 1; max-height: 260px; } 50% { opacity: 0; transform: translateX(28px); max-height: 260px; } 100% { opacity: 0; transform: translateX(28px); max-height: 0; padding-top: 0; padding-bottom: 0; border-bottom-width: 0; } }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-pill); padding: 2px; background: var(--grey); }
+.seg button { border: 0; background: transparent; border-radius: var(--r-pill); padding: 5px 14px; font-size: 12.5px; font-weight: 600; color: var(--muted); font-family: Poppins, system-ui, sans-serif; }
+.seg button.on { background: var(--white); color: var(--black); box-shadow: 0 0 0 1px var(--line); }
+
+/* ---------- Recent Meetings (three week grid) ---------- */
+.wk-bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-bottom: 16px; }
+.wk-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); margin-left: auto; }
+.wk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.wk-sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.wk { margin-bottom: 22px; }
+.wk-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 8px; }
+.wk-h h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.wk-tally { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.wk-c-prospect { background: var(--pink); color: #111; }
+.wk-c-project { box-shadow: inset 0 0 0 1.5px var(--pink); }
+.wk-c-client { background: var(--green-soft); color: #156b3f; box-shadow: inset 0 0 0 1px var(--green-mid); }
+.wk-c-other { background: var(--grey); color: var(--muted); }
+.wk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.wk-day { background: var(--grey); border-radius: var(--r-lg); padding: 8px; min-height: 140px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wk-day.today { background: var(--pink-soft); box-shadow: inset 0 0 0 2px var(--pink); }
+.wk-dh { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 0 4px 2px; font-family: Poppins, system-ui, sans-serif; font-size: 12px; font-weight: 700; }
+.wk-dh small { font-family: Nunito, system-ui, sans-serif; font-size: 11px; font-weight: 600; color: var(--muted); }
+.wk-day.today .wk-dh small { color: var(--black); }
+.wk-none { font-size: 11.5px; color: var(--muted); padding: 4px; }
+.wk-ev { border: 0; text-align: left; border-radius: var(--r-md); padding: 7px 8px 8px; background: var(--white); display: flex; flex-direction: column; gap: 2px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; transition: transform .1s; }
+.wk-ev:hover { transform: translateY(-1px); }
+.wk-t { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.wk-ti { font-family: Poppins, system-ui, sans-serif; font-size: 12.5px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.wk-co { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.wk-tag { align-self: flex-start; margin-top: 3px; font-family: Poppins, system-ui, sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; }
+.wk-who { display: inline-flex; gap: 2px; }
+.av.av-xs { --s: 17px; font-size: 8px; }
+.k-prospect { background: var(--pink); box-shadow: none; color: #111; }
+.wk-ev.k-prospect .wk-t, .wk-ev.k-prospect .wk-co { color: rgba(17,17,17,.72); }
+.wk-ev.k-prospect .wk-tag { background: #242424; color: #fff; }
+.k-project { background: var(--white); box-shadow: inset 0 0 0 2px var(--pink); }
+.wk-ev.k-project .wk-tag { background: var(--pink-soft); }
+.k-client { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green-mid); }
+.k-other { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.wk-ev.k-internal { background: transparent; box-shadow: none; border: 1px dashed var(--line); padding: 5px 8px; }
+.wk-ev.k-internal .wk-ti { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.wk-ev.k-lp { background: #242424; color: #fff; box-shadow: none; }
+.wk-ev.k-lp .wk-t { color: rgba(255,255,255,.7); }
+.wk-mh { margin: -20px -20px 0; padding: 18px 20px 16px; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.wk-mh.k-other, .wk-mh.k-internal { background: var(--grey); box-shadow: none; }
+.wk-mh.k-project { background: var(--pink-soft); box-shadow: none; }
+.wk-mh h3 { margin: 2px 0; font-size: 18px; }
+.wk-k { font-family: Poppins, system-ui, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; opacity: .75; }
+.wk-g { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.hyper .wk-ev.k-lp { background: #F2EEF8; color: #111; }
+.hyper .wk-ev.k-lp .wk-t { color: rgba(17,17,17,.6); }
+.hyper .wk-c-client { color: #8BE6B1; }
+.hyper .wk-mh.k-prospect h3, .hyper .wk-mh.k-prospect .wk-k { color: #111; }
+@media (max-width: 1000px) { .wk-legend { margin-left: 0; } }
+@media (max-width: 700px) { .wk-grid { grid-template-columns: minmax(0, 1fr); } .wk-day { min-height: 0; } .wk-tally { margin-left: 0; } }
+
+/* ---------- drawer, modal, toast ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(36,36,36,.4); z-index: 50; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--white); z-index: 51; display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(36,36,36,.12); }
+.d-head { background: var(--a); color: var(--a-ink); padding: 18px 20px 16px; }
+.d-head h2 { margin: 4px 0 2px; font-size: 22px; font-weight: 800; letter-spacing: -.2px; }
+.d-head .k { font-family: Poppins, system-ui, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; opacity: .85; }
+.d-head .btn-x { background: rgba(255,255,255,.35); border: 0; border-radius: var(--r-pill); width: 32px; height: 32px; font-size: 18px; line-height: 1; color: inherit; }
+.d-body { flex: 1; overflow-y: auto; padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.d-foot { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.full { grid-column: 1 / -1; }
+.sec { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.sec::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.facts { background: var(--grey); border-radius: var(--r-md); padding: 10px 12px; font-size: 13px; }
+.facts div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.facts .best { font-weight: 800; }
+.typeseg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.typeseg button { border: 1.5px solid var(--line); background: var(--white); border-radius: var(--r-md); padding: 10px; font-family: Poppins, system-ui, sans-serif; font-weight: 700; font-size: 13px; }
+.typeseg button.on.p { background: var(--pink); border-color: var(--pink); color: var(--black); }
+.typeseg button.on.c { background: var(--green); border-color: var(--green); color: #fff; }
+.modal { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; background: var(--white); border-radius: var(--r-lg); z-index: 61; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px rgba(36,36,36,.2); }
+.modal h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.modal .acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.scrim.m { z-index: 60; }
+.err { color: var(--red); font-size: 12.5px; font-weight: 700; min-height: 16px; }
+.toasts { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast { background: var(--black); color: #fff; border-radius: var(--r-pill); padding: 9px 16px; font-size: 13px; font-weight: 600; max-width: 92vw; }
+.toast.bad { background: var(--red); }
+
+/* ---------- sign in ---------- */
+.login { position: fixed; inset: 0; display: grid; grid-template-columns: 1fr 1fr; overflow: auto; }
+.lg-left { background: var(--black); color: #fff; padding: 44px 56px; display: flex; flex-direction: column; }
+.lg-left .brand { font-size: 22px; padding: 0; }
+.lg-hero { margin: auto 0; font-family: Poppins, system-ui, sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 54px); line-height: 1.08; letter-spacing: -.8px; }
+.lg-hero em { font-style: normal; color: var(--pink); }
+.lg-keys { display: flex; gap: 10px; flex-wrap: wrap; }
+.lg-keys span { border-radius: var(--r-pill); padding: 5px 12px; font-size: 12px; font-weight: 700; }
+.lg-right { display: flex; align-items: center; justify-content: center; padding: 40px 28px; background: var(--grey); }
+.lg-form { width: min(400px, 100%); display: flex; flex-direction: column; gap: 14px; }
+.lg-form h2 { margin: 0; font-size: 30px; font-weight: 800; }
+.lg-form .inp { height: 46px; }
+.lg-form .btn { min-height: 48px; font-size: 14px; }
+.check { display: flex; align-items: center; gap: 9px; font-size: 13px; cursor: pointer; }
+.check input { accent-color: var(--pink); width: 16px; height: 16px; }
+.lg-google { display: flex; flex-direction: column; gap: 14px; }
+.lg-google .gbtn { min-height: 44px; display: flex; justify-content: center; }
+.lg-or { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; opacity: .55; }
+.lg-or::before, .lg-or::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .25; }
+
+/* ---------- Hyperfocus mode: deep space, a warp jump on entry, then a slow star drift ---------- */
+#hfSky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .7s ease; background: radial-gradient(ellipse at 50% 42%, #1d1236 0%, #0a0918 55%, #05050c 100%); }
+#app { z-index: 1; }
+.hf-btn .hf-sw { margin-left: auto; width: 32px; height: 18px; border-radius: var(--r-pill); background: var(--grey-2); position: relative; flex: none; transition: background .2s; }
+.hf-btn .hf-sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.hf-ico { font-size: 14px; color: var(--pink); }
+body.hyper { background: #05050c; color-scheme: dark;
+  --white: rgba(23,20,42,.9); --grey: rgba(13,12,28,.72); --grey-2: rgba(255,255,255,.1); --black: #F2EEF8; --line: rgba(255,255,255,.12); --muted: #A7A1BF;
+  --pink-soft: rgba(255,80,190,.16); --pink-mid: rgba(255,80,190,.42); --green-soft: rgba(31,157,92,.2); --green-mid: rgba(31,157,92,.5); }
+body.hyper #hfSky { opacity: 1; }
+body.hyper[data-area="n"], .hyper [data-area="n"] { --a: #2C2556; --a-soft: rgba(255,255,255,.06); --a-mid: rgba(255,255,255,.16); --a-ink: #fff; }
+body.hyper[data-area="p"], .hyper [data-area="p"] { --a-ink: #111; }
+.hyper .hf-btn .hf-sw { background: var(--pink); } .hyper .hf-btn .hf-sw::after { transform: translateX(14px); }
+.hyper .btn-pink, .hyper .nav-item.on.p, .hyper .ps-Hot, .hyper .beta, .hyper .typeseg button.on.p { color: #111; }
+.hyper .nav-item.on.n, .hyper .ps-Meetingbooked, .hyper .toast:not(.bad) { background: #F2EEF8; color: #111; }
+.hyper .nav-item.on .n { color: #111; }
+.hyper .band-note .ic { background: var(--pink); color: #111; }
+.hyper .tier, .hyper .type-Client { color: #8BE6B1; }
+.hyper .notice.warn { background: rgba(217,138,18,.15); border-color: rgba(217,138,18,.5); }
+.hyper .av { box-shadow: 0 0 0 1.5px rgba(255,255,255,.28); }
+.hyper .side, .hyper .topbar, .hyper .toolbar { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.hyper .topbar, .hyper .toolbar { background: rgba(5,5,12,.55); }
+.hyper .band::after { background: rgba(255,255,255,.08); }
+.hyper .k-card:hover { box-shadow: 0 0 0 1px var(--pink-mid), 0 10px 34px rgba(255,80,190,.2); }
+.hyper .drawer, .hyper .modal { background: #141128; }
+.hyper .brand-logo { filter: drop-shadow(0 0 10px rgba(255,80,190,.55)); }
+/* no murky pinks on the dark background: light pink tints become outlines instead */
+.hyper .btn[disabled] { opacity: 1; background: rgba(255,255,255,.08); color: var(--muted); box-shadow: none; }
+.hyper .btn-soft { background: rgba(255,255,255,.1); color: #fff; }
+.hyper .ps-Warm, .hyper .type-Prospect { background: transparent; color: var(--pink); box-shadow: inset 0 0 0 1.5px var(--pink); }
+.hyper .scrim { background: rgba(5,5,12,.45); }
+
+@media (max-width: 860px) {
+  #app { flex-direction: column; }
+  .side { width: 100%; flex-direction: row; align-items: center; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 4px; overflow-x: auto; overflow-y: hidden; border-right: 0; border-top: 1px solid var(--line); order: 2; }
+  .side .brand, .side .nav-group, .side-foot .userchip, .side-foot .ver { display: none; }
+  .side-foot { margin: 0; padding: 0; flex-direction: row; }
+  .nav-item { width: auto; flex: none; height: 34px; white-space: nowrap; }
+  .main { order: 1; flex: 1; min-height: 0; }
+  .topbar { height: 50px; padding: 0 14px; }
+  .topbar .mob-brand { display: inline-flex; align-items: center; gap: 8px; font-family: Poppins, system-ui, sans-serif; font-weight: 800; }
+  .topbar h1 { display: none; }
+  .band { padding: 18px 16px; } .band h2 { font-size: 22px; }
+  .toolbar { padding: 10px 14px; } .pad { padding: 14px 14px 60px; }
+  .kanban { padding: 14px; grid-auto-columns: minmax(250px, 86vw); }
+  .grid2 { grid-template-columns: 1fr; }
+  .cols4 { grid-template-columns: 1fr 1fr; }
+  .login { grid-template-columns: 1fr; } .lg-left { padding: 24px; } .lg-hero { font-size: 30px; margin: 28px 0 14px; }
+  input:not([type=checkbox]), select, textarea { font-size: 16px !important; }
+  .q-item { grid-template-columns: 24px 1fr; } .q-item .acts { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .leaving { animation-duration: .01s; } .btn, .k-card { transition: none; } }
+</style>
+</head>
+<body>
+<div id="app"><div class="empty" style="margin:auto">Loading Client Radar</div></div>
+<script>
+(function () {
+'use strict';
+
+/* 3.0.0: Client Radar on Cloudflare. The page and its data come from the same address. */
+const API_URL = '/api';
+const APP_VERSION = '3.0.0';
+/* Google sign-in. Public client ID: the "ST Hub" OAuth client. */
+const GOOGLE_CLIENT_ID = '584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com';
+const GOOGLE_DOMAIN = 'sundaytreat.com';
+const LOGO = `<span class="brand-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#242424"/><circle cx="32" cy="32" r="25" fill="none" stroke="#FF50BE" stroke-opacity=".3" stroke-width="1.5"/><circle cx="32" cy="32" r="18.5" fill="none" stroke="#FF50BE" stroke-opacity=".18" stroke-width="1.5"/><g transform="rotate(-24 32 32)"><path d="M7 32A25 8 0 0 1 57 32" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="13" fill="#FF50BE"/><path d="M7 32A25 8 0 0 0 57 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="50" cy="13" r="2" fill="#fff"/><circle cx="13" cy="49" r="1.4" fill="#fff" fill-opacity=".8"/><circle cx="54" cy="44" r="1.2" fill="#FF50BE"/></svg></span>`;
+const POLL_MS = 20000;
+const THRESH = { A: [30, 90], B: [60, 150], C: [120, 365] };
+const FREE_MAIL = ['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.co.uk', 'outlook.com', 'live.com', 'yahoo.com', 'yahoo.co.uk', 'icloud.com', 'me.com', 'aol.com', 'btinternet.com', 'proton.me', 'protonmail.com'];
+const PERSON_COL = ['#242424', '#2F8FE0', '#7B4FD0', '#CC8400', '#5B6B8C', '#0E8A8A'];
+/* "Add as" choices: one box sets the type and either the prospect status or the client tier */
+const ADD_AS = [['P|Hot', 'Hot prospect'], ['P|Warm', 'Warm prospect'], ['P|Meeting booked', 'Prospect, meeting booked'], ['C|A', 'Client, A tier'], ['C|B', 'Client, B tier'], ['C|C', 'Client, C tier'], ['C|', 'Client, tier later']];
+
+const S = {
+  api: '', token: '', me: null, people: [], contacts: [], archive: [], today: '', lists: {}, codes: [], codesErr: '', lastSync: '', v: 0,
+  view: 'prospects', pf: {}, cf: {}, open: null, dirty: false, sync: 'saved', inflight: 0, stale: false,
+  meet: { list: [], ignored: { emails: [], domains: [] }, days: 14, problems: [], loaded: false, loading: false, err: '', scope: 'mine' },
+  week: { events: [], weeks: [], today: '', problems: [], loaded: false, loading: false, err: '', who: 'all', internal: false }
+};
+
+/* ============ small helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const norm = s => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+const store = {
+  get: k => { try { return localStorage.getItem(k) || sessionStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set: (k, v, keep) => { try { (keep === false ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} },
+  del: k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} }
+};
+function toast(msg, bad) {
+  let box = $('.toasts'); if (!box) { box = document.createElement('div'); box.className = 'toasts'; document.body.appendChild(box); }
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg; box.appendChild(t);
+  setTimeout(() => t.remove(), bad ? 5000 : 2600);
+}
+const opts = (list, cur, blank) => (blank != null ? `<option value="">${esc(blank)}</option>` : '') + list.map(o => { const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`; }).join('');
+const withCur = (list, cur) => (cur && !list.includes(cur) ? list.concat([cur]) : list);
+
+/* Dates: stored YYYY-MM-DD, always shown DD/MM/YYYY */
+function uk(ymd) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+function fromUk(s) {
+  s = String(s || '').trim(); if (!s) return '';
+  const m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/.exec(s); if (!m) return null;
+  const y = m[3].length === 2 ? '20' + m[3] : m[3], mo = +m[2], d = +m[1];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+function dayNum(ymd) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; }
+function todayYmd() { const d = new Date(); return S.today || `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function daysSince(ymd) { const d = dayNum(ymd); return d == null ? null : dayNum(todayYmd()) - d; }
+function ago(n) {
+  if (n == null) return 'no date'; if (n <= 0) return 'today'; if (n === 1) return 'yesterday';
+  if (n < 14) return n + ' days'; if (n < 60) return Math.round(n / 7) + ' weeks'; if (n < 730) return Math.round(n / 30.4) + ' months';
+  return (n / 365).toFixed(1).replace('.0', '') + ' years';
+}
+const times = n => (n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times');
+
+/* ============ people ============ */
+const person = id => S.people.find(p => p.id === id) || null;
+const personName = id => (person(id) || {}).name || id || '';
+const owners = () => S.people.filter(p => p.owner);
+function initials(name) { const w = String(name || '').trim().split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); }
+function personCol(id) { const i = Math.max(0, S.people.findIndex(p => p.id === id)); return PERSON_COL[i % PERSON_COL.length]; }
+function av(id, cls = '') {
+  if (!id) return `<span class="av av-none ${cls}" title="No owner yet">?</span>`;
+  const p = person(id), nm = p ? p.name : id;
+  return `<span class="av ${cls}" style="background:${personCol(id)}" title="${esc(nm)}">${esc(initials(nm))}</span>`;
+}
+function ownerOpts(cur) { const l = owners().map(p => [p.id, p.name]); if (cur && !l.some(x => x[0] === cur)) l.push([cur, personName(cur)]); return opts(l, cur, 'Nobody yet'); }
+
+/* ============ companies (BOARD's code list) ============ */
+function codeFor(company) { const n = norm(company); if (!n) return ''; const hit = S.codes.find(x => norm(x.name) === n); return hit ? hit.code : ''; }
+const codeList = () => `<datalist id="coList">${S.codes.map(c => `<option value="${esc(c.name)}">${esc(c.code)}</option>`).join('')}</datalist>`;
+
+/* ============ the rules (unchanged from 1.x) ============ */
+const isProspect = c => c.Type === 'Prospect';
+const isClient = c => c.Type === 'Client';
+const isUnsorted = c => !isProspect(c) && !isClient(c);
+const clients = () => S.contacts.filter(isClient);
+const prospects = () => S.contacts.filter(isProspect);
+const unsorted = () => S.contacts.filter(isUnsorted);
+function effective(c) {
+  const src = [['Manual', c['Last contacted']], ['Email', c['Last email']]].filter(x => dayNum(x[1]) != null);
+  src.sort((a, b) => b[1].localeCompare(a[1]));
+  return src.length ? { date: src[0][1], source: src[0][0] } : { date: '', source: '' };
+}
+function tierOf(c) { const t = String(c.Tier || '').toUpperCase(); return t === 'A' || t === 'B' || t === 'C' ? t : ''; }
+function temp(c) {
+  const n = daysSince(effective(c).date); if (n == null) return 'No date';
+  const th = THRESH[tierOf(c) || 'C'];
+  return n <= th[0] ? 'Warm' : n <= th[1] ? 'Cooling' : 'Cold';
+}
+function chases(c) { const n = parseInt(c.Chases, 10); return isNaN(n) ? 0 : n; }
+function owesReply(c) { const n = daysSince(c['Last email']); return c['Last email from'] === 'them' && n != null && n <= 45; }
+const tchip = t => `<span class="chip t-${t.replace(' ', '')}">${esc(t)}</span>`;
+const pschip = s => `<span class="chip ps-${(s || 'None').replace(' ', '')}">${esc(s || 'No status yet')}</span>`;
+const typechip = c => (isProspect(c) ? '<span class="chip type-Prospect">Prospect</span>' : isClient(c) ? '<span class="chip type-Client">Client</span>' : '<span class="chip ps-None">To sort</span>');
+const tierTag = c => (tierOf(c) ? `<span class="tier">${tierOf(c)}</span>` : '<span class="tier none">-</span>');
+const liLink = c => (c.LinkedIn && /^https?:\/\//i.test(c.LinkedIn) ? `<a class="li" href="${esc(c.LinkedIn)}" target="_blank" rel="noopener noreferrer" title="Open LinkedIn" data-stop>in</a>` : '');
+const PS_COL = { 'Meeting booked': '#242424', Hot: '#FF50BE', Warm: '#FFC2E7', Cold: '#5B6B8C', '': '#ECE9EA' };
+
+/* Not now: hides someone from Today for 30 days. Saved in this browser only, nothing in the sheet changes. */
+const SKIP_DAYS = 30;
+let skips = {};   /* contact ID: day number they can come back */
+try { skips = JSON.parse(store.get('cr2_skip') || '{}') || {}; } catch (e) {}
+const isSkipped = c => skips[c.ID] > dayNum(todayYmd());
+function saveSkips() {
+  const now = dayNum(todayYmd());
+  Object.keys(skips).forEach(id => { if (!(skips[id] > now)) delete skips[id]; });
+  store.set('cr2_skip', JSON.stringify(skips));
+}
+function setSkips(ids, on) {
+  ids.forEach(id => { if (on) skips[id] = dayNum(todayYmd()) + SKIP_DAYS; else delete skips[id]; });
+  saveSkips(); renderView();
+}
+
+/* Today: Clients only, A and B tier, skips Leave For Now and Not now, top 4 */
+function queue() {
+  const out = [];
+  clients().forEach(c => {
+    const t = tierOf(c); if (t !== 'A' && t !== 'B') return;
+    if (c.Reconnect === 'Leave For Now') return;
+    if (isSkipped(c)) return;
+    const tp = temp(c), owe = owesReply(c), ch = chases(c);
+    if (tp === 'Warm' && !owe) return;
+    const n = daysSince(effective(c).date), quiet = n == null ? 3 : n / THRESH[t][0];
+    out.push({ c, score: quiet * (t === 'A' ? 1.5 : 1) + (owe ? 5 : 0) + Math.min(ch, 4) * 0.5 });
+  });
+  out.sort((a, b) => b.score - a.score);
+  return out.slice(0, 4).map(x => x.c);
+}
+function reason(c) {
+  const bits = [tierOf(c) + ' tier'], n = daysSince(effective(c).date), ch = chases(c);
+  if (owesReply(c)) bits.push('they emailed ' + ago(daysSince(c['Last email'])) + ' ago and nobody has replied');
+  else bits.push(n == null ? 'no contact on record' : ago(n) + ' quiet');
+  if (ch > 0) bits.push('emailed ' + times(ch) + ' with no reply');
+  return bits.join(', ');
+}
+function suggest(c) {
+  const ch = chases(c), tp = temp(c);
+  if (owesReply(c)) return 'Reply to their email';
+  if (ch >= 2) return 'Email is not landing, try a call';
+  const recent = daysSince(c['Last email']) != null && daysSince(c['Last email']) <= 14;
+  if (ch === 1 && recent) return 'Give it a few days, then nudge';
+  if (ch === 1) return 'The last email went unanswered, try a nudge or a call';
+  if (!c.Email) return 'Add an email address so it can be tracked';
+  if (tp === 'No date') return 'Send a hello and log the date';
+  if (tp === 'Cold') return 'Send a catch-up with something useful, like recent work';
+  return 'Quick check-in';
+}
+
+/* ============ API ============ */
+const WRITES = new Set(['update', 'touch', 'add', 'bulk', 'archive', 'restore', 'ignore', 'unignore']);
+async function api(action, params = {}, tries = 0) {
+  if (!S.api) throw new Error('No web app address yet.');
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 45000);
+  let res;
+  try {
+    res = await fetch(S.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, token: S.token, cv: APP_VERSION }, params)), signal: ctl.signal });
+  } catch (e) { throw new Error(e.name === 'AbortError' ? 'Client Radar took too long to answer.' : 'Cannot reach Client Radar. Check your connection.'); }
+  finally { clearTimeout(to); }
+  let j; try { j = await res.json(); } catch (e) { throw new Error('Client Radar sent something unexpected. Please refresh the page.'); }
+  if (!j.ok) {
+    if (j.error === 'AUTH') { signedOut('Your sign-in has ended. Please sign in again. Nothing was lost.'); throw new Error('Please sign in again.'); }
+    if (/^BUSY/.test(j.error || '') && tries < 3) { await sleep(1200 + Math.random() * 1200); return api(action, params, tries + 1); }
+    throw new Error(String(j.error || 'Something went wrong').replace(/^BUSY: /, ''));
+  }
+  if (j.v != null) noteVersion(j.v, action);
+  return j.data;
+}
+function noteVersion(v, action) {
+  if (action === 'bootstrap') { S.v = v; return; }
+  if (action === 'version') { if (v !== S.v) refreshSoon(); return; }
+  if (WRITES.has(action)) { if (v !== S.v + 1) refreshSoon(); S.v = Math.max(S.v, v); }
+}
+/* Saves go out one after another, in the order they were made */
+let chain = Promise.resolve();
+function write(action, params) {
+  S.inflight++; setSync('saving');
+  const p = chain.then(() => api(action, params));
+  chain = p.catch(() => {});
+  return p.then(d => { if (--S.inflight === 0) setSync('saved'); return d; },
+    e => { S.inflight--; setSync(/reach|too long/i.test(e.message) ? 'offline' : 'error'); throw e; });
+}
+function setSync(state) {
+  S.sync = state; const el = $('#sync'); if (!el) return;
+  const t = { saved: 'Saved', saving: 'Saving', error: 'Not saved', offline: 'Cannot reach Client Radar' }[state];
+  el.className = 'sync ' + state; el.innerHTML = `<i></i>${t}`;
+}
+
+/* ============ loading and live refresh ============ */
+function apply(d) {
+  S.me = d.me; S.people = d.people || []; S.contacts = d.contacts || []; S.archive = d.archive || []; S.today = d.today; S.lists = d.lists || {};
+  S.admin = !!d.admin; S.codes = (d.codes && d.codes.list) || []; S.codesErr = (d.codes && d.codes.error) || ''; S.lastSync = d.lastSync || '';
+}
+async function loadAll() { const d = await api('bootstrap'); apply(d); }
+let rsT = null;
+function refreshSoon() { if (rsT) return; rsT = setTimeout(() => { rsT = null; refresh(); }, 400 + Math.random() * 1200); }
+function typing() { const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox'); }
+async function refresh() {
+  if (!S.token) return;
+  try { await chain; await loadAll(); } catch (e) { return; }
+  softRender();
+}
+function softRender() {
+  if (typing() || S.dirty) { S.stale = true; return; }
+  S.stale = false; renderView(); if (S.open) openDrawer(S.open, true);
+}
+document.addEventListener('focusout', () => setTimeout(() => { if (S.stale && !typing() && !S.dirty) softRender(); }, 80));
+async function poll() {
+  if (!S.token || document.hidden || S.inflight) return;
+  try { await api('version'); if (S.sync === 'offline') setSync('saved'); } catch (e) { if (/reach|too long/i.test(e.message)) setSync('offline'); }
+}
+(function loop() { setTimeout(async () => { try { await poll(); } finally { loop(); } }, POLL_MS * (0.8 + Math.random() * 0.4)); })();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+/* ============ sign in ============ */
+function signedOut(msg) { S.token = ''; S.me = null; store.del('cr2_token'); closeDrawer(true); closeModal(); showLogin(msg); }
+function showLogin(msg) {
+  $('#app').innerHTML = `<div class="login">
+    <div class="lg-left"><div class="brand">${LOGO}<span>Client Radar<span class="beta">BETA</span></span></div>
+      <div class="lg-hero">Trust the process,<br>and small blips<br>become <em>big clients</em></div>
+      <div class="lg-keys"><span style="background:var(--pink);color:var(--black)">Prospects</span><span style="background:var(--green);color:#fff">Clients</span></div></div>
+    <div class="lg-right"><form class="lg-form" id="lgForm" autocomplete="on">
+      <h2>Sign in</h2>
+      <div class="muted">Use your Sunday Treat Google account. No access yet? Ask Gully or Oli to add you.</div>
+      <div class="lg-google"><div id="lgGoogle" class="gbtn"></div></div>
+      <label class="check"><input type="checkbox" id="lgRem" checked>Remember me on this device (not on shared computers)</label>
+      <div class="err" id="lgErr">${esc(msg || '')}</div>
+    </form></div></div>`;
+  document.body.removeAttribute('data-area');
+  hyper(false, true, true);
+  /* Google only. */
+  $('#lgForm').addEventListener('submit', e => e.preventDefault());
+  if ($('#lgGoogle')) googleButton();
+}
+let gsiLoad = null;
+function loadGsi() {
+  if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+  if (!gsiLoad) gsiLoad = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = ok; sc.onerror = () => { gsiLoad = null; no(new Error('Google sign-in could not load.')); }; document.head.appendChild(sc); });
+  return gsiLoad;
+}
+function googleButton() {
+  loadGsi().then(() => {
+    const b = $('#lgGoogle'); if (!b) return;
+    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, hd: GOOGLE_DOMAIN, ux_mode: 'popup', auto_select: false, context: 'signin', callback: googleDone });
+    google.accounts.id.renderButton(b, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', width: Math.min(320, b.clientWidth || 320) });
+  }).catch(() => { const g = $('.lg-google'); if (g) g.remove(); });
+}
+async function googleDone(resp) {
+  const err = $('#lgErr'), rem = $('#lgRem') ? $('#lgRem').checked : true;
+  err.textContent = 'Signing you in';
+  try {
+    const res = await fetch(S.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'google', credential: resp.credential, remember: rem, cv: APP_VERSION }) });
+    const j = await res.json();
+    if (!j.ok) throw new Error(String(j.error || 'Something went wrong'));
+    S.token = j.data.token; store.set('cr2_token', j.data.token, rem);
+    err.textContent = '';
+    await start();
+  } catch (x) { err.textContent = /fetch|network/i.test(x.message) ? 'Cannot reach Client Radar. Check your connection.' : x.message; }
+}
+async function start() {
+  $('#app').innerHTML = '<div class="empty" style="margin:auto">Loading Client Radar</div>';
+  await loadAll();
+  renderShell();
+  route();
+  loadMeetings();
+}
+async function boot() {
+  S.api = API_URL || store.get('cr_url');
+  store.del('cr_token');   /* the 1.x shared password is no longer used */
+  S.token = store.get('cr2_token');
+  if (S.api && S.token) {
+    try { await start(); return; }
+    catch (e) { if (!S.token) return; showLogin(e.message + ' Try again in a moment.'); return; }
+  }
+  showLogin('');
+}
+
+/* ============ shell and routing ============ */
+const VIEWS = {
+  prospects: { t: 'Prospects board', a: 'p', fn: () => vProspects() },
+  today: { t: 'Today', a: 'c', fn: () => vToday() },
+  everyone: { t: 'All clients', a: 'c', fn: () => vEveryone() },
+  companies: { t: 'By company', a: 'c', fn: () => vCompanies() },
+  testimonials: { t: 'Testimonials', a: 'c', fn: () => vTesti() },
+  meetings: { t: 'To sort', a: 'n', fn: () => vMeetings() },
+  week: { t: 'Recent Meetings', a: 'n', fn: () => vWeek() },
+  add: { t: 'Add people', a: 'n', fn: () => vAdd() },
+  archive: { t: 'Archive', a: 'n', fn: () => vArchive() }
+};
+function renderShell() {
+  const keys = Object.keys(VIEWS);
+  const item = (v, cnt) => `<button class="nav-item ${VIEWS[v].a}" data-go="${v}" title="Shortcut: press ${keys.indexOf(v) + 1}">${esc(VIEWS[v].t)}${cnt != null ? `<span class="n" data-count="${v}">${cnt}</span>` : ''}</button>`;
+  $('#app').innerHTML = `
+    <nav class="side">
+      <div class="brand">${LOGO}<span>Client Radar<span class="beta">BETA</span><small>Sunday Treat</small></span></div>
+      <div class="nav-group p"><i></i>Prospects</div>${item('prospects', 0)}
+      <div class="nav-group c"><i></i>Clients</div>${item('today', 0)}${item('everyone', 0)}${item('companies')}${item('testimonials')}
+      <div class="nav-group n"><i></i>Tools</div>${item('meetings', 0)}${item('week')}${item('add')}${item('archive')}
+      <div class="side-foot">
+        <div class="userchip">${av(S.me.id, 'av-lg')}<div><div class="nm">${esc(S.me.name)}</div><div class="small muted">Signed in</div></div></div>
+        <button class="nav-item n hf-btn" data-act="hyper" title="Shortcut: press H"><span class="hf-ico">&#10022;</span>Hyperfocus<span class="hf-sw"></span></button>
+        ${S.admin ? '<a class="nav-item n" href="/admin.html">Admin</a>' : ''}
+        <button class="nav-item n" data-act="signout">Sign out</button>
+        <div class="ver">Client Radar ${APP_VERSION}</div>
+      </div>
+    </nav>
+    <div class="main">
+      <div class="topbar"><span class="mob-brand">${LOGO}Client Radar<span class="beta">BETA</span></span><h1 id="pageTitle"></h1><span class="sync" id="sync"></span></div>
+      <div class="content" id="content"></div>
+    </div>${codeList()}`;
+  setSync(S.sync);
+  hyper(store.get('cr2_hyper') === '1', true);
+}
+function updateCounts() {
+  const c = { prospects: prospects().length, today: queue().length, everyone: clients().length, meetings: S.meet.list.length + unsorted().length };
+  Object.keys(c).forEach(k => { const el = $(`[data-count="${k}"]`); if (el) el.textContent = c[k]; });
+  const dl = $('#coList'); if (dl && dl.children.length !== S.codes.length) dl.outerHTML = codeList();
+}
+function go(v) { if (location.hash !== '#/' + v) location.hash = '#/' + v; else route(); }
+function route() {
+  if (!S.me) return;
+  let v = location.hash.replace(/^#\/?/, '').split('/')[0];
+  if (v === 'sort') v = 'meetings';   /* the old To sort page now lives inside To sort */
+  if (!VIEWS[v]) v = 'prospects';
+  S.view = v;
+  if (v === 'meetings') loadMeetings();   /* read the calendar afresh every time the page is opened */
+  if (v === 'week') loadWeek();
+  renderView();
+  const c = $('#content'); if (c) c.scrollTop = 0;
+}
+addEventListener('hashchange', route);
+function renderView() {
+  const c = $('#content'); if (!c) return;
+  const view = VIEWS[S.view], st = c.scrollTop;
+  document.body.dataset.area = view.a;
+  $$('[data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === S.view));
+  $('#pageTitle').textContent = view.t;
+  c.innerHTML = view.fn();
+  c.scrollTop = st;
+  updateCounts();
+}
+function band(kicker, title, text, extra = '') { return `<div class="band"><div class="k">${esc(kicker)}</div><h2>${esc(title)}</h2><p>${text}</p>${extra}</div>`; }
+
+/* ============ Prospects board ============ */
+function vProspects() {
+  const f = S.pf, q = norm(f.q);
+  const list = prospects().filter(c => (!q || norm([c.Name, c.Company, c['Job Title'], c.Email].join(' ')).includes(q)) && (!f.owner || (f.owner === '_none' ? !c.Owner : c.Owner === f.owner)) && (!f.lead || c['Lead source'] === f.lead));
+  const cols = S.lists.prospectStatus.map(s => [s, s]).concat(list.some(c => !c['Prospect status']) ? [['', 'No status yet']] : []);
+  const note = `<div class="band-note"><span class="ic">!</span><div><b>Pitches live in BOARD, not here.</b> Track every pitch in BOARD under Tendering. This board is for people: who we want to work with, how warm they are, and who owns the relationship. When a prospect wins work, open them and press <b>Make client</b>.</div></div>`;
+  const card = c => {
+    const n = daysSince(effective(c).date);
+    return `<div class="k-card" data-open="${esc(c.ID)}" style="--s:${PS_COL[c['Prospect status'] || '']}">
+      <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="grow"><div class="k-name">${esc(c.Name)}</div><div class="k-sub">${esc([c['Job Title'], c.Company].filter(Boolean).join(', ')) || '&nbsp;'}</div></div>${av(c.Owner)}</div>
+      <div class="k-meta">${c['Lead source'] ? `<span class="chip chip-src">${esc(c['Lead source'])}</span>` : ''}<span class="muted">${n == null ? 'No contact logged' : 'Last contact ' + ago(n) + (n > 1 ? ' ago' : '')}</span></div>
+      <div class="k-acts">${liLink(c)}<select class="sel" data-pstat="${esc(c.ID)}" data-stop title="Change status">${opts(S.lists.prospectStatus, c['Prospect status'] || '', 'No status yet')}</select></div></div>`;
+  };
+  return band('Prospects', 'Prospects', 'People we have not worked with yet. A meeting in the diary, hot, warm or gone cold.', note) +
+    `<div class="toolbar"><div class="search"><input class="inp" placeholder="Search prospects" value="${esc(f.q || '')}" data-pf="q"></div>
+      <select class="sel sel-sm" data-pf="owner">${opts([['_none', 'No owner']].concat(owners().map(p => [p.id, p.name])), f.owner, 'Any owner')}</select>
+      <select class="sel sel-sm" data-pf="lead">${opts(S.lists.leadSources, f.lead, 'Any lead source')}</select>
+      <span class="grow"></span><span class="small muted">${list.length} prospect${list.length === 1 ? '' : 's'}</span>
+      <button class="btn btn-primary" data-go="add">Add a prospect</button></div>
+    <div class="kanban">${cols.map(([key, label]) => {
+      const items = list.filter(c => (c['Prospect status'] || '') === key).sort((a, b) => String(a.Name).localeCompare(String(b.Name)));
+      return `<div class="k-col"><div class="k-col-h">${pschip(key)}<span class="n">${items.length}</span></div>${items.map(card).join('') || '<div class="k-empty">Nobody here yet</div>'}</div>`;
+    }).join('')}</div>`;
+}
+
+/* ============ Clients area ============ */
+function clientBand(title, text) { return band('Clients', title, text); }
+function vToday() {
+  const q = queue(), hidden = clients().filter(isSkipped).sort((a, b) => String(a.Name).localeCompare(String(b.Name)));
+  let h = clientBand('Today', `Top ${q.length} A and B tier clients to get in touch with.`) + '<div class="pad">';
+  if (q.length) h += '<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn btn-plain btn-sm" data-act="skipall" title="Swap everyone shown for the next in line">&#8635; Refresh all</button></div>';
+  h += '<div class="card">';
+  if (!q.length) h += `<div class="empty">${hidden.length ? 'Nobody else is due a nudge.' : 'Nobody needs a nudge. Nice.'}</div>`;
+  q.forEach((c, i) => {
+    h += `<div class="q-item"><div class="q-rank">${i + 1}</div><div><span class="name" data-open="${esc(c.ID)}">${esc(c.Name)}</span> ${tchip(temp(c))} ${av(c.Owner)}
+      <div class="small muted">${esc([c['Job Title'], c.Company].filter(Boolean).join(', '))}</div>
+      <div class="small">${esc(reason(c))}</div><div class="small q-move">${esc(suggest(c))}</div></div>
+      <div class="row acts"><button class="btn btn-soft btn-sm" data-touch="${esc(c.ID)}">Spoke today</button><button class="btn btn-plain btn-sm" data-skip="${esc(c.ID)}" title="Hide from Today for ${SKIP_DAYS} days">Not now</button></div></div>`;
+  });
+  h += '</div>';
+  if (hidden.length) {
+    h += `<div class="row" style="margin:24px 0 8px"><h3 class="grow" style="margin:0;font-size:14px">Not now (${hidden.length})</h3><button class="btn btn-plain btn-sm" data-act="unskipall">Bring all back</button></div>
+      <p class="small muted" style="margin:0 0 8px">Hidden from Today for ${SKIP_DAYS} days, in this browser only.</p><div class="card small">${hidden.map(c => `<div class="row" style="padding:3px 0"><span class="grow"><span class="name" data-open="${esc(c.ID)}">${esc(c.Name)}</span> <span class="muted">${esc(c.Company)}${c.Company ? ', ' : ''}back ${uk(new Date(skips[c.ID] * 864e5).toISOString())}</span></span><button class="btn btn-plain btn-sm" data-unskip="${esc(c.ID)}">Bring back</button></div>`).join('')}</div>`;
+  }
+  return h + '</div>';
+}
+function tempCounts() {
+  const g = {}; ['A', 'B', 'C'].forEach(t => { g[t] = { Warm: 0, Cooling: 0, Cold: 0, 'No date': 0 }; });
+  clients().forEach(c => { const t = tierOf(c); if (t) g[t][temp(c)]++; });
+  return g;
+}
+function filteredClients() {
+  const f = S.cf, q = norm(f.q);
+  return clients().filter(c => {
+    if (q && !norm([c.Name, c.Company, c['Job Title'], c.Email, c.Note].join(' ')).includes(q)) return false;
+    if (f.tier && (f.tier === 'none' ? tierOf(c) : tierOf(c) !== f.tier)) return false;
+    if (f.temp && temp(c) !== f.temp) return false;
+    if (f.owner && (f.owner === '_none' ? c.Owner : c.Owner !== f.owner)) return false;
+    if (f.status && c.Status !== f.status) return false;
+    if (f.lead && c['Lead source'] !== f.lead) return false;
+    return true;
+  }).sort((a, b) => String(a.Name).localeCompare(String(b.Name)));
+}
+function vEveryone() {
+  const g = tempCounts(), f = S.cf, T = ['Warm', 'Cooling', 'Cold', 'No date'];
+  let h = clientBand('All clients', `${clients().length} people we have worked with. Click a number to filter.`) + '<div class="pad">';
+  h += `<div class="grid-t"><div></div>${T.map(t => `<div class="hd">${t}</div>`).join('')}`;
+  ['A', 'B', 'C'].forEach(t => {
+    h += `<div class="hd l">${t} tier</div>` + T.map(tp => `<div class="cell${f.tier === t && f.temp === tp ? ' sel' : ''}" data-gt="${t}" data-gp="${tp}">${g[t][tp]}</div>`).join('');
+  });
+  h += `</div><div class="row" style="margin-bottom:12px"><div class="search"><input class="inp" placeholder="Search name, company, email" value="${esc(f.q || '')}" data-cf="q"></div>
+    <select class="sel sel-sm" data-cf="tier">${opts([['A', 'A tier'], ['B', 'B tier'], ['C', 'C tier'], ['none', 'No tier']], f.tier, 'All tiers')}</select>
+    <select class="sel sel-sm" data-cf="temp">${opts(T, f.temp, 'Any temperature')}</select>
+    <select class="sel sel-sm" data-cf="owner">${opts([['_none', 'No owner']].concat(owners().map(p => [p.id, p.name])), f.owner, 'Any owner')}</select>
+    <select class="sel sel-sm" data-cf="lead">${opts(S.lists.leadSources, f.lead, 'Any lead source')}</select>
+    <select class="sel sel-sm" data-cf="status">${opts(S.lists.status, f.status, 'Any status')}</select>
+    <button class="btn btn-plain btn-sm" data-act="cfclear">Clear</button></div>`;
+  const list = filteredClients();
+  return h + `<p class="small muted">${list.length} shown</p>${clientTable(list)}</div>`;
+}
+function lastLine(c) { const e = effective(c); return e.date ? `${uk(e.date)} <span class="muted small">(${e.source})</span>` : '<span class="muted">-</span>'; }
+function clientTable(list) {
+  if (!list.length) return '<div class="empty">Nobody matches.</div>';
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Company</th><th>Tier</th><th>Owner</th><th>Last contact</th><th>Temperature</th><th>Chases</th></tr></thead><tbody>${list.map(c => `<tr class="click" data-open="${esc(c.ID)}">
+    <td><b>${esc(c.Name)}</b><div class="small muted">${esc(c['Job Title'])}</div></td>
+    <td>${esc(c.Company)}${c['Client code'] ? ` <span class="small muted">${esc(c['Client code'])}</span>` : ''}</td><td>${tierTag(c)}</td><td>${av(c.Owner)}</td><td>${lastLine(c)}</td>
+    <td>${tchip(temp(c))}${owesReply(c) ? ' <span class="small strong" style="color:var(--red)">reply owed</span>' : ''}</td><td>${chases(c) || ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function vCompanies() {
+  const m = {}; clients().forEach(c => { const k = (c.Company || 'No company').trim(); (m[k] = m[k] || []).push(c); });
+  const rank = { Warm: 0, Cooling: 1, Cold: 2, 'No date': 3 };
+  const cos = Object.keys(m).map(k => {
+    const ppl = m[k], best = ppl.map(temp).sort((a, b) => rank[a] - rank[b])[0];
+    const last = ppl.map(c => effective(c).date).filter(Boolean).sort().pop() || '';
+    const code = ppl.map(c => c['Client code']).find(Boolean) || codeFor(k);
+    return { name: k, ppl, best, warm: best === 'Warm', last, code };
+  });
+  cos.sort((a, b) => (a.warm - b.warm) || (rank[b.best] - rank[a.best]) || a.name.localeCompare(b.name));
+  const cold = cos.filter(c => !c.warm).length;
+  return clientBand('By company', `${cos.length} client companies. ${cold} have nobody warm, so they come first.`) + '<div class="pad">' + cos.map(co =>
+    `<details class="co card"><summary><b class="grow">${esc(co.name)}${co.code ? ` <span class="small muted">${esc(co.code)}</span>` : ''}</b><span class="small muted">${co.ppl.length} ${co.ppl.length === 1 ? 'person' : 'people'}${co.last ? ', last contact ' + uk(co.last) : ''}</span>${tchip(co.warm ? 'Warm' : co.best)}</summary>${clientTable(co.ppl)}</details>`).join('') + '</div>';
+}
+function vTesti() {
+  const cand = clients().filter(c => !c.Testimonial && temp(c) === 'Warm');
+  const cols = [['Candidates', cand, 'To ask'], ['To ask', null, 'Asked'], ['Asked', null, 'Received'], ['Received', null, '']];
+  return clientBand('Testimonials', 'Candidates are warm clients with no testimonial status yet.') + '<div class="pad"><div class="cols4">' + cols.map(col => {
+    const list = col[1] || clients().filter(c => c.Testimonial === col[0]);
+    return `<div><div class="k-col-h" style="padding-left:0">${esc(col[0])} <span class="n">${list.length}</span></div>${list.map(c => `<div class="mini"><span class="name" data-open="${esc(c.ID)}">${esc(c.Name)}</span> ${tierTag(c)}<div class="small muted">${esc(c.Company)}</div>
+      ${col[2] ? `<div class="row" style="margin-top:8px"><button class="btn btn-soft btn-sm" data-testi="${col[2]}" data-id="${esc(c.ID)}">Mark ${col[2].toLowerCase()}</button>${col[0] === 'Candidates' ? `<button class="btn btn-plain btn-sm" data-testi="Not suitable" data-id="${esc(c.ID)}">Not suitable</button>` : ''}</div>` : ''}</div>`).join('')}</div>`;
+  }).join('') + '</div></div>';
+}
+
+/* ============ To sort: people on the radar with no type yet (shown at the top of the To sort page) ============ */
+function sortBlock() {
+  const list = unsorted(), groups = {};
+  if (!list.length) return '';
+  list.forEach(c => { const g = c['Old group'] || 'No group'; (groups[g] = groups[g] || []).push(c); });
+  let h = `<h3 style="margin:0 0 4px">On the radar with no type (${list.length})</h3><p class="small muted" style="margin:0 0 10px">Not marked as a prospect or a client yet. Pick one for each, or do a whole group at once. Their old group from 1.x is shown as a hint.</p>`;
+  Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length).forEach(g => {
+    const ppl = groups[g].sort((a, b) => String(a.Name).localeCompare(String(b.Name)));
+    h += `<div class="card sort-grp" data-sgrp="${esc(g)}"><div class="sort-grp-h"><b class="grow">${esc(g)} <span class="muted small">${ppl.length}</span></b>
+      <button class="btn btn-pink btn-sm" data-sortall="Prospect" data-g="${esc(g)}">All ${ppl.length} to Prospects</button><button class="btn btn-green btn-sm" data-sortall="Client" data-g="${esc(g)}">All ${ppl.length} to Clients</button></div>` +
+      ppl.map(c => `<div class="sort-row" data-srow="${esc(c.ID)}"><div class="grow"><span class="name" data-open="${esc(c.ID)}">${esc(c.Name)}</span> ${tierTag(c)}<div class="small muted">${esc([c['Job Title'], c.Company].filter(Boolean).join(', '))}</div></div>
+        ${av(c.Owner)}<button class="btn btn-pink btn-sm" data-sortone="Prospect" data-id="${esc(c.ID)}">Prospect</button><button class="btn btn-green btn-sm" data-sortone="Client" data-id="${esc(c.ID)}">Client</button>
+        <button class="btn btn-plain btn-sm" data-archive="${esc(c.ID)}">Archive</button></div>`).join('') + '</div>';
+  });
+  return h + '<h3 style="margin:24px 0 8px">From recent meetings</h3>';
+}
+function setType(ids, type) {
+  const cs = ids.map(byId).filter(Boolean); if (!cs.length) return;
+  const before = cs.map(c => Object.assign({}, c));
+  const rows = ids.map(id => $(`[data-srow="${CSS.escape(id)}"]`)).filter(Boolean);
+  cs.forEach(c => { c.Type = type; if (type === 'Client') c['Prospect status'] = ''; });
+  leaveRows(rows, () => { renderView(); });
+  toast(cs.length === 1 ? `${cs[0].Name} is now a ${type.toLowerCase()}` : `${cs.length} people are now ${type.toLowerCase()}s`);
+  write('bulk', { ids, fields: { Type: type } }).then(d => mergeContacts(d.contacts)).catch(e => {
+    before.forEach(b => { const c = byId(b.ID); if (c) Object.assign(c, b); }); renderView(); toast('Not saved: ' + e.message, true);
+  });
+}
+function leaveRows(rows, done) {
+  rows.forEach(r => r.classList.add('leaving'));
+  setTimeout(() => { rows.forEach(r => r.remove()); updateCounts(); if (done) done(); }, rows.length ? 300 : 0);
+}
+
+/* ============ To sort: people met who are not on the radar ============ */
+async function loadMeetings() {
+  if (S.meet.loading) { S.meet.again = true; return; }
+  S.meet.loading = true; S.meet.again = false; S.meet.err = '';
+  const scope = S.meet.scope;
+  try {
+    await chain;   /* let saves finish first, so people just added or ignored do not come back */
+    const d = await api('meetings', { scope, fresh: !!S.meet.fresh }); S.meet.fresh = false;
+    Object.assign(S.meet, { list: d.list || [], ignored: d.ignored || { emails: [], domains: [] }, days: d.days, problems: d.problems || [], checked: d.checked || '', err: '', loaded: true });
+  } catch (e) { S.meet.err = e.message; S.meet.loaded = true; }
+  S.meet.loading = false;
+  /* asked again while reading: only needed if the scope or the ignored list changed */
+  if (S.meet.again && (S.meet.scope !== scope || S.meet.stale)) { S.meet.stale = false; return loadMeetings(); }
+  if (S.view === 'meetings' && !typing()) renderView(); else updateCounts();
+}
+function addAsFields(v) {
+  const [t, x] = String(v || '').split('|');
+  if (t === 'P') return { Type: 'Prospect', 'Prospect status': x || '' };
+  if (t === 'C') return { Type: 'Client', Tier: x || '' };
+  return null;
+}
+const defOwner = () => (S.me && S.me.owner ? S.me.id : '');
+function coNote(x) {
+  const co = norm(x.company);
+  const same = c => (co && norm(c.Company) === co) || (!x.freeMail && String(c.Email || '').toLowerCase().split('@')[1] === x.domain);
+  const onB = S.contacts.filter(same).length, inA = S.archive.filter(same).length, name = x.company || x.domain;
+  if (!onB && !inA) return '';
+  return `<div class="conote" data-coq="${esc(x.company || x.domain)}">${esc(onB ? onB + (onB === 1 ? ' other person' : ' others') + ' from ' + name + ' on the radar' : 'Others from ' + name + ' are in the Archive')}</div>`;
+}
+function ignHtml() {
+  const m = S.meet; if (!m.loaded || m.err) return '';
+  const ig = m.ignored.emails.map(e => ['email', e]).concat(m.ignored.domains.map(d => ['domain', d]));
+  return `<h3 style="margin:24px 0 8px">Ignored (${ig.length})</h3>` + (!ig.length ? '<p class="small muted">Nothing ignored yet. Suppliers and recruiters you ignore appear here, and you can undo it.</p>' :
+    `<div class="card small">${ig.map(x => `<div class="row" style="padding:3px 0"><span class="grow">${esc(x[1])} <span class="muted">(${x[0] === 'domain' ? 'everyone at this company' : 'person'})</span></span><button class="btn btn-plain btn-sm" data-unign="${x[0]}" data-v="${esc(x[1])}">Undo</button></div>`).join('')}</div>`);
+}
+function vMeetings() {
+  const m = S.meet, many = S.people.filter(p => p.calendar).length > 1;
+  let h = band('Tools', 'To sort', `Checks that everyone we meet makes it onto the radar. External people from ${m.scope === 'all' ? 'everyone\'s calendars' : 'your calendar'} in the last ${m.days} days who are not on the radar or in the Archive. Nothing is saved until you press Add.`) + '<div class="pad">' + sortBlock();
+  h += `<div class="row" style="margin-bottom:14px">${many ? `<div class="seg"><button class="${m.scope === 'mine' ? 'on' : ''}" data-mscope="mine">My meetings</button><button class="${m.scope === 'all' ? 'on' : ''}" data-mscope="all">Everyone's meetings</button></div>` : ''}<span class="grow"></span><button class="btn btn-plain btn-sm" data-act="mrefresh"${m.loading ? ' disabled' : ''}>Refresh</button></div>`;
+  if (m.checked) h += `<p class="small muted" style="margin:-6px 0 12px">${esc(m.checked)} Refresh reads them again from Google.</p>`;
+  m.problems.forEach(p => { h += `<div class="notice warn">${esc(p)}</div>`; });
+  if (m.err) h += `<div class="notice warn"><div><b>Could not read the calendar.</b><br>${esc(m.err)}</div></div>`;
+  else if (!m.loaded || m.loading) h += '<div class="empty">Reading the calendar</div>';
+  else {
+    h += '<div class="card">' + (m.list.length ? '' : '<div class="empty">Nobody new from recent meetings.</div>');
+    m.list.forEach(x => {
+      h += `<div class="m-row" data-mrow="${esc(x.email)}">
+        <div class="row"><span class="small muted grow">${esc(x.email)}</span>${m.scope === 'all' ? (x.metBy || []).map(id => av(id)).join('') : ''}</div>
+        <div class="small">${esc(x.title)}, ${uk(x.date)}${x.count > 1 ? ` (${x.count} meetings)` : ''}</div>${coNote(x)}
+        <div class="row" style="margin-top:8px">
+          <input class="inp" data-mname value="${esc(x.name)}" placeholder="Name" style="width:170px;font-weight:700">
+          <input class="inp" data-mco value="${esc(x.company)}" placeholder="Company" list="coList" style="width:170px">
+          <select class="sel" data-mas style="width:auto">${opts(ADD_AS, '', 'Add as...')}</select>
+          <select class="sel" data-mown style="width:auto" title="Who owns the relationship">${ownerOpts(x.metBy && x.metBy.length === 1 && person(x.metBy[0]) && person(x.metBy[0]).owner ? x.metBy[0] : defOwner())}</select>
+          <select class="sel" data-mlead style="width:auto">${opts(S.lists.leadSources, '', 'Lead source')}</select>
+          <button class="btn btn-primary" data-madd="${esc(x.email)}">Add</button>
+          <span class="grow"></span><span class="small muted">Not relevant:</span>
+          <button class="btn btn-plain btn-sm" data-mign="email" data-e="${esc(x.email)}">This person</button>
+          ${x.freeMail ? '' : `<button class="btn btn-plain btn-sm" data-mign="domain" data-e="${esc(x.email)}">Everyone at ${esc(x.domain)}</button>`}
+        </div></div>`;
+    });
+    h += '</div>';
+  }
+  return h + `<div id="ignBox">${ignHtml()}</div></div>`;
+}
+const meetBy = email => S.meet.list.find(y => y.email === email);
+const sortMeet = () => S.meet.list.sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
+
+/* ============ Recent Meetings: last week, this week and next week, for Leads & Proposals ============ */
+const WK_LABEL = { prospect: 'New prospect', project: 'Client, new project', client: 'Client', other: 'Other outside meeting', internal: 'Internal', lp: 'Leads & Proposals' };
+const WK_TAG = { prospect: 'New prospect', project: 'New project' };
+const WK_GUEST = { client: 'Client', prospect: 'Prospect', tosort: 'On the radar, no type yet', archived: 'In the Archive', ignored: 'Ignored in To sort', free: 'Not on the radar (personal email)', new: 'Not on the radar', clientco: 'Not on the radar, works at a client', prospectco: 'Not on the radar, their company is a prospect' };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+function addDays(ymd, n) { const d = new Date(dayNum(ymd) * 864e5 + n * 864e5); return d.toISOString().slice(0, 10); }
+const shortDate = ymd => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || ''); return m ? (+m[3]) + ' ' + MON[+m[2] - 1] : ''; };
+async function loadWeek() {
+  const w = S.week;
+  if (w.loading) return;
+  w.loading = true; w.err = '';
+  try {
+    await chain;   /* let marks finish saving first */
+    const d = await api('week', { fresh: !!w.fresh }); w.fresh = false;
+    Object.assign(w, { events: d.events || [], weeks: d.weeks || [], today: d.today || todayYmd(), problems: d.problems || [], checked: d.checked || '', loaded: true });
+  } catch (e) { w.err = e.message; w.loaded = true; }
+  w.loading = false;
+  if (S.view === 'week' && !$('#modal')) renderView();
+}
+/* Same rule as the backend: a mark always wins over the automatic guess */
+function wkKind(e) {
+  if (e.auto === 'lp' || e.auto === 'internal' || !e.mark) return e.auto;
+  if (e.mark === 'project') return 'project';
+  if (e.mark === 'lead') return 'prospect';
+  if (e.mark === 'notlead') return e.guests.some(g => g.status === 'client' || g.status === 'clientco') ? 'client' : 'other';
+  return e.auto;
+}
+const wkShown = e => (S.week.who === 'all' || e.who.includes(S.week.who)) && (e.kind !== 'internal' || S.week.internal);
+const wkWho = e => `<span class="wk-who">${e.who.map(id => av(id, 'av-xs')).join('')}</span>`;
+function wkCard(e) {
+  const co = e.kind === 'internal' || e.kind === 'lp' ? '' : `<span class="wk-co">${esc(e.company || (e.guests[0] || {}).name || '')}</span>`;
+  return `<button class="wk-ev k-${e.kind}" data-wev="${esc(e.key)}"><span class="wk-t"><span>${esc(e.start)}</span>${wkWho(e)}</span><span class="wk-ti">${esc(e.title)}</span>${co}${WK_TAG[e.kind] ? `<span class="wk-tag">${WK_TAG[e.kind]}</span>` : ''}</button>`;
+}
+function wkTally(list) {
+  const n = k => list.filter(e => e.kind === k).length, pl = (x, one, many) => x + ' ' + (x === 1 ? one : many);
+  return `<span class="wk-tally">${n('prospect') ? `<span class="chip wk-c-prospect">${pl(n('prospect'), 'new prospect', 'new prospects')}</span>` : ''}${n('project') ? `<span class="chip wk-c-project">${pl(n('project'), 'new project', 'new projects')}</span>` : ''}<span class="chip wk-c-client">${n('client')} client</span><span class="chip wk-c-other">${n('other')} other</span></span>`;
+}
+function vWeek() {
+  const w = S.week, cals = S.people.filter(p => p.calendar);
+  const names = cals.map(p => p.name.split(' ')[0]);
+  const from = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : (names[0] || 'our');
+  let h = band('Tools', 'Recent Meetings', `Last week, this week and next week from ${esc(from)}'s calendars, ready for the weekly Leads & Proposals meeting. New prospects and new project chats are in pink.`) + '<div class="pad">';
+  h += `<div class="wk-bar">${cals.length > 1 ? `<div class="seg"><button class="${w.who === 'all' ? 'on' : ''}" data-wwho="all">${cals.length === 2 ? 'Both of us' : 'Everyone'}</button>${cals.map(p => `<button class="${w.who === p.id ? 'on' : ''}" data-wwho="${esc(p.id)}">${esc(p.name.split(' ')[0])}</button>`).join('')}</div>` : ''}
+    <div class="seg"><button class="${!w.internal ? 'on' : ''}" data-wint="0">Outside meetings</button><button class="${w.internal ? 'on' : ''}" data-wint="1">Show internal too</button></div>
+    <button class="btn btn-plain btn-sm" data-act="wrefresh"${w.loading ? ' disabled' : ''}>Refresh</button>
+    <div class="wk-legend"><span><i class="wk-sw k-prospect"></i>New prospect</span><span><i class="wk-sw k-project"></i>Client, new project</span><span><i class="wk-sw k-client"></i>Client</span><span><i class="wk-sw k-other"></i>Other</span></div></div>`;
+  if (w.checked) h += `<p class="small muted" style="margin:0 0 12px">${esc(w.checked)} Refresh reads them again from Google.</p>`;
+  w.problems.forEach(p => { h += `<div class="notice warn">${esc(p)}</div>`; });
+  if (w.err) return h + `<div class="notice warn"><div><b>Could not read the calendars.</b><br>${esc(w.err)}</div></div></div>`;
+  if (!w.loaded) return h + '<div class="empty">Reading the calendars</div></div>';
+  ['Last week', 'This week', 'Next week'].forEach((name, i) => {
+    const mon = w.weeks[i]; if (!mon) return;
+    const list = w.events.filter(e => e.date >= mon && e.date <= addDays(mon, 4) && wkShown(e));
+    h += `<section class="wk"><div class="wk-h"><h3>${name}</h3><span class="muted">${shortDate(mon)} to ${shortDate(addDays(mon, 4))}</span>${wkTally(list)}</div><div class="wk-grid">`;
+    DAYS.forEach((dn, j) => {
+      const day = addDays(mon, j), evs = list.filter(e => e.date === day), isT = day === w.today;
+      h += `<div class="wk-day${isT ? ' today' : ''}"><div class="wk-dh"><span>${dn}</span><small>${isT ? 'Today, ' : ''}${shortDate(day)}</small></div>${evs.map(wkCard).join('') || '<div class="wk-none">No outside meetings</div>'}</div>`;
+    });
+    h += '</div></section>';
+  });
+  return h + '<p class="small muted">Wrong colour? Click the meeting to mark it as a new project, a new prospect or not a lead, or to mark a company as a supplier. Marks are shared, and a repeating meeting keeps its mark.</p></div>';
+}
+function wkWhy(e) {
+  if (e.mark) return `Marked by ${esc(e.markBy || 'someone')}.`;
+  if (e.auto === 'prospect') { const g = e.guests.find(x => ['new', 'prospect', 'prospectco'].includes(x.status)); return g ? `${esc(g.name)} is ${g.status === 'prospect' ? 'a prospect' : 'not on the radar yet'}.` : ''; }
+  if (e.auto === 'project') return 'The title sounds like new work.';
+  return '';
+}
+function openWeekEvent(key) {
+  const e = S.week.events.find(x => x.key === key); if (!e) return;
+  const past = e.date <= S.week.today;
+  const guest = g => {
+    let act = '';
+    if (g.id && ['client', 'prospect', 'tosort'].includes(g.status)) act = `<button class="btn btn-plain btn-sm" data-open="${esc(g.id)}">Open</button>`;
+    else if (['new', 'clientco', 'prospectco', 'free'].includes(g.status)) act = past ? `<button class="btn btn-plain btn-sm" data-go="meetings">Add in To sort</button>` : '<span class="small muted">Add after the meeting</span>';
+    return `<div class="wk-g"><div class="grow"><div class="strong">${esc(g.name)}</div><div class="small muted">${esc(WK_GUEST[g.status] || '')}${g.tier ? ', ' + esc(g.tier) + ' tier' : ''}${g.company ? ', ' + esc(g.company) : ''}</div></div>${act}</div>`;
+  };
+  const mk = (m, label) => `<button class="btn btn-sm ${e.mark === m ? 'btn-pink' : 'btn-plain'}" data-wmark="${m}" data-k="${esc(e.key)}">${label}</button>`;
+  const canMark = e.auto !== 'internal' && e.auto !== 'lp';
+  const sup = [], seen = {};
+  e.guests.filter(g => !['ignored', 'client', 'clientco'].includes(g.status)).forEach(g => { const t = wkTarget(g); if (!seen[t[1]]) { seen[t[1]] = 1; sup.push(t); } });
+  openModal(`<div class="wk-mh k-${e.kind}"><div class="wk-k">${WK_LABEL[e.kind]}</div><h3>${esc(e.title)}</h3><div class="small">${DAYS[(dayNum(e.date) - dayNum(S.week.weeks[0])) % 7] || ''} ${shortDate(e.date)}, ${esc(e.start)} to ${esc(e.end)} ${wkWho(e)}</div></div>
+    ${e.guests.length ? e.guests.map(guest).join('') : '<div class="small muted">Nobody from outside Sunday Treat.</div>'}
+    ${canMark ? `<div><div class="small muted" style="margin-bottom:6px">${wkWhy(e)} Wrong colour? Mark it as:</div><div class="row">${mk('project', 'New project')}${mk('lead', 'New prospect')}${mk('notlead', 'Not a lead')}${e.mark ? `<button class="btn btn-sm btn-plain" data-wmark="" data-k="${esc(e.key)}">Clear mark</button>` : ''}</div>
+      ${sup.length ? `<div class="small muted" style="margin:12px 0 6px">A supplier, not a lead? This turns every meeting with them grey and keeps them out of To sort.</div><div class="row">${sup.map(t => `<button class="btn btn-sm btn-plain" data-wsup="${t[0]}" data-v="${esc(t[1])}" data-l="${esc(t[2])}">${esc(t[2])} is a supplier</button>`).join('')}</div>` : ''}</div>` : ''}
+    <div class="acts"><button class="btn btn-plain" data-act="mclose">Close</button></div>`).classList.add('wk-modal');
+}
+/* Same rule as the backend, used to recolour straight away after marking a supplier */
+const WK_PROJECT = /\b(brief|briefs|briefing|pitch|proposal|rfp|tender|kick ?off|scoping|new project|quote|estimate|concept)\b/i;
+function wkAuto(e) {
+  if (e.auto === 'lp' || e.auto === 'internal') return e.auto;
+  const has = l => e.guests.some(g => l.includes(g.status));
+  if (has(['prospect', 'prospectco'])) return 'prospect';
+  if (has(['client', 'clientco'])) return WK_PROJECT.test(e.title) ? 'project' : 'client';
+  if (has(['new'])) return 'prospect';
+  return 'other';
+}
+const wkTarget = g => { const d = String(g.email).split('@')[1] || '', free = FREE_MAIL.includes(d); return free ? ['email', g.email, g.name] : ['domain', d, g.company || d]; };
+function setSupplier(kind, value, label) {
+  const hit = g => (kind === 'email' ? g.email === value : String(g.email).split('@')[1] === value);
+  const before = S.week.events.map(e => [e, e.auto, e.kind, e.guests.map(g => g.status)]);
+  S.week.events.forEach(e => { if (!e.guests.some(hit)) return; e.guests.forEach(g => { if (hit(g)) g.status = 'ignored'; }); e.auto = wkAuto(e); e.kind = wkKind(e); });
+  const key = kind === 'email' ? 'emails' : 'domains';
+  if (!S.meet.ignored[key].includes(value)) S.meet.ignored[key].push(value);
+  S.meet.list = S.meet.list.filter(y => !(kind === 'email' ? y.email === value : y.domain === value));
+  closeModal(); renderView();
+  toast(`${label} marked as a supplier. Undo it in To sort, under Ignored.`);
+  write('ignore', { kind, value }).catch(err => {
+    before.forEach(([e, a, k, st]) => { e.auto = a; e.kind = k; e.guests.forEach((g, i) => { g.status = st[i]; }); });
+    S.meet.ignored[key] = S.meet.ignored[key].filter(v => v !== value); S.meet.stale = true; renderView(); toast('Not saved: ' + err.message, true);
+  });
+}
+function setWeekMark(key, mark) {
+  const e = S.week.events.find(x => x.key === key); if (!e) return;
+  if (e.mark === mark) mark = '';   /* pressing the same mark again clears it */
+  const same = S.week.events.filter(x => x.id === e.id), before = same.map(x => [x, x.mark, x.markBy, x.kind]);
+  same.forEach(x => { x.mark = mark; x.markBy = S.me.name; x.kind = wkKind(x); });
+  closeModal(); renderView();
+  toast(mark ? `${e.title}: ${{ project: 'new project', lead: 'new prospect', notlead: 'not a lead' }[mark]}` : 'Mark cleared');
+  write('mark', { event: e.id, mark, title: e.title }).catch(err => {
+    before.forEach(([x, m, b, k]) => { x.mark = m; x.markBy = b; x.kind = k; }); renderView(); toast('Not saved: ' + err.message, true);
+  });
+}
+
+/* ============ Add people ============ */
+function vAdd() {
+  return band('Tools', 'Add people', 'Add one person, or paste a list. Every new person needs to be a prospect or a client.') + `<div class="pad">
+    <div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 12px">One person</h3><div class="grid2">
+      <div class="field"><span class="lbl">Name</span><input class="inp" id="aName"></div>
+      <div class="field"><span class="lbl">Company</span><input class="inp" id="aCompany" list="coList"></div>
+      <div class="field"><span class="lbl">Job title</span><input class="inp" id="aTitle"></div>
+      <div class="field"><span class="lbl">Email</span><input class="inp" id="aEmail" type="email"></div>
+      <div class="field full"><span class="lbl">LinkedIn link</span><input class="inp" id="aLi" placeholder="https://www.linkedin.com/in/..."></div>
+      ${addChoices('a')}
+    </div><div style="height:12px"></div><button class="btn btn-primary" data-act="addone">Check and add</button></div>
+    <div class="card"><h3 style="margin:0 0 6px">Paste a list</h3><p class="small muted" style="margin:0 0 10px">One person per line: Name, Company, Title. Emails anywhere on the line are picked up, and the company is taken from a work email if you leave it out.</p>
+      <textarea class="txt" id="aList" style="min-height:140px" placeholder="Jane Smith, Acme, Head of Brand, jane@acme.com"></textarea>
+      <div class="grid2" style="margin-top:12px">${addChoices('l')}</div>
+      <div style="height:12px"></div><button class="btn btn-primary" data-act="addlist">Check list</button></div>
+    <div id="addPreview"></div></div>`;
+}
+function addChoices(p) {
+  return `<div class="field"><span class="lbl">Add as</span><select class="sel" id="${p}As">${opts(ADD_AS, '', 'Choose...')}</select></div>
+    <div class="field"><span class="lbl">Owner</span><select class="sel" id="${p}Own">${ownerOpts(defOwner())}</select></div>
+    <div class="field"><span class="lbl">Lead source</span><select class="sel" id="${p}Lead">${opts(S.lists.leadSources, '', 'Not known')}</select></div>`;
+}
+const emailIn = s => { const m = String(s).match(/[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); return m ? m[0].toLowerCase() : ''; };
+function companyFromEmail(e) {
+  const d = (e.split('@')[1] || '').toLowerCase(); if (!d || FREE_MAIL.includes(d)) return '';
+  const stem = d.replace(/\.(co|com|org|net|ac|gov)\.[a-z]{2}$/, '').replace(/\.[a-z]{2,}$/, '').split('.').pop();
+  return stem.charAt(0).toUpperCase() + stem.slice(1);
+}
+function dupeOf(p) {
+  const n = norm(p.Name), e = (p.Email || '').toLowerCase();
+  const hit = (list, where) => list.filter(c => (e && (c.Email || '').toLowerCase() === e) || (n && norm(c.Name) === n)).map(c => where + ': ' + c.Name + (c.Company ? ', ' + c.Company : ''));
+  return hit(S.contacts, 'On the radar').concat(hit(S.archive, 'In the Archive'));
+}
+function parseList(text) {
+  return text.split(/\n/).map(line => {
+    if (!line.trim()) return null;
+    const email = emailIn(line);
+    const parts = (email ? line.replace(new RegExp(email.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '') : line).split(/,|\t/).map(s => s.replace(/[<>]/g, '').trim());
+    while (parts.length && !parts[parts.length - 1]) parts.pop();
+    const p = { Name: parts[0] || '', Company: parts[1] || '', 'Job Title': parts.slice(2).filter(Boolean).join(', '), Email: email };
+    if (!p.Company && email) p.Company = companyFromEmail(email);
+    if (!p.Name && email) p.Name = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    return p.Name ? p : null;
+  }).filter(Boolean);
+}
+let pending = [];
+function showPreview(list, base) {
+  pending = list.map(p => Object.assign({}, p, base));
+  const lbl = (ADD_AS.find(a => (addAsFields(a[0]) || {}).Type === base.Type && ((base.Type === 'Prospect' ? base['Prospect status'] : base.Tier) || '') === a[0].split('|')[1]) || [, ''])[1];
+  $('#addPreview').innerHTML = `<div class="card" style="margin-top:16px"><h3 style="margin:0 0 4px">Check before adding</h3><p class="small muted" style="margin:0 0 10px">Adding as: <b>${esc(lbl)}</b>, owner ${esc(personName(base.Owner) || 'nobody yet')}${base['Lead source'] ? ', lead source ' + esc(base['Lead source']) : ''}.</p>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Name</th><th>Company</th><th>Title</th><th>Email</th><th></th></tr></thead><tbody>${pending.map((p, i) => { const d = dupeOf(p);
+      return `<tr><td><input type="checkbox" data-pick="${i}"${d.length ? '' : ' checked'}></td><td>${esc(p.Name)}</td><td>${esc(p.Company)}</td><td>${esc(p['Job Title'])}</td><td>${esc(p.Email)}</td><td class="small">${d.length ? '<b style="color:var(--red)">Possible duplicate</b><br>' + d.map(esc).join('<br>') : ''}</td></tr>`; }).join('')}</tbody></table></div>
+    <div style="height:12px"></div><button class="btn btn-primary" data-act="addconfirm">Add ticked people</button></div>`;
+}
+function readChoices(p) {
+  const f = addAsFields($('#' + p + 'As').value);
+  if (!f) { $('#' + p + 'As').focus(); toast('Choose whether they are a prospect or a client first', true); return null; }
+  return Object.assign(f, { Owner: $('#' + p + 'Own').value, 'Lead source': $('#' + p + 'Lead').value });
+}
+
+/* ============ Archive ============ */
+function vArchive() {
+  return band('Tools', 'Archive', `${S.archive.length} people taken off the radar. Restore anyone to bring them back.`) + `<div class="pad">
+    <div class="search" style="margin-bottom:12px"><input class="inp" id="archQ" placeholder="Search the Archive"></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Company</th><th>Type</th><th></th></tr></thead><tbody>${S.archive.slice().sort((a, b) => String(a.Name).localeCompare(String(b.Name))).map(c => `<tr data-arow="${esc(norm(c.Name + ' ' + c.Company))}">
+      <td><b>${esc(c.Name)}</b><div class="small muted">${esc(c['Job Title'])}</div></td><td>${esc(c.Company)}</td><td>${typechip(c)}</td><td style="text-align:right"><button class="btn btn-plain btn-sm" data-restore="${esc(c.ID)}">Restore</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ============ contact panel ============ */
+const byId = id => S.contacts.find(c => c.ID === id);
+function mergeContacts(list) { (list || []).forEach(n => { const c = byId(n.ID); if (c) Object.assign(c, n); }); if (!S.dirty) { renderView(); if (S.open) openDrawer(S.open, true); } }
+function drawerArea(type) { return type === 'Prospect' ? 'p' : type === 'Client' ? 'c' : 'n'; }
+function openDrawer(id, keep) {
+  const c = byId(id); if (!c) { closeDrawer(true); if (keep) toast('That person was archived or removed by someone else'); return; }
+  const was = $('#drawer'), body = was && $('.d-body', was), st = keep && body ? body.scrollTop : 0;
+  closeDrawer(true); S.open = id; S.dirty = false;
+  const L = S.lists, e = effective(c), gq = c.Email ? 'from:' + c.Email + ' OR to:' + c.Email : '"' + c.Name + '"';
+  const fld = (k, label, extra = '', full) => `<div class="field${full ? ' full' : ''}"><span class="lbl">${label || k}</span><input class="inp" data-f="${k}" value="${esc(c[k])}" ${extra}></div>`;
+  const sel = (k, label, list, blank, show) => `<div class="field"${show ? ` data-show="${show}"` : ''}><span class="lbl">${label || k}</span><select class="sel" data-f="${k}">${opts(withCur(list, c[k] || ''), c[k] || '', blank)}</select></div>`;
+  const hist = String(c['Job history'] || '').split('\n').filter(Boolean);
+  const upd = c.Updated ? `Last change ${uk(c.Updated)}${c['Updated by'] ? ' by ' + esc(personName(c['Updated by'])) : ''}.` : '';
+  const sc = document.createElement('div'); sc.className = 'scrim'; sc.id = 'scrim'; sc.onclick = () => requestClose();
+  const d = document.createElement('aside'); d.className = 'drawer'; d.id = 'drawer'; d.dataset.area = drawerArea(c.Type);
+  d.innerHTML = `<div class="d-head"><div class="row" style="flex-wrap:nowrap"><div class="grow"><div class="k" id="dKind">${isProspect(c) ? 'Prospect' : isClient(c) ? 'Client' : 'To sort'}</div><h2>${esc(c.Name)}</h2>
+      <div class="small" style="opacity:.9">${esc([c['Job Title'], c.Company].filter(Boolean).join(', '))}</div></div><button class="btn-x" data-act="dclose" title="Close">&times;</button></div></div>
+    <div class="d-body">
+      <div class="row">${isClient(c) ? tierTag(c) + tchip(temp(c)) : ''}${isProspect(c) ? pschip(c['Prospect status']) : ''}${owesReply(c) ? '<span class="small strong" style="color:var(--red)">Reply owed</span>' : ''}${av(c.Owner)}<span class="small muted">${esc(personName(c.Owner) || 'No owner yet')}</span></div>
+      <div class="row"><button class="btn btn-soft btn-sm" data-touch="${esc(c.ID)}">Spoke today</button>
+        <a class="btn btn-plain btn-sm" href="https://mail.google.com/mail/u/0/#search/${encodeURIComponent(gq)}" target="_blank" rel="noopener noreferrer">Search Gmail</a>
+        ${c.LinkedIn && /^https?:\/\//i.test(c.LinkedIn) ? `<a class="btn btn-plain btn-sm" href="${esc(c.LinkedIn)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}
+        ${isProspect(c) ? `<button class="btn btn-green btn-sm" data-act="makeclient">Make client</button>` : ''}</div>
+      <div class="facts"><div class="${e.source === 'Manual' ? 'best' : ''}"><span>Last spoke (logged by hand)</span><span>${uk(c['Last contacted']) || '-'}</span></div>
+        <div class="${e.source === 'Email' ? 'best' : ''}"><span>Last email${c['Last email from'] ? ' (from ' + esc(c['Last email from']) + ')' : ''}</span><span>${uk(c['Last email']) || '-'}</span></div>
+        <div><span>Chases with no reply</span><span>${chases(c)}</span></div>
+        ${tierOf(c) === 'A' || tierOf(c) === 'B' ? '' : '<div class="muted small">Email is only tracked for A and B tier.</div>'}</div>
+      <div class="sec"><span class="lbl" style="margin:0">Type</span></div>
+      <div class="typeseg"><button class="p${isProspect(c) ? ' on' : ''}" data-type="Prospect">Prospect</button><button class="c${isClient(c) ? ' on' : ''}" data-type="Client">Client</button></div>
+      <input type="hidden" data-f="Type" value="${esc(c.Type || '')}">
+      <div class="grid2">
+        ${sel('Prospect status', 'Status', L.prospectStatus, 'No status yet', 'Prospect')}
+        ${sel('Tier', 'Tier', L.tiers, 'No tier', 'Client')}
+        ${sel('Lead source', 'Lead source', L.leadSources, 'Not known')}
+        <div class="field"><span class="lbl">Owner</span><select class="sel" data-f="Owner">${ownerOpts(c.Owner || '')}</select></div>
+      </div>
+      <div class="sec"><span class="lbl" style="margin:0">Details</span></div>
+      <div class="grid2">
+        ${fld('Name')}
+        <div class="field"><span class="lbl">Company</span><input class="inp" data-f="Company" value="${esc(c.Company)}" list="coList"><span class="small muted" style="margin-top:4px" id="dCode">${c['Client code'] ? 'Client code ' + esc(c['Client code']) + ' (from BOARD)' : 'No client code yet'}</span></div>
+        ${fld('Job Title', 'Job title')}
+        <div class="field"><span class="lbl">Last spoke (DD/MM/YYYY)</span><input class="inp" data-f="Last contacted" value="${esc(uk(c['Last contacted']))}" placeholder="DD/MM/YYYY"></div>
+        ${fld('Email', '', 'type="email"', true)}${fld('LinkedIn', 'LinkedIn link', 'placeholder="https://www.linkedin.com/in/..."', true)}
+        ${sel('Reconnect', '', L.reconnect, '-', 'Client')}${sel('Status', '', L.status, '-', 'Client')}${sel('Testimonial', '', L.testimonial, '-', 'Client')}
+        <div class="field full"><span class="lbl">Note</span><textarea class="txt" data-f="Note">${esc(c.Note)}</textarea></div>
+      </div>
+      ${hist.length ? `<div class="sec"><span class="lbl" style="margin:0">Job history</span></div><div class="facts">${hist.map(x => `<div><span>${esc(x)}</span></div>`).join('')}</div>` : ''}
+      <div class="small muted">${esc(c.ID)}${c.Added ? '. Added ' + uk(c.Added) : ''}${c['Old group'] ? '. Old group: ' + esc(c['Old group']) : ''}. ${upd}</div>
+    </div>
+    <div class="d-foot"><button class="btn btn-primary" data-act="dsave" id="dSave" disabled>Save changes</button><span class="small muted" id="dState">No changes</span><span class="grow"></span><button class="btn btn-plain btn-sm" data-archive="${esc(c.ID)}">Archive</button></div>`;
+  document.body.appendChild(sc); document.body.appendChild(d);
+  showByType(d, c.Type || '');
+  if (st) $('.d-body', d).scrollTop = st;
+}
+function showByType(d, type) {
+  d.dataset.area = drawerArea(type);
+  $$('[data-show]', d).forEach(el => { el.hidden = el.dataset.show !== type; });
+  $$('.typeseg button', d).forEach(b => b.classList.toggle('on', b.dataset.type === type));
+  $('#dKind').textContent = type === 'Prospect' ? 'Prospect' : type === 'Client' ? 'Client' : 'To sort';
+}
+function markDirty() { S.dirty = true; const b = $('#dSave'), s = $('#dState'); if (b) b.disabled = false; if (s) s.textContent = 'Unsaved changes'; }
+function closeDrawer(force) { $('#drawer') && $('#drawer').remove(); $('#scrim') && $('#scrim').remove(); S.open = null; S.dirty = false; if (!force && S.stale) softRender(); }
+async function requestClose() { if (S.dirty && !await confirmBox('You have changes that are not saved. Close without saving?', 'Close without saving', true)) return; closeDrawer(); }
+function saveDrawer() {
+  const d = $('#drawer'), c = byId(S.open); if (!d || !c) return;
+  const changes = {};
+  let bad = '';
+  $$('[data-f]', d).forEach(el => {
+    const wrap = el.closest('[data-show]'); if (wrap && wrap.hidden) return;
+    const k = el.dataset.f; let v = el.value.trim();
+    if (k === 'Last contacted') { const y = fromUk(v); if (y === null) { bad = 'Use DD/MM/YYYY for the date.'; return; } v = y; }
+    if (k === 'Name' && !v) { bad = 'A contact needs a name.'; return; }
+    if (k === 'LinkedIn' && v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+    if ((c[k] || '') !== v) changes[k] = v;
+  });
+  if (bad) return toast(bad, true);
+  if (!Object.keys(changes).length) { S.dirty = false; $('#dState').textContent = 'No changes'; $('#dSave').disabled = true; return; }
+  S.dirty = false;
+  saveFields(c.ID, changes, 'Saved');
+}
+function saveFields(id, changes, msg) {
+  const c = byId(id); if (!c) return Promise.resolve();
+  const before = Object.assign({}, c);
+  Object.assign(c, changes);
+  if (changes.Type === 'Client') c['Prospect status'] = '';
+  renderView(); if (S.open === id) openDrawer(id, true);
+  return write('update', { id, fields: changes }).then(d => {
+    if (d && d.contact) Object.assign(c, d.contact);
+    if (!S.dirty) { renderView(); if (S.open === id) openDrawer(id, true); }
+    if (msg) toast(msg);
+  }).catch(e => { Object.assign(c, before); renderView(); if (S.open === id) openDrawer(id, true); toast('Not saved: ' + e.message, true); });
+}
+
+/* ============ modals ============ */
+function openModal(html) {
+  closeModal();
+  const s = document.createElement('div'); s.className = 'scrim m'; s.id = 'mScrim';
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal'; m.setAttribute('role', 'dialog'); m.innerHTML = html;
+  document.body.appendChild(s); document.body.appendChild(m);
+  return m;
+}
+function closeModal() { $('#modal') && $('#modal').remove(); $('#mScrim') && $('#mScrim').remove(); }
+function confirmBox(msg, ok = 'Yes', danger = false) {
+  return new Promise(res => {
+    const m = openModal(`<h3>Are you sure?</h3><div>${esc(msg)}</div><div class="acts"><button class="btn btn-plain" data-r="0">Cancel</button><button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-r="1">${esc(ok)}</button></div>`);
+    m.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { closeModal(); res(b.dataset.r === '1'); } });
+    $('#mScrim').addEventListener('click', () => { closeModal(); res(false); });
+  });
+}
+function myPass() {
+  const m = openModal(`<h3>Change my passcode</h3><div class="muted small">12 or more characters. A few words strung together works well. Changing it signs you out on your other devices.</div>
+    <div class="field"><span class="lbl">Current passcode</span><input class="inp" id="mpCur" type="password" autocomplete="current-password"></div>
+    <div class="field"><span class="lbl">New passcode</span><input class="inp" id="mpNew" type="password" autocomplete="new-password"></div>
+    <div class="field"><span class="lbl">New passcode again</span><input class="inp" id="mpNew2" type="password" autocomplete="new-password"></div>
+    <div class="err" id="mpErr"></div><div class="acts"><button class="btn btn-plain" data-act="mclose">Cancel</button><button class="btn btn-primary" id="mpGo">Change passcode</button></div>`);
+  $('#mpGo', m).onclick = async () => {
+    const cur = $('#mpCur', m).value, nx = $('#mpNew', m).value, er = $('#mpErr', m);
+    if (nx.length < 12) { er.textContent = 'The new passcode needs 12 or more characters.'; return; }
+    if (nx !== $('#mpNew2', m).value) { er.textContent = 'The two new passcodes do not match.'; return; }
+    $('#mpGo', m).disabled = true;
+    try { await api('passcode', { current: cur, next: nx }); closeModal(); toast('Passcode changed'); }
+    catch (x) { er.textContent = x.message; $('#mpGo', m).disabled = false; }
+  };
+}
+function askTier(c) {
+  return new Promise(res => {
+    const m = openModal(`<h3>Make ${esc(c.Name)} a client</h3><div>Brilliant. They move from Prospects to Clients. Which tier?</div>
+      <div class="row">${['A', 'B', 'C'].map(t => `<button class="btn btn-green" data-t="${t}">${t} tier</button>`).join('')}<button class="btn btn-plain" data-t="">Decide later</button></div>
+      <div class="acts"><button class="btn btn-plain" data-t="x">Cancel</button></div>`);
+    m.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; closeModal(); res(b.dataset.t === 'x' ? null : b.dataset.t); });
+    $('#mScrim').addEventListener('click', () => { closeModal(); res(null); });
+  });
+}
+
+/* ============ events ============ */
+const ACT = {};
+document.addEventListener('click', e => {
+  const stop = e.target.closest('[data-stop]');
+  const t = e.target.closest('[data-go],[data-act],[data-open],[data-touch],[data-skip],[data-unskip],[data-archive],[data-restore],[data-testi],[data-sortone],[data-sortall],[data-gt],[data-madd],[data-mign],[data-unign],[data-mscope],[data-coq],[data-type]');
+  if (!t || (stop && t.contains(stop) && t !== stop)) return;
+  const ds = t.dataset;
+  if (ds.go) { if (S.open) closeDrawer(true); go(ds.go); return; }
+  if (ds.act && ACT[ds.act]) { ACT[ds.act](t, e); return; }
+  if (ds.open) { openDrawer(ds.open); return; }
+  if (ds.touch) { e.stopPropagation(); spoke(ds.touch); return; }
+  if (ds.skip) { if (e.detail < 2) setSkips([ds.skip], true); return; }   /* a double click only skips one person */
+  if (ds.unskip) { setSkips([ds.unskip], false); return; }
+  if (ds.archive) { archive(ds.archive); return; }
+  if (ds.restore) { restore(t, ds.restore); return; }
+  if (ds.testi) { saveFields(ds.id, { Testimonial: ds.testi }, 'Testimonial: ' + ds.testi); return; }
+  if (ds.sortone) { setType([ds.id], ds.sortone); return; }
+  if (ds.sortall) { sortAll(ds.g, ds.sortall); return; }
+  if (ds.gt) { const same = S.cf.tier === ds.gt && S.cf.temp === ds.gp; S.cf.tier = same ? '' : ds.gt; S.cf.temp = same ? '' : ds.gp; renderView(); return; }
+  if (ds.madd) { meetAdd(t, ds.madd); return; }
+  if (ds.mign) { meetIgnore(ds.mign, ds.e); return; }
+  if (ds.unign) { unignore(ds.unign, ds.v); return; }
+  if (ds.mscope) { if (S.meet.scope !== ds.mscope) { S.meet.scope = ds.mscope; S.meet.loaded = false; renderView(); loadMeetings(); } return; }
+  if (ds.coq) { S.cf = { q: ds.coq }; go('everyone'); return; }
+  if (ds.type) { const d = $('#drawer'); if (!d) return; const inp = $('[data-f="Type"]', d); inp.value = inp.value === ds.type ? '' : ds.type; showByType(d, inp.value); markDirty(); return; }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.closest('#drawer') && t.dataset.f) { markDirty(); if (t.dataset.f === 'Company') { const code = codeFor(t.value); $('#dCode').textContent = code ? 'Client code ' + code + ' (from BOARD)' : 'No client code yet'; } return; }
+  if (t.dataset.pf === 'q' || t.dataset.cf === 'q') {
+    (t.dataset.pf ? S.pf : S.cf).q = t.value; clearTimeout(t._t);
+    t._t = setTimeout(() => { const pos = t.selectionStart, key = t.dataset.pf ? '[data-pf="q"]' : '[data-cf="q"]'; renderView(); const n = $(key); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250);
+    return;
+  }
+  if (t.id === 'archQ') { const q = norm(t.value); $$('[data-arow]').forEach(tr => { tr.style.display = tr.dataset.arow.includes(q) ? '' : 'none'; }); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.closest('#drawer') && t.dataset.f) { markDirty(); return; }
+  if (t.dataset.pf && t.dataset.pf !== 'q') { S.pf[t.dataset.pf] = t.value; renderView(); return; }
+  if (t.dataset.cf && t.dataset.cf !== 'q') { S.cf[t.dataset.cf] = t.value; renderView(); return; }
+  if (t.dataset.pstat) { const c = byId(t.dataset.pstat); if (c) saveFields(c.ID, { 'Prospect status': t.value }, c.Name + ': ' + (t.value || 'no status')); return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if ($('#modal')) closeModal(); else if (S.open) requestClose(); return; }
+  /* Shortcuts: 1 to 9 open the pages in sidebar order, H turns Hyperfocus on or off */
+  if (!S.me || e.metaKey || e.ctrlKey || e.altKey || typing() || $('#modal')) return;
+  const keys = Object.keys(VIEWS), n = parseInt(e.key, 10);
+  if (n >= 1 && n <= keys.length) {
+    if (S.open) { if (S.dirty) return toast('Save or close the open contact first', true); closeDrawer(true); }
+    e.preventDefault(); go(keys[n - 1]); return;
+  }
+  if (e.key === 'h' || e.key === 'H') { e.preventDefault(); hyper(!HF.on); }
+});
+addEventListener('beforeunload', e => { if (S.dirty || S.inflight) { e.preventDefault(); e.returnValue = ''; } });
+
+ACT.hyper = () => hyper(!HF.on);
+ACT.signout = async () => { try { await api('logout'); } catch (e) {} signedOut('You have signed out.'); };
+ACT.mypass = () => myPass();
+ACT.mclose = () => closeModal();
+ACT.dclose = () => requestClose();
+ACT.dsave = () => saveDrawer();
+ACT.cfclear = () => { S.cf = {}; renderView(); };
+/* Recent Meetings */
+ACT.wrefresh = () => { S.week.loaded = false; S.week.fresh = true; renderView(); loadWeek(); };
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-wev],[data-wwho],[data-wint],[data-wmark],[data-wsup]');
+  if (!t) { if (e.target.closest('.wk-modal [data-open],.wk-modal [data-go]')) closeModal(); return; }
+  const ds = t.dataset;
+  if (ds.wev) openWeekEvent(ds.wev);
+  else if (ds.wwho) { S.week.who = ds.wwho; renderView(); }
+  else if (ds.wint) { S.week.internal = ds.wint === '1'; renderView(); }
+  else if (ds.wmark != null && ds.k) setWeekMark(ds.k, ds.wmark);
+  else if (ds.wsup) setSupplier(ds.wsup, ds.v, ds.l);
+});
+ACT.skipall = (t, e) => { if (e.detail < 2) setSkips(queue().map(c => c.ID), true); };
+ACT.unskipall = () => setSkips(Object.keys(skips), false);
+ACT.mrefresh = () => { S.meet.fresh = true; loadMeetings(); renderView(); };
+ACT.makeclient = async () => {
+  const c = byId(S.open); if (!c) return;
+  if (S.dirty && !await confirmBox('You have unsaved changes. Making them a client now saves only the type and tier. Carry on?', 'Carry on')) return;
+  const tier = await askTier(c); if (tier === null) return;
+  S.dirty = false;
+  saveFields(c.ID, Object.assign({ Type: 'Client' }, tier ? { Tier: tier } : {}), c.Name + ' is now a client');
+};
+ACT.addone = () => {
+  const base = readChoices('a'); if (!base) return;
+  const p = { Name: $('#aName').value.trim(), Company: $('#aCompany').value.trim(), 'Job Title': $('#aTitle').value.trim(), Email: emailIn($('#aEmail').value), LinkedIn: $('#aLi').value.trim() };
+  if (!p.Name) return toast('Add a name', true);
+  if (p.LinkedIn && !/^https?:\/\//i.test(p.LinkedIn)) p.LinkedIn = 'https://' + p.LinkedIn;
+  if (!p.Company && p.Email) p.Company = companyFromEmail(p.Email);
+  showPreview([p], base);
+};
+ACT.addlist = () => {
+  const base = readChoices('l'); if (!base) return;
+  const list = parseList($('#aList').value); if (!list.length) return toast('Nothing to add', true);
+  showPreview(list, base);
+};
+ACT.addconfirm = async el => {
+  const rows = pending.filter((p, i) => { const cb = $(`[data-pick="${i}"]`); return cb && cb.checked; });
+  if (!rows.length) return toast('Nobody ticked', true);
+  el.disabled = true; el.textContent = 'Adding';
+  try {
+    const r = await write('add', { rows });
+    S.contacts = S.contacts.concat(r.added || []);
+    (r.skipped || []).forEach(s => toast(s.name + ' was not added: ' + s.why, true));
+    toast('Added ' + (r.added || []).length);
+    pending = [];
+    const first = (r.added || [])[0];
+    go(first && first.Type === 'Client' ? 'everyone' : 'prospects');
+  } catch (e) { el.disabled = false; el.textContent = 'Add ticked people'; toast('Not added: ' + e.message, true); }
+};
+
+function spoke(id) {
+  const c = byId(id); if (!c) return;
+  const before = Object.assign({}, c); c['Last contacted'] = todayYmd(); renderView(); if (S.open === id && !S.dirty) openDrawer(id, true);
+  write('touch', { id }).then(d => { if (d && d.contact) Object.assign(c, d.contact); toast('Logged: spoke to ' + c.Name + ' today'); })
+    .catch(e => { Object.assign(c, before); renderView(); toast('Not saved: ' + e.message, true); });
+}
+async function archive(id) {
+  const c = byId(id); if (!c) return;
+  if (!await confirmBox(`Move ${c.Name} to the Archive? You can restore them later.`, 'Archive')) return;
+  const row = $(`[data-srow="${CSS.escape(id)}"]`);
+  S.contacts = S.contacts.filter(x => x !== c); S.archive.push(c); closeDrawer(true);
+  if (row) leaveRows([row]); else renderView();
+  write('archive', { id }).then(() => toast(c.Name + ' archived')).catch(e => { S.archive = S.archive.filter(x => x !== c); S.contacts.push(c); renderView(); toast('Not archived: ' + e.message, true); });
+}
+function restore(btn, id) {
+  btn.disabled = true;
+  write('restore', { id }).then(d => {
+    const c = S.archive.find(x => x.ID === id); S.archive = S.archive.filter(x => x.ID !== id);
+    S.contacts.push(Object.assign({}, c, d.contact || {})); renderView(); toast('Restored');
+  }).catch(e => { btn.disabled = false; toast('Not restored: ' + e.message, true); });
+}
+function sortAll(g, type) {
+  const ids = unsorted().filter(c => (c['Old group'] || 'No group') === g).map(c => c.ID);
+  confirmBox(`Mark all ${ids.length} people in "${g}" as ${type.toLowerCase()}s? You can still change anyone afterwards.`, `Yes, all ${ids.length}`).then(ok => {
+    if (!ok) return;
+    const grp = $(`[data-sgrp="${CSS.escape(g)}"]`);
+    if (grp) grp.classList.add('leaving');
+    setType(ids, type);
+  });
+}
+
+/* To sort: the row slides away the moment you click, and the save runs in the background. If it fails, the person comes back. */
+function meetAdd(btn, email) {
+  const x = meetBy(email), row = btn.closest('[data-mrow]'); if (!x || !row || row.classList.contains('leaving')) return;
+  const name = $('[data-mname]', row).value.trim(), as = $('[data-mas]', row), f = addAsFields(as.value);
+  if (!name) return toast('Add a name', true);
+  if (!f) { as.focus(); as.style.outline = '2px solid var(--pink)'; return toast('Choose prospect or client first', true); }
+  const r = Object.assign(f, { Name: name, Company: $('[data-mco]', row).value.trim(), Email: x.email, 'Last contacted': x.date, Owner: $('[data-mown]', row).value, 'Lead source': $('[data-mlead]', row).value, 'Met by': (x.metBy || []).join(',') });
+  S.meet.list = S.meet.list.filter(y => y !== x);
+  leaveRows([row], () => { if (!S.meet.list.length) renderView(); });
+  toast('Adding ' + name);
+  write('add', { rows: [r] }).then(res => {
+    if (res.skipped && res.skipped.length) throw new Error(res.skipped[0].why);
+    if (!res.added || !res.added.length) throw new Error('Nothing was added');
+    S.contacts = S.contacts.concat(res.added); updateCounts(); toast(name + ' added as a ' + (f.Type === 'Client' ? 'client' : 'prospect'));
+  }).catch(e => { S.meet.list.push(x); sortMeet(); renderView(); toast('Not added: ' + e.message, true); });
+}
+function meetIgnore(kind, email) {
+  const x = meetBy(email); if (!x) return;
+  const value = kind === 'email' ? x.email : x.domain, key = kind === 'email' ? 'emails' : 'domains';
+  const gone = S.meet.list.filter(y => (kind === 'email' ? y.email === value : y.domain === value)), had = S.meet.ignored[key].includes(value);
+  if (!had) S.meet.ignored[key].push(value);
+  S.meet.list = S.meet.list.filter(y => !gone.includes(y));
+  const set = new Set(gone.map(y => y.email)), rows = $$('[data-mrow]').filter(r => set.has(r.dataset.mrow));
+  leaveRows(rows, () => { const b = $('#ignBox'); if (b) b.innerHTML = ignHtml(); if (!S.meet.list.length) renderView(); });
+  toast('Ignored ' + (kind === 'email' ? x.name : 'everyone at ' + value));
+  write('ignore', { kind, value }).catch(e => {
+    if (!had) S.meet.ignored[key] = S.meet.ignored[key].filter(v => v !== value);
+    S.meet.list = S.meet.list.concat(gone); sortMeet(); renderView(); toast('Not saved: ' + e.message, true);
+  });
+}
+function unignore(kind, value) {
+  const key = kind === 'email' ? 'emails' : 'domains';
+  S.meet.ignored[key] = S.meet.ignored[key].filter(v => v !== value);
+  const b = $('#ignBox'); if (b) b.innerHTML = ignHtml();
+  toast('Undone, finding them again');
+  write('unignore', { kind, value }).then(() => { S.meet.stale = true; loadMeetings(); }).catch(e => { S.meet.ignored[key].push(value); if ($('#ignBox')) $('#ignBox').innerHTML = ignHtml(); toast('Not saved: ' + e.message, true); });
+}
+
+/* ============ Hyperfocus mode ============
+   A canvas of stars behind the app. Turning it on does a short warp jump (stars stretch into streaks),
+   then settles into a slow drift. Calm motion only; with "reduce motion" switched on, the stars stay still.
+   The setting is remembered on this device. */
+const HF = { on: false, cv: null, cx: null, stars: [], speed: 0, target: 0, raf: 0, w: 0, h: 0, dpr: 1, until: 0 };
+const CRUISE = 1.1, WARP = 48;
+const stillMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hfSetup() {
+  if (HF.cv) return;
+  HF.cv = document.createElement('canvas'); HF.cv.id = 'hfSky'; HF.cv.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(HF.cv, document.body.firstChild);
+  HF.cx = HF.cv.getContext('2d');
+  addEventListener('resize', () => { if (HF.on) { hfSize(); if (stillMotion()) hfDraw(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && HF.on && !HF.raf) hfLoop(); });
+}
+function hfSize() {
+  HF.dpr = Math.min(2, window.devicePixelRatio || 1); HF.w = innerWidth; HF.h = innerHeight;
+  HF.cv.width = HF.w * HF.dpr; HF.cv.height = HF.h * HF.dpr; HF.cx.setTransform(HF.dpr, 0, 0, HF.dpr, 0, 0);
+  const n = Math.round(Math.min(520, Math.max(140, HF.w * HF.h / 2600))), D = Math.max(HF.w, HF.h);
+  HF.stars = Array.from({ length: n }, () => hfStar(D, Math.random() * D));
+}
+function hfStar(D, z) { return { x: (Math.random() * 2 - 1) * D, y: (Math.random() * 2 - 1) * D, z, pz: z, pink: Math.random() < 0.14 }; }
+function hfDraw() {
+  const c = HF.cx, W = HF.w, H = HF.h, D = Math.max(W, H), mx = W / 2, my = H / 2, f = D * 0.45;
+  c.clearRect(0, 0, W, H);
+  for (const s of HF.stars) {
+    s.pz = s.z; s.z -= HF.speed;
+    if (s.z < 1) { Object.assign(s, hfStar(D, D)); continue; }
+    const sx = mx + s.x * f / s.z, sy = my + s.y * f / s.z;
+    if (sx < -50 || sx > W + 50 || sy < -50 || sy > H + 50) { Object.assign(s, hfStar(D, D)); continue; }
+    const px = mx + s.x * f / s.pz, py = my + s.y * f / s.pz, near = 1 - s.z / D;
+    c.strokeStyle = s.pink ? `rgba(255,80,190,${0.35 + near * 0.65})` : `rgba(255,255,255,${0.25 + near * 0.75})`;
+    c.lineWidth = 0.4 + near * 2.2; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(px, py); c.lineTo(HF.speed < 2 ? sx + 0.1 : sx, sy); c.stroke();
+  }
+}
+function hfLoop() {
+  HF.raf = 0;
+  if (document.hidden) return;
+  if (HF.until && performance.now() > HF.until) { HF.until = 0; HF.target = HF.on ? CRUISE : 0; }
+  HF.speed += (HF.target - HF.speed) * (HF.target > HF.speed ? 0.08 : 0.035);
+  hfDraw();
+  if (HF.on || HF.speed > 0.05) HF.raf = requestAnimationFrame(hfLoop);
+}
+function hyper(on, quiet, noSave) {
+  hfSetup();
+  HF.on = !!on;
+  document.body.classList.toggle('hyper', HF.on);
+  if (!noSave) store.set('cr2_hyper', HF.on ? '1' : '0');
+  if (HF.raf) { cancelAnimationFrame(HF.raf); HF.raf = 0; }
+  if (!HF.on) { HF.target = 0; HF.until = 0; setTimeout(() => { if (!HF.on && HF.cx) HF.cx.clearRect(0, 0, HF.w, HF.h); }, 800); return; }
+  hfSize();
+  if (stillMotion()) { HF.speed = 0; hfDraw(); return; }
+  if (quiet) { HF.speed = CRUISE; HF.target = CRUISE; }
+  else { HF.speed = 0.2; HF.target = WARP; HF.until = performance.now() + 900; toast('Hyperfocus on. Press H to come back down.'); }
+  hfLoop();
+}
+
+boot();
+})();
+</script>
+</body>
+</html>

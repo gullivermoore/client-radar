@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Radar · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #FF50BE; --pink-soft: #FFE6F5; --pink-mid: #FFC2E7;
+  --green: #1F9D5C; --green-soft: #E3F4EA;
+  --black: #242424; --grey: #F6F4F5; --grey-2: #ECE9EA; --white: #FFFFFF;
+  --line: rgba(36,36,36,.14); --muted: #6E6A6C; --red: #D33A3A; --amber: #D98A12;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Nunito, system-ui, sans-serif; font-size: 14px; color: var(--black); background: var(--grey); }
+h1, h2, .lbl { font-family: Poppins, system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: var(--white); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 17px; margin: 0; font-weight: 700; }
+header a { margin-left: auto; color: var(--black); font-weight: 700; text-decoration: none; }
+.env { font-family: Poppins, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; padding: 4px 8px 3px; border-radius: 999px; background: var(--pink); }
+.env.live { background: var(--black); color: #fff; }
+main { max-width: 980px; margin: 0 auto; padding: 22px 24px 60px; display: grid; gap: 16px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.card h2 { font-size: 15px; margin: 0 0 4px; font-weight: 700; }
+.card p { margin: 6px 0; color: var(--muted); line-height: 1.45; }
+.lbl { font-size: 10.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.btn { font: 700 13px Nunito, sans-serif; border: 1px solid var(--line); background: var(--white); border-radius: 10px; padding: 8px 14px; cursor: pointer; color: var(--black); }
+.btn.pink { background: var(--pink); border-color: var(--pink); }
+.btn.dark { background: var(--black); border-color: var(--black); color: #fff; }
+.btn:disabled { opacity: .45; cursor: default; }
+.inp { font: 14px Nunito, sans-serif; border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; min-width: 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th { text-align: left; font: 600 10.5px Poppins, sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 8px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 8px; border-bottom: 1px solid var(--line); }
+td.n { font-family: Poppins, sans-serif; font-weight: 700; }
+.ok { color: var(--green); font-weight: 800; } .bad { color: var(--red); font-weight: 800; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.stat { background: var(--grey); border-radius: 12px; padding: 10px 12px; }
+.stat b { display: block; font: 700 20px Poppins, sans-serif; }
+.key { font-family: ui-monospace, Menlo, monospace; background: var(--pink-soft); padding: 10px 12px; border-radius: 10px; word-break: break-all; user-select: all; }
+.msg { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--grey); white-space: pre-wrap; }
+.msg.err { background: #FBE7E7; color: var(--red); }
+.hidden { display: none !important; }
+#gate { max-width: 480px; margin: 80px auto; text-align: center; }
+</style>
+</head>
+<body>
+<header><h1>Client Radar · Admin</h1><span id="env" class="env hidden"></span><a href="/">Back to Client Radar</a></header>
+<div id="gate" class="card hidden"><h2 id="gateH">Sign in first</h2><p id="gateP">Open Client Radar, sign in with Google, then come back here.</p><div class="row" style="justify-content:center"><a class="btn pink" href="/">Open Client Radar</a></div></div>
+
+<main id="app" class="hidden">
+  <section class="card">
+    <h2>Where things are</h2>
+    <div class="stats" id="stats"></div>
+    <p id="statusLine"></p>
+  </section>
+
+  <section class="card" id="copyCard">
+    <h2>Copy from the Sheet</h2>
+    <p>Replaces everything in Client Radar's database with what is in the Google Sheet now: contacts, Archive, People, Log, meeting marks and the ignore list. Then checks every contact field for field. Safe to run as often as you like until Client Radar goes live.</p>
+    <div class="row"><button class="btn pink" id="copyBtn">Copy from the Sheet</button><span id="copyWait" class="hidden">Copying… this takes up to a minute.</span></div>
+    <div id="copyOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>People</h2>
+    <p>Who can sign in, who owns contacts, and whose calendar feeds To sort and Recent Meetings. Signing in also needs a @sundaytreat.com Google account.</p>
+    <table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Signs in</th><th>Owner</th><th>Calendar</th><th>Active</th><th>Last sign in</th><th></th></tr></thead><tbody id="people"></tbody></table>
+    <div class="row"><button class="btn" id="addPerson">Add a person</button></div>
+    <div id="peopleOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>Connect the Sheet</h2>
+    <p>Client Radar asks the Sheet's script for calendars and for the copy, and the script sends the daily Gmail check and the nightly backup here. Both sides need the same key. Making a new key stops the old one working.</p>
+    <div class="row"><button class="btn" id="keyBtn">Make a new key</button></div>
+    <div id="keyOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>ST Hub check</h2>
+    <p>With a key from the ST Hub (Settings &gt; Connected apps), Client Radar asks the Hub who may use it at sign-in and every 5 minutes. Leave it empty to switch the check off.</p>
+    <div class="row"><input class="inp" id="hubKey" placeholder="sthub_…" style="flex:1" autocomplete="off"><button class="btn" id="hubBtn">Save</button></div>
+    <div id="hubOut"></div>
+  </section>
+
+  <section class="card" id="liveCard">
+    <h2>Make Client Radar live</h2>
+    <p>Do this last, on the switch-over evening, after the final copy matches. It switches the copy tool off for good, so nothing can overwrite what people change from then on.</p>
+    <div class="row"><input class="inp" id="liveWords" placeholder="Type CLIENT RADAR IS LIVE" style="flex:1" autocomplete="off"><button class="btn dark" id="liveBtn">Make live</button></div>
+    <div id="liveOut"></div>
+  </section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const token = (() => { try { return localStorage.getItem('cr2_token') || sessionStorage.getItem('cr2_token') || ''; } catch (e) { return ''; } })();
+const when = s => { if (!s) return 'never'; const d = new Date(String(s).split(' ')[0]); return isNaN(d) ? esc(s) : d.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' }); };
+let P = [];
+
+async function api(action, extra) {
+  const res = await fetch('/api', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, token, cv: '3.0.0' }, extra || {})) });
+  const j = await res.json().catch(() => ({ ok: false, error: 'The server answered ' + res.status + '.' }));
+  if (!j.ok) throw new Error(j.error === 'AUTH' ? 'You are signed out. Open Client Radar and sign in again.' : j.error);
+  return j.data;
+}
+const say = (el, text, err) => { $(el).innerHTML = text ? '<div class="msg' + (err ? ' err' : '') + '">' + text + '</div>' : ''; };
+async function busy(btn, fn) { const b = $(btn); b.disabled = true; try { await fn(); } finally { b.disabled = false; } }
+
+async function status() {
+  const s = await api('adminStatus');
+  const e = $('env'); e.textContent = s.env === 'live' ? 'LIVE' : (s.env || 'local').toUpperCase(); e.className = 'env' + (s.env === 'live' ? ' live' : '');
+  const c = s.counts;
+  $('stats').innerHTML = [['Contacts', c.contacts], ['Archive', c.archive], ['People', c.people], ['Log lines', c.log], ['Meeting marks', c.marks]]
+    .map(x => '<div class="stat"><span class="lbl">' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
+  $('statusLine').innerHTML = [
+    'Server ' + esc(s.server) + '.',
+    s.live_at ? '<span class="ok">Live since ' + when(s.live_at) + '.</span>' : (s.copied_at ? 'Last copied from the Sheet ' + when(s.copied_at) + ' by ' + esc(s.copied_by) + '.' : 'Not copied from the Sheet yet.'),
+    s.sheet_connected ? 'The Sheet is connected.' : '<span class="bad">The Sheet is not connected yet.</span>',
+    s.hub ? 'ST Hub check is on.' : 'ST Hub check is off.',
+    'Calendars last read: ' + when(s.calendars_at) + '.', 'Gmail check: ' + when(s.gmail_at) + '.', 'Backup: ' + when(s.backup_at) + '.'
+  ].join(' ');
+  $('copyBtn').disabled = !!s.live_at; $('liveBtn').disabled = !!s.live_at;
+  if (s.live_at) { $('copyOut').innerHTML = '<div class="msg">Client Radar is live, so the copy tool is off for good.</div>'; $('liveOut').innerHTML = '<div class="msg">Live since ' + when(s.live_at) + '.</div>'; }
+  return s;
+}
+
+function copyReport(d) {
+  const rows = ['contacts', 'archive', 'people', 'log', 'marks'].map(k => {
+    const ok = d.sheet[k] === d.cf[k];
+    return '<tr><td>' + k[0].toUpperCase() + k.slice(1) + '</td><td class="n">' + d.sheet[k] + '</td><td class="n">' + d.cf[k] + '</td><td class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Match' : 'Different') + '</td></tr>';
+  }).join('');
+  const fields = d.mismatched_count ? '<span class="bad">' + d.mismatched_count + ' contacts differ field for field: ' + esc(d.mismatched.join(', ')) + '</span>' : '<span class="ok">All ' + d.fields_checked + ' contacts match field for field.</span>';
+  return '<table><thead><tr><th></th><th>Sheet</th><th>Cloudflare</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="msg">' + fields + ' Ignore list: ' + d.ignore + ' entries. Sheet script ' + esc(d.sheet_version) + '. Took ' + (d.ms / 1000).toFixed(1) + ' s.</div>';
+}
+
+function peopleTable() {
+  const box = (p, k) => '<input type="checkbox" data-k="' + k + '"' + (p[k] ? ' checked' : '') + '>';
+  $('people').innerHTML = P.map((p, i) => '<tr data-i="' + i + '"><td>' + (p.isNew ? '<input class="inp" data-k="id" size="8" value="' + esc(p.id) + '">' : esc(p.id)) + '</td>' +
+    '<td><input class="inp" data-k="name" size="12" value="' + esc(p.name) + '"></td><td><input class="inp" data-k="email" size="24" value="' + esc(p.email) + '"></td>' +
+    '<td>' + box(p, 'login') + '</td><td>' + box(p, 'owner') + '</td><td>' + box(p, 'calendar') + '</td><td>' + box(p, 'active') + '</td>' +
+    '<td>' + (p.last_sign_in ? when(p.last_sign_in) : '') + '</td><td><button class="btn" data-save="' + i + '">Save</button></td></tr>').join('');
+}
+$('people').addEventListener('click', async e => {
+  const i = e.target.getAttribute('data-save'); if (i === null) return;
+  const tr = e.target.closest('tr'), p = Object.assign({}, P[+i]);
+  tr.querySelectorAll('[data-k]').forEach(x => { p[x.getAttribute('data-k')] = x.type === 'checkbox' ? x.checked : x.value; });
+  try { P = (await api('adminPersonSave', { person: p })).people; peopleTable(); say('peopleOut', 'Saved ' + esc(p.name) + '.'); status(); } catch (err) { say('peopleOut', esc(err.message), true); }
+});
+$('addPerson').onclick = () => { P.push({ isNew: true, id: '', name: '', email: '', login: true, owner: true, calendar: false, active: true }); peopleTable(); };
+
+$('copyBtn').onclick = () => busy('copyBtn', async () => {
+  $('copyWait').classList.remove('hidden'); say('copyOut', '');
+  try { $('copyOut').innerHTML = copyReport(await api('adminCopy')); P = (await api('adminPeople')).people; peopleTable(); await status(); }
+  catch (err) { say('copyOut', esc(err.message), true); }
+  finally { $('copyWait').classList.add('hidden'); }
+});
+$('keyBtn').onclick = () => busy('keyBtn', async () => {
+  if (!confirm('Make a new key? The Sheet stops working with Client Radar until you paste the new key into its Script Properties.')) return;
+  try { const d = await api('adminConnectSheet'); $('keyOut').innerHTML = '<p>Copy this now. It is shown once.</p><div class="key">' + esc(d.key) + '</div><div class="msg">' + esc(d.note) + '</div>'; status(); }
+  catch (err) { say('keyOut', esc(err.message), true); }
+});
+$('hubBtn').onclick = () => busy('hubBtn', async () => {
+  try { const d = await api('adminHubKey', { key: $('hubKey').value }); $('hubKey').value = ''; say('hubOut', d.hub ? 'Saved. Client Radar now asks ' + esc(d.hub) + '.' : 'Saved. The ST Hub check is off.'); status(); }
+  catch (err) { say('hubOut', esc(err.message), true); }
+});
+$('liveBtn').onclick = () => busy('liveBtn', async () => {
+  try { await api('adminGoLive', { confirm: $('liveWords').value }); say('liveOut', 'Client Radar is live. The copy tool is now off.'); status(); }
+  catch (err) { say('liveOut', esc(err.message), true); }
+});
+
+(async () => {
+  if (!token) { $('gate').classList.remove('hidden'); return; }
+  try {
+    await status();
+    P = (await api('adminPeople')).people; peopleTable();
+    $('app').classList.remove('hidden');
+  } catch (err) {
+    $('gateH').textContent = /admin/i.test(err.message) ? 'Admins only' : 'Sign in first';
+    $('gateP').textContent = err.message; $('gate').classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>
