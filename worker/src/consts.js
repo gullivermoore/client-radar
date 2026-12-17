@@ -1,5 +1,5 @@
 // The rules that sat at the top of Code.gs 2.4.0, kept the same on purpose.
-export const SERVER_VERSION = '3.0.0';
+export const SERVER_VERSION = '3.0.1';
 export const MIN_CLIENT_VERSION = '3.0.0';   // the 2.x page (talking to the Sheet) never reaches here, but an old cached 3.x might
 
 export const CONTACTS = 'Contacts';

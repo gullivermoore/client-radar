@@ -88,7 +88,7 @@ const step = async (name, fn) => { await fn(); passed++; console.log('ok  ' + na
 
 try {
   const ping = await waitUp();
-  await step('ping', async () => { assert.equal(ping.version, '3.0.0'); assert.equal(ping.dev_login, true); assert.equal(ping.st_hub, 'off'); });
+  await step('ping', async () => { assert.equal(ping.version, '3.0.1'); assert.equal(ping.dev_login, true); assert.equal(ping.st_hub, 'off'); });
 
   let token, me;
   await step('first admin can sign in to an empty database', async () => {
@@ -198,7 +198,7 @@ try {
 
   await step('pages are served', async () => {
     const a = await fetch(BASE + '/'); assert.equal(a.status, 200); const t = await a.text();
-    assert.match(t, /API_URL = '\/api'/); assert.match(t, /APP_VERSION = '3\.0\.0'/);
+    assert.match(t, /API_URL = '\/api'/); assert.match(t, /APP_VERSION = '3\.0\.1'/);
     const b = await fetch(BASE + '/admin.html'); assert.equal(b.status, 200);
   });
 
