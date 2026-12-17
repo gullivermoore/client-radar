@@ -11,6 +11,8 @@
  *    clientRadarMovedUndo() turns it back.
  *  - The key: Script Property HELPER_KEY, made in Client Radar > Admin > Connect the Sheet.
  *    WORKER_URL (Script Property) overrides the address of Client Radar, if ever needed.
+ *  - Keeps 2.5.0's ST Hub check (HUB_URL, HUB_KEY) for the Sheet's page until the move. On Cloudflare the
+ *    Worker does the check: paste the same Client Radar key in Admin > ST Hub check.
  *
  * 2.4.0 and before:
  * Attached to the "Client Radar" Google Sheet.
@@ -18,6 +20,7 @@
  * What it does:
  *  - Signs people in with their own name and passcode (People tab). Passcodes are stored
  *    scrambled in Script Properties, never in the sheet.
+ *  - 2.5.0: ST Hub decides who may use Client Radar, once Script Properties HUB_URL and HUB_KEY are set (hubAllows_).
  *  - 2.4.0: passcodes switched off (PASSCODES_OFF), Google sign-in only.
  *  - 2.3.0: or with Google. A verified @sundaytreat.com Google account signs in as the People row
  *    with the same Email (Login = Yes, not inactive). Google checks the token; nothing new is stored.
@@ -371,6 +374,7 @@ function googleLogin_(req) {
   if (c.hd !== GOOGLE_DOMAIN || email.slice(-GOOGLE_DOMAIN.length - 1) !== '@' + GOOGLE_DOMAIN) return { ok: false, error: 'Google sign-in is for @' + GOOGLE_DOMAIN + ' accounts only.' };
   var p = readPeople_().filter(function (x) { return x.email && x.email === email; })[0];
   if (!p || !p.login || !p.active) return { ok: false, error: 'There is no Client Radar login for ' + email + '. Ask Gully to add your email in the People tab.' };
+  if (!hubAllows_(email, true)) return { ok: false, error: HUB_REFUSED };
   return newSession_(p, req.remember);
 }
 
@@ -381,7 +385,42 @@ function session_(token) {
   var s; try { s = JSON.parse(raw); } catch (e) { return null; }
   if (!s || s.exp < Date.now()) { props.deleteProperty('S_' + token); return null; }
   var p = readPeople_().filter(function (x) { return x.id === s.id; })[0];
-  return p && p.login && p.active ? p : null;
+  if (!(p && p.login && p.active)) return null;
+  if (p.email && !hubAllows_(p.email, false)) { props.deleteProperty('S_' + token); return null; }   // 2.5.0
+  return p;
+}
+
+/**
+ * ST Hub (2.5.0). Once Script Properties HUB_URL and HUB_KEY are set, ST Hub decides who may use Client Radar,
+ * from the Client Radar switch in ST Hub's People and access. It is asked at every Google sign-in and again
+ * every five minutes; a refused person is signed out. The People tab still applies too (Login = Yes, not inactive).
+ * If the Hub cannot be reached, the last answer stands, or the person is let in, so an outage never locks anyone out.
+ * Without HUB_KEY nothing changes. The key is made in ST Hub: Settings > Connected apps > Client Radar.
+ */
+var HUB_REFUSED = 'ST Hub has Client Radar switched off for you. If you think that is wrong, speak to Oli or Gully.';
+function hubAllows_(email, force) {
+  var props = PropertiesService.getScriptProperties();
+  var url = props.getProperty('HUB_URL'), key = props.getProperty('HUB_KEY');
+  if (!url || !key) return true;
+  var e = String(email || '').trim().toLowerCase(), cache = CacheService.getScriptCache();
+  var hit = !force && cache.get('HUB_' + e);
+  if (hit) return hit === 'yes';
+  try {
+    var res = UrlFetchApp.fetch(url.replace(/\/+$/, '') + '/api/access/check', {
+      method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + key },
+      payload: JSON.stringify({ email: e }), muteHttpExceptions: true });
+    var j = JSON.parse(res.getContentText() || '{}');
+    if (res.getResponseCode() !== 200 || !j.ok) throw new Error('ST Hub answered ' + res.getResponseCode() + (j.error ? ': ' + j.error : ''));
+    var ok = !!j.allowed;
+    cache.put('HUB_' + e, ok ? 'yes' : 'no', Math.max(30, Number(j.recheck_s) || 300));
+    props.setProperty('HUBLAST_' + e, ok ? 'yes' : 'no');
+    return ok;
+  } catch (err) {
+    console.error('ST Hub check failed, using the last answer: ' + (err && err.message || err));
+    var last = props.getProperty('HUBLAST_' + e);
+    cache.put('HUB_' + e, last === 'no' ? 'no' : 'yes', 60);
+    return last !== 'no';
+  }
 }
 
 function cleanSessions_() {
