@@ -18,7 +18,7 @@ A Worker with its own D1 database, the same page, Google sign-in. Built like Arc
 
 ## Set up (once)
 
-1. Cloudflare: create D1 `clientradar` (Western Europe), put its id in `wrangler.jsonc` (`REPLACE_WITH_D1_ID`, both envs).
+1. Cloudflare: create D1 `clientradar` (Western Europe) (done 17 Dec: 978ddcdc-704b-4ece-ade5-f3faff574213).
 2. Workers & Pages > Create > Import a repository: this repo, root directory `worker`, deploy command `npx wrangler deploy --env next`, Worker name `clientradar-next`.
 3. Add the Worker's workers.dev address as an Authorised JavaScript origin on the Google OAuth client.
 4. Sheet: paste `apps-script/Code.gs` 3.0.0, run `authorize()`, Deploy > Manage deployments > edit > New version (same URL).

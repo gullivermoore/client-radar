@@ -30,7 +30,7 @@
         "HUB_URL": "https://hub.sundaytreat.com"
       },
       "d1_databases": [
-        { "binding": "DB", "database_name": "clientradar", "database_id": "REPLACE_WITH_D1_ID" },
+        { "binding": "DB", "database_name": "clientradar", "database_id": "978ddcdc-704b-4ece-ade5-f3faff574213" },
         // BOARD's live database, read only: the client list and client codes.
         { "binding": "BOARD_DB", "database_name": "board-live", "database_id": "ce476afa-5a56-4cd3-92d4-4ce7e34ec4be" }
       ]
@@ -46,7 +46,7 @@
         "HUB_URL": "https://hub.sundaytreat.com"
       },
       "d1_databases": [
-        { "binding": "DB", "database_name": "clientradar", "database_id": "REPLACE_WITH_D1_ID" },
+        { "binding": "DB", "database_name": "clientradar", "database_id": "978ddcdc-704b-4ece-ade5-f3faff574213" },
         { "binding": "BOARD_DB", "database_name": "board-live", "database_id": "ce476afa-5a56-4cd3-92d4-4ce7e34ec4be" }
       ],
       "routes": [{ "pattern": "clientradar.sundaytreat.com", "custom_domain": true }]
