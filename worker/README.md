@@ -9,7 +9,7 @@ A Worker with its own D1 database, the same page, Google sign-in. Built like Arc
 - The Sheet's script (`../apps-script/Code.gs` 3.0.0) stays as a helper for what only Google can do:
   calendars (asked for on demand, kept 10 minutes), the copy export, the 06:00 Gmail check and the 02:00 backup.
   Both sides share `HELPER_KEY` (Admin > Connect the Sheet, then Script Properties in the Sheet).
-- ST Hub check: Admin > ST Hub check (or a `HUB_KEY` secret). Off when empty.
+- ST Hub check: a `HUB_KEY` secret on the Worker (Settings > Variables and secrets), as in every other app. Off when empty.
 
 ## Test
 

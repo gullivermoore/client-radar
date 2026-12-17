@@ -9,7 +9,7 @@ import {
   PlainError, readPeople, publicPerson, bootstrap, update, addRows, bulk, move, setIgnore, setMark
 } from './radar.js';
 import { meetings, week } from './meetings.js';
-import { adminStatus, adminCopy, adminPeople, adminPersonSave, adminConnectSheet, adminHubKey, adminGoLive, exportAll, gmailList, gmailSave } from './admin.js';
+import { adminStatus, adminCopy, adminPeople, adminPersonSave, adminConnectSheet, adminGoLive, exportAll, gmailList, gmailSave } from './admin.js';
 
 const envName = env => String(env.ENV || 'live').toLowerCase();
 const json = (out, status = 200) => new Response(JSON.stringify(out), {
@@ -119,7 +119,6 @@ async function api(env, body) {
             case 'adminPeople': data = await adminPeople(env); break;
             case 'adminPersonSave': data = await adminPersonSave(env, body.person || {}); break;
             case 'adminConnectSheet': data = await adminConnectSheet(env); break;
-            case 'adminHubKey': data = await adminHubKey(env, body.key); break;
             case 'adminGoLive': data = await adminGoLive(env, me, body.confirm); break;
             default: throw new PlainError('Unknown action: ' + a);
           }

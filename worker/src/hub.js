@@ -1,7 +1,7 @@
 // ST Hub decides who may use Client Radar (Hub 0.9.0 "guest list"), the same way as BOARD (st-hub board-app/src/hub.js).
 // Client Radar keeps its own Google sign-in and its own People list. Once HUB_URL and a key are set, it also asks
-// ST Hub about each person: at sign-in, and again every few minutes while they use it. The key is HUB_KEY (a Worker
-// secret) or the one saved in Admin. Without a key nothing here runs.
+// ST Hub about each person: at sign-in, and again every few minutes while they use it. The key is HUB_KEY, a Worker
+// secret (since 3.0.1, like every other app). Without a key nothing here runs.
 // If the Hub cannot be reached, the last answer for that person is used, or they are let in if there is none,
 // so a Hub outage never locks the team out.
 import { getMeta, setMeta } from './db.js';
@@ -9,7 +9,7 @@ import { getMeta, setMeta } from './db.js';
 const memo = new Map();
 const TIMEOUT_MS = 3000;
 
-async function hubKey(env) { return String(env.HUB_KEY || await getMeta(env, 'hub_key', '') || ''); }
+async function hubKey(env) { return String(env.HUB_KEY || ''); }   // 3.0.1: a Worker secret only, like every other app
 export async function hubOn(env) { return !!(env.HUB_URL && await hubKey(env)); }
 
 export async function hubAllows(env, email, { force = false, now = Date.now() } = {}) {

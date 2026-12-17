@@ -1,7 +1,7 @@
 {
   "name": "client-radar-worker",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --env next --port 8798",

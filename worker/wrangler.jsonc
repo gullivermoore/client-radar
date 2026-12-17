@@ -6,8 +6,8 @@
 //   live:  npx wrangler deploy --env live  -> Worker "clientradar" at clientradar.sundaytreat.com
 //
 // Both use the same database, so whatever is copied and checked on "next" is what goes live.
-// No secrets live here. The key the Worker and the Sheet share (HELPER_KEY) and the ST Hub key (HUB_KEY) are made
-// in the app's Admin page and kept in the database, or can be set as Worker secrets instead.
+// No secrets live here. The key the Worker and the Sheet share (HELPER_KEY) is made in the app's Admin page and kept
+// in the database (or set as a Worker secret). The ST Hub key is the Worker secret HUB_KEY, like every other app.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "clientradar",

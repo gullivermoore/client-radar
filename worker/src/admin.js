@@ -115,13 +115,6 @@ export async function adminConnectSheet(env) {
   await setMeta(env, 'helper_key', key);
   return { key, note: 'Shown once. Paste it into the Sheet: Extensions > Apps Script > Project Settings > Script Properties, as HELPER_KEY.' };
 }
-export async function adminHubKey(env, key) {
-  key = str(key).trim();
-  if (key && !/^sthub_[A-Za-z0-9_-]{10,200}$/.test(key)) throw new PlainError('That does not look like an ST Hub key (they start sthub_).');
-  await setMeta(env, 'hub_key', key);
-  return { hub: (await hubOn(env)) ? String(env.HUB_URL) : '' };
-}
-
 export async function adminGoLive(env, me, words) {
   if (str(words).trim().toUpperCase() !== GO_LIVE_WORDS) throw new PlainError('Type ' + GO_LIVE_WORDS + ' to switch the copy tool off.');
   if (await getMeta(env, 'live_at', '')) throw new PlainError('Already live.');

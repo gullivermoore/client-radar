@@ -126,7 +126,7 @@ export async function bootstrap(env, me) {
     people: people.filter(p => p.active).map(publicPerson),
     contacts, archive, today: today(),
     lists: { types: TYPES, prospectStatus: PROSPECT_STATUS, tiers: TIERS, leadSources: LEAD_SOURCES, reconnect: RECONNECT, status: STATUS, testimonial: TESTI },
-    codes: cd, lastSync, server: '3.0.0'
+    codes: cd, lastSync, server: '3.0.1'
   };
 }
 
