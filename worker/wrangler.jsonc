@@ -1,0 +1,55 @@
+// Client Radar 3.0 on Cloudflare: one Worker serves the page (public/) and its API (/api) from one address,
+// with a D1 database. The Google Sheet's Apps Script stays as a helper for the things only Google can do:
+// reading calendars, the daily Gmail check, and keeping a nightly backup copy in Drive.
+//
+//   next:  npx wrangler deploy --env next  -> Worker "clientradar-next" (workers.dev), the rehearsal before switch-over
+//   live:  npx wrangler deploy --env live  -> Worker "clientradar" at clientradar.sundaytreat.com
+//
+// Both use the same database, so whatever is copied and checked on "next" is what goes live.
+// No secrets live here. The key the Worker and the Sheet share (HELPER_KEY) and the ST Hub key (HUB_KEY) are made
+// in the app's Admin page and kept in the database, or can be set as Worker secrets instead.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clientradar",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api", "/api/*"] },
+  "observability": { "enabled": true },
+  "env": {
+    "next": {
+      "name": "clientradar-next",
+      "vars": {
+        "ENV": "next",
+        "ALLOWED_DOMAIN": "sundaytreat.com",
+        // The Google sign-in client shared with BOARD, Arcturus and ST Hub (Google Cloud project st-hub-516518). Public.
+        "GOOGLE_CLIENT_ID": "584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com",
+        // Admins (comma-separated): they see the Admin page (copy from the Sheet, People, keys).
+        "SUPER_ADMINS": "oliver.clubb@sundaytreat.com,gulliver.moore@sundaytreat.com",
+        // The Sheet's web app (the address the 2.x page uses). The copy tool and calendars are read from here.
+        "SHEET_URL": "https://script.google.com/macros/s/AKfycbzF5sjSS2iCKAw3-5DBWZ6AeXRYfwSa22M8j1Dpe3pt7ndfYZ85IDNA7eim4R48jRXlwA/exec",
+        "HUB_URL": "https://hub.sundaytreat.com"
+      },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "clientradar", "database_id": "978ddcdc-704b-4ece-ade5-f3faff574213" },
+        // BOARD's live database, read only: the client list and client codes.
+        { "binding": "BOARD_DB", "database_name": "board-live", "database_id": "ce476afa-5a56-4cd3-92d4-4ce7e34ec4be" }
+      ]
+    },
+    "live": {
+      "name": "clientradar",
+      "vars": {
+        "ENV": "live",
+        "ALLOWED_DOMAIN": "sundaytreat.com",
+        "GOOGLE_CLIENT_ID": "584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com",
+        "SUPER_ADMINS": "oliver.clubb@sundaytreat.com,gulliver.moore@sundaytreat.com",
+        "SHEET_URL": "https://script.google.com/macros/s/AKfycbzF5sjSS2iCKAw3-5DBWZ6AeXRYfwSa22M8j1Dpe3pt7ndfYZ85IDNA7eim4R48jRXlwA/exec",
+        "HUB_URL": "https://hub.sundaytreat.com"
+      },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "clientradar", "database_id": "978ddcdc-704b-4ece-ade5-f3faff574213" },
+        { "binding": "BOARD_DB", "database_name": "board-live", "database_id": "ce476afa-5a56-4cd3-92d4-4ce7e34ec4be" }
+      ],
+      "routes": [{ "pattern": "clientradar.sundaytreat.com", "custom_domain": true }]
+    }
+  }
+}
