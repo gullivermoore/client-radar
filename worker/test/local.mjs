@@ -88,7 +88,7 @@ const step = async (name, fn) => { await fn(); passed++; console.log('ok  ' + na
 
 try {
   const ping = await waitUp();
-  await step('ping', async () => { assert.equal(ping.version, '3.0.1'); assert.equal(ping.dev_login, true); assert.equal(ping.st_hub, 'off'); });
+  await step('ping', async () => { assert.equal(ping.version, '3.1.0'); assert.equal(ping.dev_login, true); assert.equal(ping.st_hub, 'off'); });
 
   let token, me;
   await step('first admin can sign in to an empty database', async () => {
@@ -166,6 +166,24 @@ try {
     r = await post({ action: 'mark', token, event: 'evt2', mark: 'lead', title: 'Coffee' }); assert.ok(r.ok, JSON.stringify(r));
   });
 
+  await step('LinkedIn: everyone I met, ticked off per person', async () => {
+    let r = await post({ action: 'linkedin', token }); assert.ok(r.ok); assert.match(r.data.problems[0], /calendar is not switched on/);   // Oli has no calendar
+    const gully = (await post({ action: 'google', credential: 'dev:gulliver.moore@sundaytreat.com' })).data.token;
+    const list = async () => (await post({ action: 'linkedin', token: gully })).data.list;
+    let l = await list();
+    assert.deepEqual(l.map(x => x.name).sort(), ['Nora Newbie', 'Person 1']);   // fresh.io is ignored, Kurt is ours
+    const nora = l.find(x => x.name === 'Nora Newbie'), p1 = l.find(x => x.name === 'Person 1');
+    assert.equal(p1.id, 'ST-0001'); assert.equal(nora.id, ''); assert.equal(nora.mark, '');
+    r = await post({ action: 'linkedinMark', token: gully, email: nora.email, name: nora.name, status: 'sent' }); assert.ok(r.ok, JSON.stringify(r));
+    r = await post({ action: 'linkedinMark', token: gully, id: p1.id, email: p1.email, status: 'nonsense' }); assert.equal(r.ok, false);
+    await post({ action: 'add', token: gully, rows: [{ Name: 'Nora Newbie', Company: 'Acme Ltd', Email: nora.email, Type: 'Client' }] });
+    let n = (await list()).find(x => x.name === 'Nora Newbie');
+    assert.match(n.id, /^ST-/); assert.equal(n.mark, 'sent');   // the tick survives being added to the radar
+    await post({ action: 'linkedinMark', token: gully, id: n.id, email: n.email, status: '' });
+    n = (await list()).find(x => x.name === 'Nora Newbie'); assert.equal(n.mark, '');
+    await post({ action: 'archive', token: gully, id: n.id });
+  });
+
   await step('the Sheet\'s script: helper with the key only', async () => {
     let r = await post({ action: 'gmailList' }, '/api/helper', { Authorization: 'Bearer wrong' }); assert.equal(r.error, 'AUTH');
     r = await post({ action: 'gmailList' }, '/api/helper', { Authorization: 'Bearer ' + KEY }); assert.ok(r.ok);
@@ -198,7 +216,7 @@ try {
 
   await step('pages are served', async () => {
     const a = await fetch(BASE + '/'); assert.equal(a.status, 200); const t = await a.text();
-    assert.match(t, /API_URL = '\/api'/); assert.match(t, /APP_VERSION = '3\.0\.1'/);
+    assert.match(t, /API_URL = '\/api'/); assert.match(t, /APP_VERSION = '3\.1\.0'/);
     const b = await fetch(BASE + '/admin.html'); assert.equal(b.status, 200);
   });
 

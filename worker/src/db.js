@@ -1,6 +1,6 @@
 // The database. Contacts keep the Sheet's shape: one row per contact, its columns kept as a JSON object with the
 // Sheet's column names, so the page gets exactly what it got from the Sheet. tab = 'Contacts' or 'Archive'.
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 const TABLES = [
   `CREATE TABLE IF NOT EXISTS contacts (id TEXT PRIMARY KEY, tab TEXT NOT NULL DEFAULT 'Contacts', pos INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL)`,
@@ -14,6 +14,9 @@ const TABLES = [
     old TEXT NOT NULL DEFAULT '', new TEXT NOT NULL DEFAULT '')`,
   `CREATE TABLE IF NOT EXISTS marks (event TEXT PRIMARY KEY, meeting TEXT NOT NULL DEFAULT '', mark TEXT NOT NULL DEFAULT '',
     by TEXT NOT NULL DEFAULT '', at TEXT NOT NULL DEFAULT '')`,
+  // LinkedIn, per person of ours: who = the contact's ID, or the guest's email while they are not on the radar.
+  `CREATE TABLE IF NOT EXISTS linkedin (person TEXT NOT NULL, who TEXT NOT NULL, status TEXT NOT NULL, name TEXT NOT NULL DEFAULT '',
+    at TEXT NOT NULL DEFAULT '', PRIMARY KEY (person, who))`,
   `CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)`
 ];
 

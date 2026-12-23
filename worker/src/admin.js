@@ -130,7 +130,7 @@ export async function exportAll(env) {
     app: 'Client Radar', version: SERVER_VERSION, env: String(env.ENV || ''), at: new Date().toISOString(),
     contacts: await readTab(env, CONTACTS), archive: await readTab(env, ARCHIVE),
     people: await all(`SELECT id, name, email, login, owner, calendar, active, pos FROM people ORDER BY pos`),
-    log: await all(`SELECT * FROM log ORDER BY seq`), marks: await all(`SELECT * FROM marks`),
+    log: await all(`SELECT * FROM log ORDER BY seq`), marks: await all(`SELECT * FROM marks`), linkedin: await all(`SELECT * FROM linkedin`),
     ignore: await getMeta(env, 'ignore', '{}')
   };
   await setMeta(env, 'backup_at', out.at);

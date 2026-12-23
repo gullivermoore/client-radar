@@ -6,9 +6,9 @@ import { verifyGoogleToken } from './google.js';
 import { hubAllows, hubOn, REFUSED } from './hub.js';
 import { helperKey } from './sheet.js';
 import {
-  PlainError, readPeople, publicPerson, bootstrap, update, addRows, bulk, move, setIgnore, setMark
+  PlainError, readPeople, publicPerson, bootstrap, update, addRows, bulk, move, setIgnore, setMark, setLinkedin
 } from './radar.js';
-import { meetings, week } from './meetings.js';
+import { meetings, week, linkedin } from './meetings.js';
 import { adminStatus, adminCopy, adminPeople, adminPersonSave, adminConnectSheet, adminGoLive, exportAll, gmailList, gmailSave } from './admin.js';
 
 const envName = env => String(env.ENV || 'live').toLowerCase();
@@ -98,6 +98,8 @@ async function api(env, body) {
       case 'version': data = {}; break;
       case 'meetings': data = await meetings(env, me, body.scope === 'all', !!body.fresh); break;
       case 'week': data = await week(env, !!body.fresh); break;
+      case 'linkedin': data = await linkedin(env, me, !!body.fresh); break;
+      case 'linkedinMark': data = await setLinkedin(env, me, body); break;
       case 'logout': await env.DB.prepare(`DELETE FROM sessions WHERE hash = ?1`).bind(await sha256(body.token)).run(); data = {}; break;
       case 'update': data = await update(env, body.id, body.fields || {}, me, 'Edited'); break;
       case 'touch': data = await update(env, body.id, { 'Last contacted': today() }, me, 'Spoke today'); break;
