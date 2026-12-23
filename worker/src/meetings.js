@@ -3,7 +3,7 @@
 // guests against the radar, works here, with the rules of Code.gs 2.4.0.
 import { CONTACTS, ARCHIVE, OWN_DOMAINS, MEETING_DAYS, MAX_GUESTS_PER_EVENT, FREE_MAIL, PROJECT_WORDS, LP_WORDS, CALENDAR_FRESH_MS } from './consts.js';
 import { getMeta, setMeta, today, addDays, dowLondon, ymdLondon, hmLondon, nowLondon } from './db.js';
-import { readPeople, readTab, getIgnore, readMarks, normName, flipComma, nameKeys, domainOf, companyFromDomain, nameFromEmail, isAutomated, PlainError } from './radar.js';
+import { readPeople, readTab, getIgnore, readMarks, readLinkedin, normName, flipComma, nameKeys, domainOf, companyFromDomain, nameFromEmail, isAutomated, PlainError } from './radar.js';
 import { callSheet } from './sheet.js';
 
 const lastMonday = () => addDays(today(), -(dowLondon() - 1) - 7);
@@ -121,9 +121,10 @@ export async function meetings(env, me, all, force) {
 
 /* ---- Recent Meetings ---- */
 async function radarIndex(env) {
-  const byEmail = {}, byName = {}, byDomain = {};
+  const byEmail = {}, byName = {}, byDomain = {}, byId = {};
   const add = (c, archived) => {
-    const o = { id: c.ID || '', name: c.Name || '', company: c.Company || '', type: archived ? 'Archived' : (c.Type || ''), tier: c.Tier || '' };
+    const o = { id: c.ID || '', name: c.Name || '', company: c.Company || '', type: archived ? 'Archived' : (c.Type || ''), tier: c.Tier || '', linkedin: c.LinkedIn || '' };
+    if (o.id) byId[o.id] = o;
     const e = String(c.Email || '').toLowerCase().trim();
     if (e && !byEmail[e]) byEmail[e] = o;
     nameKeys(c.Name).forEach(k => { if (!byName[k]) byName[k] = o; });
@@ -136,7 +137,7 @@ async function radarIndex(env) {
   };
   (await readTab(env, CONTACTS)).forEach(c => add(c, false));
   (await readTab(env, ARCHIVE)).forEach(c => add(c, true));
-  return { byEmail, byName, byDomain };
+  return { byEmail, byName, byDomain, byId };
 }
 
 function guestStatus(email, name, idx, ign) {
@@ -227,5 +228,42 @@ export async function week(env, force) {
   }
   out.events = Object.values(found);
   out.events.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start) || a.title.localeCompare(b.title));
+  return out;
+}
+
+/* ---- LinkedIn: everyone from outside I met in the last 14 days, and whether I have connected with them ---- */
+export async function linkedin(env, me, force) {
+  const { people, cal } = await calendars(env, force);
+  const out = { list: [], days: MEETING_DAYS, today: today(), problems: [], checked: checkedLine(cal) };
+  if (!people.some(p => p.id === me.id)) {
+    out.problems.push('Your calendar is not switched on yet. An admin can switch Calendar on for you in Admin > People.');
+    return out;
+  }
+  const mine = (cal.people || []).find(p => p.id === me.id);
+  if (!mine) return out;
+  if (mine.problem) { out.problems.push(mine.problem); return out; }
+  const idx = await radarIndex(env), ign = await getIgnore(env), marks = await readLinkedin(env, me);
+  const first = addDays(today(), -MEETING_DAYS), now = Date.now(), found = {};
+  for (const ev of mine.events || []) {
+    if (ev.allDay || ev.declined) continue;
+    const st = Date.parse(ev.start), date = ymdLondon(new Date(st)), all = ev.guests || [];
+    if (st > now || date < first || all.length > MAX_GUESTS_PER_EVENT) continue;
+    for (const x of all) {
+      const email = String(x.email || '').toLowerCase().trim();
+      if (x.no || !email || isAutomated(email) || OWN_DOMAINS.includes(domainOf(email))) continue;
+      let name = String(x.name || '').trim();
+      if (!name || name.includes('@')) name = nameFromEmail(email);
+      const g = guestStatus(email, flipComma(name), idx, ign);
+      if (g.status === 'ignored') continue;
+      const key = g.id || email, f = found[key];
+      if (f) { if (date > f.date) { f.date = date; f.title = String(ev.title || ''); } continue; }
+      const hit = g.id ? idx.byId[g.id] : null, m = marks[g.id] || marks[email] || null;
+      found[key] = {
+        key, id: g.id, email, name: g.name, company: g.company, status: g.status, linkedin: (hit && hit.linkedin) || '',
+        date, title: String(ev.title || ''), mark: m ? m.status : '', markedAt: m ? m.at : ''
+      };
+    }
+  }
+  out.list = Object.values(found).sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
   return out;
 }

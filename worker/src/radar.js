@@ -1,7 +1,7 @@
 // Contacts, Archive, Log, ignore lists and meeting marks: Code.gs 2.4.0's rules, on the database.
 import {
   CONTACTS, ARCHIVE, DATE_COLS, CONTACT_COLS, EDITABLE, BULK_FIELDS, TYPES, PROSPECT_STATUS, TIERS, LEAD_SOURCES,
-  RECONNECT, STATUS, TESTI, FREE_MAIL, MARKS_ALLOWED
+  RECONNECT, STATUS, TESTI, FREE_MAIL, MARKS_ALLOWED, LINKEDIN_MARKS, SERVER_VERSION
 } from './consts.js';
 import { getMeta, setMeta, bumpStmt, today, nowLondon, ukDate } from './db.js';
 
@@ -126,7 +126,7 @@ export async function bootstrap(env, me) {
     people: people.filter(p => p.active).map(publicPerson),
     contacts, archive, today: today(),
     lists: { types: TYPES, prospectStatus: PROSPECT_STATUS, tiers: TIERS, leadSources: LEAD_SOURCES, reconnect: RECONNECT, status: STATUS, testimonial: TESTI },
-    codes: cd, lastSync, server: '3.0.1'
+    codes: cd, lastSync, server: SERVER_VERSION
   };
 }
 
@@ -254,6 +254,23 @@ export async function setMark(env, event, mark, title, me) {
   await env.DB.prepare(`INSERT INTO marks (event, meeting, mark, by, at) VALUES (?1, ?2, ?3, ?4, ?5)
     ON CONFLICT (event) DO UPDATE SET meeting = ?2, mark = ?3, by = ?4, at = ?5`).bind(event, String(title || '').slice(0, 200), mark, me.name, nowLondon()).run();
   return { event, mark, by: me.name };
+}
+
+/* ---- LinkedIn: who each of us has connected with ---- */
+export async function readLinkedin(env, me) {
+  const rows = (await env.DB.prepare(`SELECT who, status, at FROM linkedin WHERE person = ?1`).bind(me.id).all()).results;
+  return Object.fromEntries(rows.map(r => [r.who, { status: r.status, at: r.at }]));
+}
+/** Saves or clears one person. They may have been ticked by email before they had a contact ID, so both are cleared first. */
+export async function setLinkedin(env, me, { id, email, name, status }) {
+  id = String(id || '').trim(); email = String(email || '').toLowerCase().trim(); status = String(status || '');
+  const who = id || email;
+  if (!who) throw new PlainError('No person given.');
+  if (status && !LINKEDIN_MARKS.includes(status)) throw new PlainError('Unknown LinkedIn status: ' + status);
+  const S = [env.DB.prepare(`DELETE FROM linkedin WHERE person = ?1 AND who IN (?2, ?3)`).bind(me.id, who, email || who)];
+  if (status) S.push(env.DB.prepare(`INSERT INTO linkedin (person, who, status, name, at) VALUES (?1, ?2, ?3, ?4, ?5)`).bind(me.id, who, status, String(name || '').slice(0, 200), nowLondon()));
+  await env.DB.batch(S);
+  return { who, status };
 }
 
 export { DATE_COLS };

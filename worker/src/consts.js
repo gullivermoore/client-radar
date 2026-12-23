@@ -1,5 +1,5 @@
 // The rules that sat at the top of Code.gs 2.4.0, kept the same on purpose.
-export const SERVER_VERSION = '3.0.1';
+export const SERVER_VERSION = '3.1.0';
 export const MIN_CLIENT_VERSION = '3.0.0';   // the 2.x page (talking to the Sheet) never reaches here, but an old cached 3.x might
 
 export const CONTACTS = 'Contacts';
@@ -17,6 +17,7 @@ export const CONTACT_COLS = ['Name', 'Company', 'Job Title', 'Type', 'Tier', 'Pr
   'Last contacted', 'Reconnect', 'Status', 'Note', 'LinkedIn', 'Email', 'Last email', 'Last email from', 'Last LinkedIn',
   'Testimonial', 'Chases', 'Job history', 'Old group', 'Met by', 'Added', 'Updated', 'Updated by', 'ID'];
 export const MARKS_ALLOWED = ['project', 'lead', 'notlead'];
+export const LINKEDIN_MARKS = ['sent', 'connected', 'skip'];
 export const PROJECT_WORDS = /\b(brief|briefs|briefing|pitch|proposal|rfp|tender|kick ?off|scoping|new project|quote|estimate|concept)\b/i;
 export const LP_WORDS = /leads\s*(&|and)\s*proposals/i;
 
