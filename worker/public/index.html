@@ -1057,7 +1057,7 @@ function liRow(x) {
   const add = ['new', 'clientco', 'prospectco', 'free'].includes(x.status);
   const btn = (m, label) => `<button class="btn btn-plain btn-sm" data-limark="${m}" data-k="${esc(x.key)}">${label}</button>`;
   return `<div class="sort-row" data-lirow="${esc(x.key)}"><a class="li${isUrl(x.linkedin) ? '' : ' li-find'}" href="${esc(liHref(x))}" target="_blank" rel="noopener noreferrer" title="${isUrl(x.linkedin) ? 'Open their LinkedIn profile' : 'Find them on LinkedIn'}">in</a>
-    <div class="grow"><span class="strong">${esc(x.name)}</span>${x.company ? ` <span class="muted">${esc(x.company)}</span>` : ''}<div class="small muted">${esc(x.title)}, ${uk(x.date)}</div></div>
+    <div class="grow" style="flex-basis:220px"><span class="strong">${esc(x.name)}</span>${x.company ? ` <span class="muted">${esc(x.company)}</span>` : ''}<div class="small muted">${esc(x.title)}, ${uk(x.date)}</div></div>
     ${x.mark ? `<span class="small muted">${esc(LI_MARK[x.mark])}</span>${btn('', 'Undo')}`
       : `${add ? '<button class="btn btn-soft btn-sm" data-go="meetings">Not on the radar, add</button>' : ''}${btn('sent', 'Request sent')}${btn('connected', 'Already connected')}${btn('skip', 'Skip')}`}</div>`;
 }
@@ -1065,7 +1065,7 @@ function vLinkedin() {
   const l = S.li, todo = liTodo(), done = l.list.filter(x => x.mark), since = addDays(l.today || todayYmd(), -7);
   const box = (title, list) => (list.length ? `<h3 style="margin:18px 0 8px">${title} (${list.length})</h3><div class="card" style="padding:0">${list.map(liRow).join('')}</div>` : '');
   let h = band('Tools', 'LinkedIn', `Everyone from outside you met in the last ${l.days} days. Press the blue button to open LinkedIn, connect, then tick them off here. Only you see your ticks.`) + '<div class="pad">';
-  h += `<div class="row" style="margin-bottom:8px"><span class="small muted grow">Solid blue opens their saved profile. Outlined searches LinkedIn for their name and company.</span>
+  h += `<div class="row" style="margin-bottom:8px"><span class="small muted grow" style="flex-basis:240px">Solid blue opens their saved profile. Outlined searches LinkedIn for their name and company.</span>
     ${todo.length ? '<button class="btn btn-primary btn-sm" data-act="liprompt">Copy prompt for Claude</button>' : ''}<button class="btn btn-plain btn-sm" data-act="lirefresh"${l.loading ? ' disabled' : ''}>Refresh</button></div>`;
   if (l.checked) h += `<p class="small muted" style="margin:0">${esc(l.checked)}</p>`;
   l.problems.forEach(p => { h += `<div class="notice warn">${esc(p)}</div>`; });
